@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "appTitle": "Kanso",
+  "@appTitle": {
+    "description": "App name, shown in the Android app switcher. Not translated."
+  },
+  "fontCheckSample": "Turkish letters: ğ ş ı İ ç ö ü Ğ Ş Ç Ö Ü · ₺28.000,00",
+  "@fontCheckSample": {
+    "description": "Temporary line on the Milestone 0 screen to check that the bundled fonts draw every Turkish letter. Removed in Milestone 1."
+  }
+}

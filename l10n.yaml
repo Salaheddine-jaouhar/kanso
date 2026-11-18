@@ -1,0 +1,13 @@
+# Settings for Flutter's text generator (gen-l10n).
+# Source files: lib/app/l10n/app_en.arb (template) and app_tr.arb.
+# Running `flutter pub get` or `flutter run` turns them into
+# lib/app/l10n/app_localizations*.dart — never edit those generated files.
+arb-dir: lib/app/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# Lists any key that exists in English but is missing in Turkish, so both
+# languages stay complete (DEC-15). The file should always contain just "{}".
+untranslated-messages-file: build/untranslated_messages.json
+# `AppLocalizations.of(context)` returns a value, never null.
+nullable-getter: false

@@ -15,11 +15,13 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        // Kanso's app id (O-39). Change it before any Play Store release.
         applicationId = "com.salaheddine.kanso"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // Android 7.0+. 24 is the highest minimum among Flutter 3.50 and the
+        // approved plugins (camera and image_picker need 24, ML Kit needs 21),
+        // verified on pub.dev on 18 Nov 2026. Written out instead of
+        // flutter.minSdkVersion so a Flutter upgrade can't change it silently.
+        minSdk = 24
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)

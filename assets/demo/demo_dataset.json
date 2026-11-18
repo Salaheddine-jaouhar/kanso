@@ -1,0 +1,2716 @@
+{
+ "meta": {
+  "version": 1,
+  "clock": "2026-11-16T20:15",
+  "userName": "Salaheddine",
+  "monthStartDay": 1,
+  "currency": "TRY",
+  "language": null,
+  "theme": "system"
+ },
+ "reference": {
+  "accounts": [
+   {
+    "id": "main",
+    "type": "main",
+    "name": "Main bank",
+    "icon": "bank",
+    "sort": 0
+   },
+   {
+    "id": "cash",
+    "type": "cash",
+    "name": "Cash",
+    "icon": "cashWallet",
+    "sort": 1
+   },
+   {
+    "id": "savings",
+    "type": "savings",
+    "name": "Savings",
+    "icon": "savingsJar",
+    "sort": 2
+   },
+   {
+    "id": "other",
+    "type": "other",
+    "name": "Other",
+    "icon": "moreDots",
+    "sort": 99
+   }
+  ],
+  "goals": [
+   {
+    "id": "g_emergency",
+    "name": "Emergency fund",
+    "icon": "shield",
+    "target": 6000000,
+    "targetDate": "2028-06",
+    "sort": 0,
+    "created": "2026-03-01"
+   },
+   {
+    "id": "g_laptop",
+    "name": "Laptop",
+    "icon": "laptop",
+    "target": 3000000,
+    "targetDate": null,
+    "sort": 1,
+    "created": "2026-05-01"
+   },
+   {
+    "id": "g_netherlands",
+    "name": "Netherlands move",
+    "icon": "plane",
+    "target": 15000000,
+    "targetDate": "2028-09",
+    "sort": 2,
+    "created": "2026-10-10"
+   }
+  ],
+  "wallets": [
+   {
+    "id": "w_robot",
+    "name": "Robot project",
+    "icon": "robotWallet",
+    "created": "2026-11-09",
+    "fundingTx": "(transfer other->w_robot 9 Nov)"
+   }
+  ],
+  "categories": {
+   "expense": [
+    [
+     "food",
+     "Food",
+     "food",
+     "forest",
+     450000,
+     [
+      [
+       "food.groceries",
+       "Groceries"
+      ],
+      [
+       "food.restaurants",
+       "Restaurants"
+      ],
+      [
+       "food.coffee",
+       "Coffee"
+      ]
+     ]
+    ],
+    [
+     "transport",
+     "Transport",
+     "car",
+     "slate",
+     200000,
+     [
+      [
+       "transport.fuel",
+       "Fuel"
+      ],
+      [
+       "transport.public",
+       "Public transport"
+      ]
+     ]
+    ],
+    [
+     "home",
+     "Home",
+     "house",
+     "olive",
+     null,
+     [
+      [
+       "home.rent",
+       "Rent"
+      ]
+     ]
+    ],
+    [
+     "shopping",
+     "Shopping",
+     "bag",
+     "plum",
+     110000,
+     [
+      [
+       "shopping.parts",
+       "Parts"
+      ]
+     ]
+    ],
+    [
+     "health",
+     "Health",
+     "heart",
+     "clay",
+     150000,
+     []
+    ],
+    [
+     "personal_care",
+     "Personal care",
+     "bottle",
+     "sage",
+     null,
+     []
+    ],
+    [
+     "bills",
+     "Bills",
+     "receipt",
+     "sand",
+     null,
+     [
+      [
+       "bills.insurance",
+       "Insurance"
+      ],
+      [
+       "bills.internet",
+       "Internet"
+      ],
+      [
+       "bills.loan",
+       "Loan"
+      ],
+      [
+       "bills.phone",
+       "Phone"
+      ]
+     ]
+    ],
+    [
+     "sports",
+     "Sports",
+     "star",
+     "teal",
+     null,
+     []
+    ],
+    [
+     "education",
+     "Education",
+     "book",
+     "indigo",
+     null,
+     []
+    ],
+    [
+     "gifts",
+     "Gifts",
+     "gift",
+     "rose",
+     null,
+     []
+    ],
+    [
+     "fun",
+     "Fun",
+     "tv",
+     "brown",
+     null,
+     []
+    ],
+    [
+     "other",
+     "Other",
+     "moreDots",
+     "stone",
+     null,
+     []
+    ]
+   ],
+   "income": [
+    [
+     "salary",
+     "Salary",
+     "briefcase",
+     "forest"
+    ],
+    [
+     "freelance",
+     "Freelance",
+     "laptop",
+     "slate"
+    ],
+    [
+     "bonus",
+     "Bonus",
+     "star",
+     "ochre"
+    ],
+    [
+     "gifts_in",
+     "Gifts",
+     "gift",
+     "rose"
+    ],
+    [
+     "refund",
+     "Refund",
+     "refund",
+     "sage"
+    ],
+    [
+     "interest",
+     "Interest",
+     "percent",
+     "indigo"
+    ],
+    [
+     "rental",
+     "Rental",
+     "house",
+     "olive"
+    ],
+    [
+     "sales",
+     "Sales",
+     "salesTag",
+     "copper"
+    ],
+    [
+     "allowance",
+     "Allowance",
+     "cashWallet",
+     "teal"
+    ]
+   ]
+  },
+  "recurring": [
+   {
+    "id": "r1",
+    "name": "Insurance",
+    "amount": 150000,
+    "repeat": "monthly",
+    "day": 3,
+    "category": "bills.insurance",
+    "paidFrom": "main",
+    "remind": true,
+    "debtId": null,
+    "start": "2026-03-01"
+   },
+   {
+    "id": "r2",
+    "name": "Internet",
+    "amount": 60000,
+    "repeat": "monthly",
+    "day": 8,
+    "category": "bills.internet",
+    "paidFrom": "main",
+    "remind": true,
+    "debtId": null,
+    "start": "2026-03-01"
+   },
+   {
+    "id": "r3",
+    "name": "Gym",
+    "amount": 90000,
+    "repeat": "monthly",
+    "day": 9,
+    "category": "sports",
+    "paidFrom": "main",
+    "remind": true,
+    "debtId": null,
+    "start": "2026-03-01"
+   },
+   {
+    "id": "r4",
+    "name": "Electricity",
+    "amount": 100000,
+    "repeat": "monthly",
+    "day": 12,
+    "category": "bills",
+    "paidFrom": "main",
+    "remind": true,
+    "debtId": null,
+    "start": "2026-03-01"
+   },
+   {
+    "id": "r5",
+    "name": "Loan",
+    "amount": 210000,
+    "repeat": "monthly",
+    "day": 18,
+    "category": "bills.loan",
+    "paidFrom": "main",
+    "remind": true,
+    "debtId": "d1",
+    "start": "2026-03-01"
+   },
+   {
+    "id": "r6",
+    "name": "Phone plan",
+    "amount": 45000,
+    "repeat": "monthly",
+    "day": 22,
+    "category": "bills.phone",
+    "paidFrom": "main",
+    "remind": true,
+    "debtId": null,
+    "start": "2026-03-01"
+   },
+   {
+    "id": "r7",
+    "name": "Netflix",
+    "amount": 45000,
+    "repeat": "monthly",
+    "day": 25,
+    "category": "fun",
+    "paidFrom": "main",
+    "remind": true,
+    "debtId": null,
+    "start": "2026-03-01"
+   },
+   {
+    "id": "r8",
+    "name": "Rent",
+    "amount": 500000,
+    "repeat": "monthly",
+    "day": 28,
+    "category": "home.rent",
+    "paidFrom": "main",
+    "remind": true,
+    "debtId": null,
+    "start": "2026-03-01"
+   }
+  ],
+  "debts": [
+   {
+    "id": "d1",
+    "kind": "owe",
+    "person": "Bank loan",
+    "icon": "bank",
+    "total": 4200000,
+    "dueDate": null,
+    "installments": true,
+    "recurringId": "r5",
+    "note": null,
+    "created": "2026-02-18"
+   },
+   {
+    "id": "d2",
+    "kind": "owe",
+    "person": "Brother",
+    "icon": "person",
+    "total": 300000,
+    "dueDate": null,
+    "installments": false,
+    "note": "Personal",
+    "created": "2026-10-05"
+   },
+   {
+    "id": "d3",
+    "kind": "owed",
+    "person": "Ahmet",
+    "icon": "person",
+    "total": 150000,
+    "dueDate": "2026-11-30",
+    "lentTx": "lend 2 Nov from savings",
+    "created": "2026-11-02"
+   },
+   {
+    "id": "d4",
+    "kind": "owed",
+    "person": "Yusuf",
+    "icon": "person",
+    "total": 100000,
+    "dueDate": null,
+    "lentTx": "lend 20 Sep from main",
+    "created": "2026-09-20"
+   }
+  ],
+  "periods": [
+   {
+    "start": "2026-03-01",
+    "baseBudget": 2800000
+   },
+   {
+    "start": "2026-04-01",
+    "baseBudget": 2800000
+   },
+   {
+    "start": "2026-05-01",
+    "baseBudget": 2800000
+   },
+   {
+    "start": "2026-06-01",
+    "baseBudget": 2800000
+   },
+   {
+    "start": "2026-07-01",
+    "baseBudget": 2800000
+   },
+   {
+    "start": "2026-08-01",
+    "baseBudget": 2800000
+   },
+   {
+    "start": "2026-09-01",
+    "baseBudget": 2800000
+   },
+   {
+    "start": "2026-10-01",
+    "baseBudget": 2800000
+   },
+   {
+    "start": "2026-11-01",
+    "baseBudget": 2800000
+   }
+  ],
+  "categoryRules": [],
+  "settings": {
+   "appLock": true,
+   "reminders": true,
+   "hideAmounts": false,
+   "backupLast": "today (display only)"
+  },
+  "demoReceipt": {
+   "merchant": "Migros",
+   "date": "2026-11-16T18:42",
+   "total": 64280,
+   "paidFrom": "main",
+   "items": [
+    {
+     "name": "Milk 1L",
+     "price": 4250,
+     "category": "food.groceries",
+     "confidence": "sure"
+    },
+    {
+     "name": "Bread",
+     "price": 1200,
+     "category": "food.groceries",
+     "confidence": "sure"
+    },
+    {
+     "name": "Shampoo 500ml",
+     "price": 18990,
+     "category": "personal_care",
+     "confidence": "check"
+    },
+    {
+     "name": "Chocolate bar",
+     "price": 3840,
+     "category": "food",
+     "confidence": "sure"
+    },
+    {
+     "name": "KRM 250",
+     "price": 36000,
+     "category": null,
+     "confidence": "needs_you"
+    }
+   ],
+   "mismatchVariant": {
+    "receiptTotal": 70000,
+    "note": "ReceiptMismatch board: same items, printed total 700,00"
+   }
+  }
+ },
+ "transactions": [
+  {
+   "id": "t0001",
+   "kind": "opening_balance",
+   "date": "2026-03-01T00:00",
+   "amount": 106450,
+   "to": "main",
+   "note": null
+  },
+  {
+   "id": "t0002",
+   "kind": "opening_balance",
+   "date": "2026-03-01T00:00",
+   "amount": 445090,
+   "to": "cash"
+  },
+  {
+   "id": "t0003",
+   "kind": "opening_balance",
+   "date": "2026-03-01T00:00",
+   "amount": 0,
+   "to": "savings"
+  },
+  {
+   "id": "t0004",
+   "kind": "income",
+   "date": "2026-03-01T09:00",
+   "amount": 2800000,
+   "to": "main",
+   "category": "salary",
+   "merchant": "Salary",
+   "countInBudget": false
+  },
+  {
+   "id": "t0013",
+   "kind": "transfer",
+   "date": "2026-03-02T09:30",
+   "amount": 150000,
+   "frm": "main",
+   "to": "g_emergency",
+   "note": null
+  },
+  {
+   "id": "t0014",
+   "kind": "transfer",
+   "date": "2026-03-02T18:00",
+   "amount": 200000,
+   "frm": "main",
+   "to": "cash",
+   "note": "ATM"
+  },
+  {
+   "id": "t0005",
+   "kind": "expense",
+   "date": "2026-03-03T10:00",
+   "amount": 150000,
+   "frm": "main",
+   "category": "bills.insurance",
+   "merchant": "Insurance",
+   "recurringId": "r1",
+   "occurrence": "2026-03",
+   "debtId": null
+  },
+  {
+   "id": "t0015",
+   "kind": "expense",
+   "date": "2026-03-04T13:00",
+   "amount": 121220,
+   "frm": "main",
+   "category": "food.groceries",
+   "merchant": "Migros"
+  },
+  {
+   "id": "t0019",
+   "kind": "expense",
+   "date": "2026-03-05T13:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "transport.fuel",
+   "merchant": "Fuel"
+  },
+  {
+   "id": "t0018",
+   "kind": "expense",
+   "date": "2026-03-06T13:00",
+   "amount": 45600,
+   "frm": "cash",
+   "category": "food.coffee",
+   "merchant": "Coffee"
+  },
+  {
+   "id": "t0006",
+   "kind": "expense",
+   "date": "2026-03-08T10:00",
+   "amount": 60000,
+   "frm": "main",
+   "category": "bills.internet",
+   "merchant": "Internet",
+   "recurringId": "r2",
+   "occurrence": "2026-03",
+   "debtId": null
+  },
+  {
+   "id": "t0007",
+   "kind": "expense",
+   "date": "2026-03-09T10:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "sports",
+   "merchant": "Gym",
+   "recurringId": "r3",
+   "occurrence": "2026-03",
+   "debtId": null
+  },
+  {
+   "id": "t0016",
+   "kind": "expense",
+   "date": "2026-03-11T13:00",
+   "amount": 99180,
+   "frm": "cash",
+   "category": "food.groceries",
+   "merchant": "BİM"
+  },
+  {
+   "id": "t0008",
+   "kind": "expense",
+   "date": "2026-03-12T19:00",
+   "amount": 100000,
+   "frm": "main",
+   "category": "bills",
+   "merchant": "Electricity",
+   "recurringId": "r4",
+   "occurrence": "2026-03",
+   "debtId": null
+  },
+  {
+   "id": "t0017",
+   "kind": "expense",
+   "date": "2026-03-14T13:00",
+   "amount": 114000,
+   "frm": "main",
+   "category": "food.restaurants",
+   "merchant": "Dinner out"
+  },
+  {
+   "id": "t0020",
+   "kind": "expense",
+   "date": "2026-03-15T13:00",
+   "amount": 50000,
+   "frm": "cash",
+   "category": "transport.public",
+   "merchant": "İstanbulkart"
+  },
+  {
+   "id": "t0021",
+   "kind": "expense",
+   "date": "2026-03-17T13:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "health",
+   "merchant": "Pharmacy"
+  },
+  {
+   "id": "t0009",
+   "kind": "expense",
+   "date": "2026-03-18T10:00",
+   "amount": 210000,
+   "frm": "main",
+   "category": "bills.loan",
+   "merchant": "Loan",
+   "recurringId": "r5",
+   "occurrence": "2026-03",
+   "debtId": "d1"
+  },
+  {
+   "id": "t0024",
+   "kind": "expense",
+   "date": "2026-03-19T13:00",
+   "amount": 25000,
+   "frm": "cash",
+   "category": "personal_care",
+   "merchant": "Barber"
+  },
+  {
+   "id": "t0022",
+   "kind": "expense",
+   "date": "2026-03-20T13:00",
+   "amount": 105000,
+   "frm": "main",
+   "category": "shopping",
+   "merchant": "Clothes"
+  },
+  {
+   "id": "t0023",
+   "kind": "expense",
+   "date": "2026-03-21T13:00",
+   "amount": 40000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Cinema"
+  },
+  {
+   "id": "t0010",
+   "kind": "expense",
+   "date": "2026-03-22T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "bills.phone",
+   "merchant": "Phone plan",
+   "recurringId": "r6",
+   "occurrence": "2026-03",
+   "debtId": null
+  },
+  {
+   "id": "t0011",
+   "kind": "expense",
+   "date": "2026-03-25T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Netflix",
+   "recurringId": "r7",
+   "occurrence": "2026-03",
+   "debtId": null
+  },
+  {
+   "id": "t0012",
+   "kind": "expense",
+   "date": "2026-03-28T10:00",
+   "amount": 500000,
+   "frm": "main",
+   "category": "home.rent",
+   "merchant": "Rent",
+   "recurringId": "r8",
+   "occurrence": "2026-03",
+   "debtId": null
+  },
+  {
+   "id": "t0205",
+   "kind": "month_end",
+   "date": "2026-03-31T23:59",
+   "amount": 715000,
+   "frm": "main",
+   "to": "savings",
+   "note": "Month-end leftover",
+   "system": true
+  },
+  {
+   "id": "t0025",
+   "kind": "income",
+   "date": "2026-04-01T09:00",
+   "amount": 2800000,
+   "to": "main",
+   "category": "salary",
+   "merchant": "Salary",
+   "countInBudget": false
+  },
+  {
+   "id": "t0034",
+   "kind": "transfer",
+   "date": "2026-04-02T09:30",
+   "amount": 150000,
+   "frm": "main",
+   "to": "g_emergency",
+   "note": null
+  },
+  {
+   "id": "t0035",
+   "kind": "transfer",
+   "date": "2026-04-02T18:00",
+   "amount": 200000,
+   "frm": "main",
+   "to": "cash",
+   "note": "ATM"
+  },
+  {
+   "id": "t0026",
+   "kind": "expense",
+   "date": "2026-04-03T10:00",
+   "amount": 150000,
+   "frm": "main",
+   "category": "bills.insurance",
+   "merchant": "Insurance",
+   "recurringId": "r1",
+   "occurrence": "2026-04",
+   "debtId": null
+  },
+  {
+   "id": "t0036",
+   "kind": "expense",
+   "date": "2026-04-04T13:00",
+   "amount": 133980,
+   "frm": "main",
+   "category": "food.groceries",
+   "merchant": "Migros"
+  },
+  {
+   "id": "t0040",
+   "kind": "expense",
+   "date": "2026-04-05T13:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "transport.fuel",
+   "merchant": "Fuel"
+  },
+  {
+   "id": "t0039",
+   "kind": "expense",
+   "date": "2026-04-06T13:00",
+   "amount": 50400,
+   "frm": "cash",
+   "category": "food.coffee",
+   "merchant": "Coffee"
+  },
+  {
+   "id": "t0027",
+   "kind": "expense",
+   "date": "2026-04-08T10:00",
+   "amount": 60000,
+   "frm": "main",
+   "category": "bills.internet",
+   "merchant": "Internet",
+   "recurringId": "r2",
+   "occurrence": "2026-04",
+   "debtId": null
+  },
+  {
+   "id": "t0028",
+   "kind": "expense",
+   "date": "2026-04-09T10:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "sports",
+   "merchant": "Gym",
+   "recurringId": "r3",
+   "occurrence": "2026-04",
+   "debtId": null
+  },
+  {
+   "id": "t0037",
+   "kind": "expense",
+   "date": "2026-04-11T13:00",
+   "amount": 109620,
+   "frm": "cash",
+   "category": "food.groceries",
+   "merchant": "BİM"
+  },
+  {
+   "id": "t0029",
+   "kind": "expense",
+   "date": "2026-04-12T19:00",
+   "amount": 100000,
+   "frm": "main",
+   "category": "bills",
+   "merchant": "Electricity",
+   "recurringId": "r4",
+   "occurrence": "2026-04",
+   "debtId": null
+  },
+  {
+   "id": "t0038",
+   "kind": "expense",
+   "date": "2026-04-14T13:00",
+   "amount": 126000,
+   "frm": "main",
+   "category": "food.restaurants",
+   "merchant": "Dinner out"
+  },
+  {
+   "id": "t0041",
+   "kind": "expense",
+   "date": "2026-04-15T13:00",
+   "amount": 50000,
+   "frm": "cash",
+   "category": "transport.public",
+   "merchant": "İstanbulkart"
+  },
+  {
+   "id": "t0042",
+   "kind": "expense",
+   "date": "2026-04-17T13:00",
+   "amount": 75000,
+   "frm": "main",
+   "category": "health",
+   "merchant": "Pharmacy"
+  },
+  {
+   "id": "t0030",
+   "kind": "expense",
+   "date": "2026-04-18T10:00",
+   "amount": 210000,
+   "frm": "main",
+   "category": "bills.loan",
+   "merchant": "Loan",
+   "recurringId": "r5",
+   "occurrence": "2026-04",
+   "debtId": "d1"
+  },
+  {
+   "id": "t0045",
+   "kind": "expense",
+   "date": "2026-04-19T13:00",
+   "amount": 25000,
+   "frm": "cash",
+   "category": "personal_care",
+   "merchant": "Barber"
+  },
+  {
+   "id": "t0043",
+   "kind": "expense",
+   "date": "2026-04-20T13:00",
+   "amount": 105000,
+   "frm": "main",
+   "category": "shopping",
+   "merchant": "Home items"
+  },
+  {
+   "id": "t0044",
+   "kind": "expense",
+   "date": "2026-04-21T13:00",
+   "amount": 40000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Cinema"
+  },
+  {
+   "id": "t0031",
+   "kind": "expense",
+   "date": "2026-04-22T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "bills.phone",
+   "merchant": "Phone plan",
+   "recurringId": "r6",
+   "occurrence": "2026-04",
+   "debtId": null
+  },
+  {
+   "id": "t0032",
+   "kind": "expense",
+   "date": "2026-04-25T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Netflix",
+   "recurringId": "r7",
+   "occurrence": "2026-04",
+   "debtId": null
+  },
+  {
+   "id": "t0033",
+   "kind": "expense",
+   "date": "2026-04-28T10:00",
+   "amount": 500000,
+   "frm": "main",
+   "category": "home.rent",
+   "merchant": "Rent",
+   "recurringId": "r8",
+   "occurrence": "2026-04",
+   "debtId": null
+  },
+  {
+   "id": "t0206",
+   "kind": "month_end",
+   "date": "2026-04-30T23:59",
+   "amount": 645000,
+   "frm": "main",
+   "to": "savings",
+   "note": "Month-end leftover",
+   "system": true
+  },
+  {
+   "id": "t0046",
+   "kind": "income",
+   "date": "2026-05-01T09:00",
+   "amount": 2800000,
+   "to": "main",
+   "category": "salary",
+   "merchant": "Salary",
+   "countInBudget": false
+  },
+  {
+   "id": "t0055",
+   "kind": "transfer",
+   "date": "2026-05-02T09:30",
+   "amount": 150000,
+   "frm": "main",
+   "to": "g_emergency",
+   "note": null
+  },
+  {
+   "id": "t0057",
+   "kind": "transfer",
+   "date": "2026-05-02T18:00",
+   "amount": 200000,
+   "frm": "main",
+   "to": "cash",
+   "note": "ATM"
+  },
+  {
+   "id": "t0056",
+   "kind": "transfer",
+   "date": "2026-05-03T09:40",
+   "amount": 90000,
+   "frm": "main",
+   "to": "g_laptop"
+  },
+  {
+   "id": "t0047",
+   "kind": "expense",
+   "date": "2026-05-03T10:00",
+   "amount": 150000,
+   "frm": "main",
+   "category": "bills.insurance",
+   "merchant": "Insurance",
+   "recurringId": "r1",
+   "occurrence": "2026-05",
+   "debtId": null
+  },
+  {
+   "id": "t0058",
+   "kind": "expense",
+   "date": "2026-05-04T13:00",
+   "amount": 127600,
+   "frm": "main",
+   "category": "food.groceries",
+   "merchant": "Migros"
+  },
+  {
+   "id": "t0062",
+   "kind": "expense",
+   "date": "2026-05-05T13:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "transport.fuel",
+   "merchant": "Fuel"
+  },
+  {
+   "id": "t0061",
+   "kind": "expense",
+   "date": "2026-05-06T13:00",
+   "amount": 48000,
+   "frm": "cash",
+   "category": "food.coffee",
+   "merchant": "Coffee"
+  },
+  {
+   "id": "t0048",
+   "kind": "expense",
+   "date": "2026-05-08T10:00",
+   "amount": 60000,
+   "frm": "main",
+   "category": "bills.internet",
+   "merchant": "Internet",
+   "recurringId": "r2",
+   "occurrence": "2026-05",
+   "debtId": null
+  },
+  {
+   "id": "t0049",
+   "kind": "expense",
+   "date": "2026-05-09T10:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "sports",
+   "merchant": "Gym",
+   "recurringId": "r3",
+   "occurrence": "2026-05",
+   "debtId": null
+  },
+  {
+   "id": "t0059",
+   "kind": "expense",
+   "date": "2026-05-11T13:00",
+   "amount": 104400,
+   "frm": "cash",
+   "category": "food.groceries",
+   "merchant": "BİM"
+  },
+  {
+   "id": "t0050",
+   "kind": "expense",
+   "date": "2026-05-12T19:00",
+   "amount": 100000,
+   "frm": "main",
+   "category": "bills",
+   "merchant": "Electricity",
+   "recurringId": "r4",
+   "occurrence": "2026-05",
+   "debtId": null
+  },
+  {
+   "id": "t0060",
+   "kind": "expense",
+   "date": "2026-05-14T13:00",
+   "amount": 120000,
+   "frm": "main",
+   "category": "food.restaurants",
+   "merchant": "Dinner out"
+  },
+  {
+   "id": "t0063",
+   "kind": "expense",
+   "date": "2026-05-15T13:00",
+   "amount": 50000,
+   "frm": "cash",
+   "category": "transport.public",
+   "merchant": "İstanbulkart"
+  },
+  {
+   "id": "t0064",
+   "kind": "expense",
+   "date": "2026-05-17T13:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "health",
+   "merchant": "Pharmacy"
+  },
+  {
+   "id": "t0051",
+   "kind": "expense",
+   "date": "2026-05-18T10:00",
+   "amount": 210000,
+   "frm": "main",
+   "category": "bills.loan",
+   "merchant": "Loan",
+   "recurringId": "r5",
+   "occurrence": "2026-05",
+   "debtId": "d1"
+  },
+  {
+   "id": "t0067",
+   "kind": "expense",
+   "date": "2026-05-19T13:00",
+   "amount": 25000,
+   "frm": "cash",
+   "category": "personal_care",
+   "merchant": "Barber"
+  },
+  {
+   "id": "t0065",
+   "kind": "expense",
+   "date": "2026-05-20T13:00",
+   "amount": 105000,
+   "frm": "main",
+   "category": "shopping",
+   "merchant": "Clothes"
+  },
+  {
+   "id": "t0066",
+   "kind": "expense",
+   "date": "2026-05-21T13:00",
+   "amount": 40000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Cinema"
+  },
+  {
+   "id": "t0052",
+   "kind": "expense",
+   "date": "2026-05-22T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "bills.phone",
+   "merchant": "Phone plan",
+   "recurringId": "r6",
+   "occurrence": "2026-05",
+   "debtId": null
+  },
+  {
+   "id": "t0053",
+   "kind": "expense",
+   "date": "2026-05-25T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Netflix",
+   "recurringId": "r7",
+   "occurrence": "2026-05",
+   "debtId": null
+  },
+  {
+   "id": "t0054",
+   "kind": "expense",
+   "date": "2026-05-28T10:00",
+   "amount": 500000,
+   "frm": "main",
+   "category": "home.rent",
+   "merchant": "Rent",
+   "recurringId": "r8",
+   "occurrence": "2026-05",
+   "debtId": null
+  },
+  {
+   "id": "t0207",
+   "kind": "month_end",
+   "date": "2026-05-31T23:59",
+   "amount": 605000,
+   "frm": "main",
+   "to": "savings",
+   "note": "Month-end leftover",
+   "system": true
+  },
+  {
+   "id": "t0068",
+   "kind": "income",
+   "date": "2026-06-01T09:00",
+   "amount": 2800000,
+   "to": "main",
+   "category": "salary",
+   "merchant": "Salary",
+   "countInBudget": false
+  },
+  {
+   "id": "t0077",
+   "kind": "transfer",
+   "date": "2026-06-02T09:30",
+   "amount": 150000,
+   "frm": "main",
+   "to": "g_emergency",
+   "note": null
+  },
+  {
+   "id": "t0079",
+   "kind": "transfer",
+   "date": "2026-06-02T18:00",
+   "amount": 200000,
+   "frm": "main",
+   "to": "cash",
+   "note": "ATM"
+  },
+  {
+   "id": "t0078",
+   "kind": "transfer",
+   "date": "2026-06-03T09:40",
+   "amount": 90000,
+   "frm": "main",
+   "to": "g_laptop"
+  },
+  {
+   "id": "t0069",
+   "kind": "expense",
+   "date": "2026-06-03T10:00",
+   "amount": 150000,
+   "frm": "main",
+   "category": "bills.insurance",
+   "merchant": "Insurance",
+   "recurringId": "r1",
+   "occurrence": "2026-06",
+   "debtId": null
+  },
+  {
+   "id": "t0080",
+   "kind": "expense",
+   "date": "2026-06-04T13:00",
+   "amount": 130790,
+   "frm": "main",
+   "category": "food.groceries",
+   "merchant": "Migros"
+  },
+  {
+   "id": "t0084",
+   "kind": "expense",
+   "date": "2026-06-05T13:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "transport.fuel",
+   "merchant": "Fuel"
+  },
+  {
+   "id": "t0083",
+   "kind": "expense",
+   "date": "2026-06-06T13:00",
+   "amount": 49200,
+   "frm": "cash",
+   "category": "food.coffee",
+   "merchant": "Coffee"
+  },
+  {
+   "id": "t0070",
+   "kind": "expense",
+   "date": "2026-06-08T10:00",
+   "amount": 60000,
+   "frm": "main",
+   "category": "bills.internet",
+   "merchant": "Internet",
+   "recurringId": "r2",
+   "occurrence": "2026-06",
+   "debtId": null
+  },
+  {
+   "id": "t0071",
+   "kind": "expense",
+   "date": "2026-06-09T10:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "sports",
+   "merchant": "Gym",
+   "recurringId": "r3",
+   "occurrence": "2026-06",
+   "debtId": null
+  },
+  {
+   "id": "t0081",
+   "kind": "expense",
+   "date": "2026-06-11T13:00",
+   "amount": 107010,
+   "frm": "cash",
+   "category": "food.groceries",
+   "merchant": "BİM"
+  },
+  {
+   "id": "t0072",
+   "kind": "expense",
+   "date": "2026-06-12T19:00",
+   "amount": 100000,
+   "frm": "main",
+   "category": "bills",
+   "merchant": "Electricity",
+   "recurringId": "r4",
+   "occurrence": "2026-06",
+   "debtId": null
+  },
+  {
+   "id": "t0082",
+   "kind": "expense",
+   "date": "2026-06-14T13:00",
+   "amount": 123000,
+   "frm": "main",
+   "category": "food.restaurants",
+   "merchant": "Dinner out"
+  },
+  {
+   "id": "t0085",
+   "kind": "expense",
+   "date": "2026-06-15T13:00",
+   "amount": 50000,
+   "frm": "cash",
+   "category": "transport.public",
+   "merchant": "İstanbulkart"
+  },
+  {
+   "id": "t0086",
+   "kind": "expense",
+   "date": "2026-06-17T13:00",
+   "amount": 75000,
+   "frm": "main",
+   "category": "health",
+   "merchant": "Pharmacy"
+  },
+  {
+   "id": "t0073",
+   "kind": "expense",
+   "date": "2026-06-18T10:00",
+   "amount": 210000,
+   "frm": "main",
+   "category": "bills.loan",
+   "merchant": "Loan",
+   "recurringId": "r5",
+   "occurrence": "2026-06",
+   "debtId": "d1"
+  },
+  {
+   "id": "t0089",
+   "kind": "expense",
+   "date": "2026-06-19T13:00",
+   "amount": 25000,
+   "frm": "cash",
+   "category": "personal_care",
+   "merchant": "Barber"
+  },
+  {
+   "id": "t0087",
+   "kind": "expense",
+   "date": "2026-06-20T13:00",
+   "amount": 105000,
+   "frm": "main",
+   "category": "shopping",
+   "merchant": "Home items"
+  },
+  {
+   "id": "t0088",
+   "kind": "expense",
+   "date": "2026-06-21T13:00",
+   "amount": 40000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Cinema"
+  },
+  {
+   "id": "t0074",
+   "kind": "expense",
+   "date": "2026-06-22T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "bills.phone",
+   "merchant": "Phone plan",
+   "recurringId": "r6",
+   "occurrence": "2026-06",
+   "debtId": null
+  },
+  {
+   "id": "t0075",
+   "kind": "expense",
+   "date": "2026-06-25T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Netflix",
+   "recurringId": "r7",
+   "occurrence": "2026-06",
+   "debtId": null
+  },
+  {
+   "id": "t0076",
+   "kind": "expense",
+   "date": "2026-06-28T10:00",
+   "amount": 500000,
+   "frm": "main",
+   "category": "home.rent",
+   "merchant": "Rent",
+   "recurringId": "r8",
+   "occurrence": "2026-06",
+   "debtId": null
+  },
+  {
+   "id": "t0208",
+   "kind": "month_end",
+   "date": "2026-06-30T23:59",
+   "amount": 565000,
+   "frm": "main",
+   "to": "savings",
+   "note": "Month-end leftover",
+   "system": true
+  },
+  {
+   "id": "t0213",
+   "kind": "transfer",
+   "date": "2026-06-30T23:59",
+   "amount": 220000,
+   "frm": "savings",
+   "to": "g_emergency",
+   "note": null
+  },
+  {
+   "id": "t0090",
+   "kind": "income",
+   "date": "2026-07-01T09:00",
+   "amount": 2800000,
+   "to": "main",
+   "category": "salary",
+   "merchant": "Salary",
+   "countInBudget": false
+  },
+  {
+   "id": "t0099",
+   "kind": "transfer",
+   "date": "2026-07-02T09:30",
+   "amount": 150000,
+   "frm": "main",
+   "to": "g_emergency",
+   "note": null
+  },
+  {
+   "id": "t0101",
+   "kind": "transfer",
+   "date": "2026-07-02T18:00",
+   "amount": 200000,
+   "frm": "main",
+   "to": "cash",
+   "note": "ATM"
+  },
+  {
+   "id": "t0100",
+   "kind": "transfer",
+   "date": "2026-07-03T09:40",
+   "amount": 90000,
+   "frm": "main",
+   "to": "g_laptop"
+  },
+  {
+   "id": "t0091",
+   "kind": "expense",
+   "date": "2026-07-03T10:00",
+   "amount": 150000,
+   "frm": "main",
+   "category": "bills.insurance",
+   "merchant": "Insurance",
+   "recurringId": "r1",
+   "occurrence": "2026-07",
+   "debtId": null
+  },
+  {
+   "id": "t0102",
+   "kind": "expense",
+   "date": "2026-07-04T13:00",
+   "amount": 153120,
+   "frm": "main",
+   "category": "food.groceries",
+   "merchant": "Migros"
+  },
+  {
+   "id": "t0106",
+   "kind": "expense",
+   "date": "2026-07-05T13:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "transport.fuel",
+   "merchant": "Fuel"
+  },
+  {
+   "id": "t0105",
+   "kind": "expense",
+   "date": "2026-07-06T13:00",
+   "amount": 57600,
+   "frm": "cash",
+   "category": "food.coffee",
+   "merchant": "Coffee"
+  },
+  {
+   "id": "t0092",
+   "kind": "expense",
+   "date": "2026-07-08T10:00",
+   "amount": 60000,
+   "frm": "main",
+   "category": "bills.internet",
+   "merchant": "Internet",
+   "recurringId": "r2",
+   "occurrence": "2026-07",
+   "debtId": null
+  },
+  {
+   "id": "t0093",
+   "kind": "expense",
+   "date": "2026-07-09T10:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "sports",
+   "merchant": "Gym",
+   "recurringId": "r3",
+   "occurrence": "2026-07",
+   "debtId": null
+  },
+  {
+   "id": "t0103",
+   "kind": "expense",
+   "date": "2026-07-11T13:00",
+   "amount": 125280,
+   "frm": "cash",
+   "category": "food.groceries",
+   "merchant": "BİM"
+  },
+  {
+   "id": "t0094",
+   "kind": "expense",
+   "date": "2026-07-12T19:00",
+   "amount": 100000,
+   "frm": "main",
+   "category": "bills",
+   "merchant": "Electricity",
+   "recurringId": "r4",
+   "occurrence": "2026-07",
+   "debtId": null
+  },
+  {
+   "id": "t0104",
+   "kind": "expense",
+   "date": "2026-07-14T13:00",
+   "amount": 144000,
+   "frm": "main",
+   "category": "food.restaurants",
+   "merchant": "Dinner out"
+  },
+  {
+   "id": "t0107",
+   "kind": "expense",
+   "date": "2026-07-15T13:00",
+   "amount": 50000,
+   "frm": "cash",
+   "category": "transport.public",
+   "merchant": "İstanbulkart"
+  },
+  {
+   "id": "t0108",
+   "kind": "expense",
+   "date": "2026-07-17T13:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "health",
+   "merchant": "Pharmacy"
+  },
+  {
+   "id": "t0095",
+   "kind": "expense",
+   "date": "2026-07-18T10:00",
+   "amount": 210000,
+   "frm": "main",
+   "category": "bills.loan",
+   "merchant": "Loan",
+   "recurringId": "r5",
+   "occurrence": "2026-07",
+   "debtId": "d1"
+  },
+  {
+   "id": "t0111",
+   "kind": "expense",
+   "date": "2026-07-19T13:00",
+   "amount": 25000,
+   "frm": "cash",
+   "category": "personal_care",
+   "merchant": "Barber"
+  },
+  {
+   "id": "t0109",
+   "kind": "expense",
+   "date": "2026-07-20T13:00",
+   "amount": 105000,
+   "frm": "main",
+   "category": "shopping",
+   "merchant": "Clothes"
+  },
+  {
+   "id": "t0110",
+   "kind": "expense",
+   "date": "2026-07-21T13:00",
+   "amount": 40000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Cinema"
+  },
+  {
+   "id": "t0096",
+   "kind": "expense",
+   "date": "2026-07-22T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "bills.phone",
+   "merchant": "Phone plan",
+   "recurringId": "r6",
+   "occurrence": "2026-07",
+   "debtId": null
+  },
+  {
+   "id": "t0097",
+   "kind": "expense",
+   "date": "2026-07-25T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Netflix",
+   "recurringId": "r7",
+   "occurrence": "2026-07",
+   "debtId": null
+  },
+  {
+   "id": "t0098",
+   "kind": "expense",
+   "date": "2026-07-28T10:00",
+   "amount": 500000,
+   "frm": "main",
+   "category": "home.rent",
+   "merchant": "Rent",
+   "recurringId": "r8",
+   "occurrence": "2026-07",
+   "debtId": null
+  },
+  {
+   "id": "t0209",
+   "kind": "month_end",
+   "date": "2026-07-31T23:59",
+   "amount": 525000,
+   "frm": "main",
+   "to": "savings",
+   "note": "Month-end leftover",
+   "system": true
+  },
+  {
+   "id": "t0112",
+   "kind": "income",
+   "date": "2026-08-01T09:00",
+   "amount": 2800000,
+   "to": "main",
+   "category": "salary",
+   "merchant": "Salary",
+   "countInBudget": false
+  },
+  {
+   "id": "t0121",
+   "kind": "transfer",
+   "date": "2026-08-02T09:30",
+   "amount": 150000,
+   "frm": "main",
+   "to": "g_emergency",
+   "note": null
+  },
+  {
+   "id": "t0123",
+   "kind": "transfer",
+   "date": "2026-08-02T18:00",
+   "amount": 200000,
+   "frm": "main",
+   "to": "cash",
+   "note": "ATM"
+  },
+  {
+   "id": "t0122",
+   "kind": "transfer",
+   "date": "2026-08-03T09:40",
+   "amount": 90000,
+   "frm": "main",
+   "to": "g_laptop"
+  },
+  {
+   "id": "t0113",
+   "kind": "expense",
+   "date": "2026-08-03T10:00",
+   "amount": 150000,
+   "frm": "main",
+   "category": "bills.insurance",
+   "merchant": "Insurance",
+   "recurringId": "r1",
+   "occurrence": "2026-08",
+   "debtId": null
+  },
+  {
+   "id": "t0124",
+   "kind": "expense",
+   "date": "2026-08-04T13:00",
+   "amount": 124410,
+   "frm": "main",
+   "category": "food.groceries",
+   "merchant": "Migros"
+  },
+  {
+   "id": "t0128",
+   "kind": "expense",
+   "date": "2026-08-05T13:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "transport.fuel",
+   "merchant": "Fuel"
+  },
+  {
+   "id": "t0127",
+   "kind": "expense",
+   "date": "2026-08-06T13:00",
+   "amount": 46800,
+   "frm": "cash",
+   "category": "food.coffee",
+   "merchant": "Coffee"
+  },
+  {
+   "id": "t0114",
+   "kind": "expense",
+   "date": "2026-08-08T10:00",
+   "amount": 60000,
+   "frm": "main",
+   "category": "bills.internet",
+   "merchant": "Internet",
+   "recurringId": "r2",
+   "occurrence": "2026-08",
+   "debtId": null
+  },
+  {
+   "id": "t0115",
+   "kind": "expense",
+   "date": "2026-08-09T10:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "sports",
+   "merchant": "Gym",
+   "recurringId": "r3",
+   "occurrence": "2026-08",
+   "debtId": null
+  },
+  {
+   "id": "t0215",
+   "kind": "expense",
+   "date": "2026-08-10T14:00",
+   "amount": 1500000,
+   "frm": "savings",
+   "category": "fun",
+   "merchant": "Summer holiday"
+  },
+  {
+   "id": "t0125",
+   "kind": "expense",
+   "date": "2026-08-11T13:00",
+   "amount": 101790,
+   "frm": "cash",
+   "category": "food.groceries",
+   "merchant": "BİM"
+  },
+  {
+   "id": "t0116",
+   "kind": "expense",
+   "date": "2026-08-12T19:00",
+   "amount": 100000,
+   "frm": "main",
+   "category": "bills",
+   "merchant": "Electricity",
+   "recurringId": "r4",
+   "occurrence": "2026-08",
+   "debtId": null
+  },
+  {
+   "id": "t0126",
+   "kind": "expense",
+   "date": "2026-08-14T13:00",
+   "amount": 117000,
+   "frm": "main",
+   "category": "food.restaurants",
+   "merchant": "Dinner out"
+  },
+  {
+   "id": "t0129",
+   "kind": "expense",
+   "date": "2026-08-15T13:00",
+   "amount": 50000,
+   "frm": "cash",
+   "category": "transport.public",
+   "merchant": "İstanbulkart"
+  },
+  {
+   "id": "t0130",
+   "kind": "expense",
+   "date": "2026-08-17T13:00",
+   "amount": 75000,
+   "frm": "main",
+   "category": "health",
+   "merchant": "Pharmacy"
+  },
+  {
+   "id": "t0117",
+   "kind": "expense",
+   "date": "2026-08-18T10:00",
+   "amount": 210000,
+   "frm": "main",
+   "category": "bills.loan",
+   "merchant": "Loan",
+   "recurringId": "r5",
+   "occurrence": "2026-08",
+   "debtId": "d1"
+  },
+  {
+   "id": "t0133",
+   "kind": "expense",
+   "date": "2026-08-19T13:00",
+   "amount": 25000,
+   "frm": "cash",
+   "category": "personal_care",
+   "merchant": "Barber"
+  },
+  {
+   "id": "t0131",
+   "kind": "expense",
+   "date": "2026-08-20T13:00",
+   "amount": 105000,
+   "frm": "main",
+   "category": "shopping",
+   "merchant": "Home items"
+  },
+  {
+   "id": "t0132",
+   "kind": "expense",
+   "date": "2026-08-21T13:00",
+   "amount": 40000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Cinema"
+  },
+  {
+   "id": "t0118",
+   "kind": "expense",
+   "date": "2026-08-22T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "bills.phone",
+   "merchant": "Phone plan",
+   "recurringId": "r6",
+   "occurrence": "2026-08",
+   "debtId": null
+  },
+  {
+   "id": "t0119",
+   "kind": "expense",
+   "date": "2026-08-25T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Netflix",
+   "recurringId": "r7",
+   "occurrence": "2026-08",
+   "debtId": null
+  },
+  {
+   "id": "t0120",
+   "kind": "expense",
+   "date": "2026-08-28T10:00",
+   "amount": 500000,
+   "frm": "main",
+   "category": "home.rent",
+   "merchant": "Rent",
+   "recurringId": "r8",
+   "occurrence": "2026-08",
+   "debtId": null
+  },
+  {
+   "id": "t0210",
+   "kind": "month_end",
+   "date": "2026-08-31T23:59",
+   "amount": 585000,
+   "frm": "main",
+   "to": "savings",
+   "note": "Month-end leftover",
+   "system": true
+  },
+  {
+   "id": "t0134",
+   "kind": "income",
+   "date": "2026-09-01T09:00",
+   "amount": 2800000,
+   "to": "main",
+   "category": "salary",
+   "merchant": "Salary",
+   "countInBudget": false
+  },
+  {
+   "id": "t0143",
+   "kind": "transfer",
+   "date": "2026-09-01T09:30",
+   "amount": 150000,
+   "frm": "main",
+   "to": "g_emergency",
+   "note": null
+  },
+  {
+   "id": "t0145",
+   "kind": "transfer",
+   "date": "2026-09-02T18:00",
+   "amount": 200000,
+   "frm": "main",
+   "to": "cash",
+   "note": "ATM"
+  },
+  {
+   "id": "t0144",
+   "kind": "transfer",
+   "date": "2026-09-03T09:40",
+   "amount": 90000,
+   "frm": "main",
+   "to": "g_laptop"
+  },
+  {
+   "id": "t0135",
+   "kind": "expense",
+   "date": "2026-09-03T10:00",
+   "amount": 150000,
+   "frm": "main",
+   "category": "bills.insurance",
+   "merchant": "Insurance",
+   "recurringId": "r1",
+   "occurrence": "2026-09",
+   "debtId": null
+  },
+  {
+   "id": "t0146",
+   "kind": "expense",
+   "date": "2026-09-04T13:00",
+   "amount": 137170,
+   "frm": "main",
+   "category": "food.groceries",
+   "merchant": "Migros"
+  },
+  {
+   "id": "t0150",
+   "kind": "expense",
+   "date": "2026-09-05T13:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "transport.fuel",
+   "merchant": "Fuel"
+  },
+  {
+   "id": "t0149",
+   "kind": "expense",
+   "date": "2026-09-06T13:00",
+   "amount": 51600,
+   "frm": "cash",
+   "category": "food.coffee",
+   "merchant": "Coffee"
+  },
+  {
+   "id": "t0136",
+   "kind": "expense",
+   "date": "2026-09-08T10:00",
+   "amount": 60000,
+   "frm": "main",
+   "category": "bills.internet",
+   "merchant": "Internet",
+   "recurringId": "r2",
+   "occurrence": "2026-09",
+   "debtId": null
+  },
+  {
+   "id": "t0137",
+   "kind": "expense",
+   "date": "2026-09-09T10:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "sports",
+   "merchant": "Gym",
+   "recurringId": "r3",
+   "occurrence": "2026-09",
+   "debtId": null
+  },
+  {
+   "id": "t0147",
+   "kind": "expense",
+   "date": "2026-09-11T13:00",
+   "amount": 112230,
+   "frm": "cash",
+   "category": "food.groceries",
+   "merchant": "BİM"
+  },
+  {
+   "id": "t0138",
+   "kind": "expense",
+   "date": "2026-09-12T19:00",
+   "amount": 100000,
+   "frm": "main",
+   "category": "bills",
+   "merchant": "Electricity",
+   "recurringId": "r4",
+   "occurrence": "2026-09",
+   "debtId": null
+  },
+  {
+   "id": "t0148",
+   "kind": "expense",
+   "date": "2026-09-14T13:00",
+   "amount": 129000,
+   "frm": "main",
+   "category": "food.restaurants",
+   "merchant": "Dinner out"
+  },
+  {
+   "id": "t0216",
+   "kind": "expense",
+   "date": "2026-09-14T14:00",
+   "amount": 1200000,
+   "frm": "savings",
+   "category": "shopping",
+   "merchant": "New phone"
+  },
+  {
+   "id": "t0151",
+   "kind": "expense",
+   "date": "2026-09-15T13:00",
+   "amount": 50000,
+   "frm": "cash",
+   "category": "transport.public",
+   "merchant": "İstanbulkart"
+  },
+  {
+   "id": "t0152",
+   "kind": "expense",
+   "date": "2026-09-17T13:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "health",
+   "merchant": "Pharmacy"
+  },
+  {
+   "id": "t0139",
+   "kind": "expense",
+   "date": "2026-09-18T10:00",
+   "amount": 210000,
+   "frm": "main",
+   "category": "bills.loan",
+   "merchant": "Loan",
+   "recurringId": "r5",
+   "occurrence": "2026-09",
+   "debtId": "d1"
+  },
+  {
+   "id": "t0155",
+   "kind": "expense",
+   "date": "2026-09-19T13:00",
+   "amount": 25000,
+   "frm": "cash",
+   "category": "personal_care",
+   "merchant": "Barber"
+  },
+  {
+   "id": "t0153",
+   "kind": "expense",
+   "date": "2026-09-20T13:00",
+   "amount": 105000,
+   "frm": "main",
+   "category": "shopping",
+   "merchant": "Clothes"
+  },
+  {
+   "id": "t0201",
+   "kind": "lend",
+   "date": "2026-09-20T14:00",
+   "amount": 100000,
+   "frm": "main",
+   "debtId": "d4",
+   "merchant": "Lent to Yusuf"
+  },
+  {
+   "id": "t0154",
+   "kind": "expense",
+   "date": "2026-09-21T13:00",
+   "amount": 40000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Cinema"
+  },
+  {
+   "id": "t0140",
+   "kind": "expense",
+   "date": "2026-09-22T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "bills.phone",
+   "merchant": "Phone plan",
+   "recurringId": "r6",
+   "occurrence": "2026-09",
+   "debtId": null
+  },
+  {
+   "id": "t0141",
+   "kind": "expense",
+   "date": "2026-09-25T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Netflix",
+   "recurringId": "r7",
+   "occurrence": "2026-09",
+   "debtId": null
+  },
+  {
+   "id": "t0142",
+   "kind": "expense",
+   "date": "2026-09-28T10:00",
+   "amount": 500000,
+   "frm": "main",
+   "category": "home.rent",
+   "merchant": "Rent",
+   "recurringId": "r8",
+   "occurrence": "2026-09",
+   "debtId": null
+  },
+  {
+   "id": "t0211",
+   "kind": "month_end",
+   "date": "2026-09-30T23:59",
+   "amount": 475000,
+   "frm": "main",
+   "to": "savings",
+   "note": "Month-end leftover",
+   "system": true
+  },
+  {
+   "id": "t0156",
+   "kind": "income",
+   "date": "2026-10-01T09:00",
+   "amount": 2800000,
+   "to": "main",
+   "category": "salary",
+   "merchant": "Salary",
+   "countInBudget": false
+  },
+  {
+   "id": "t0165",
+   "kind": "transfer",
+   "date": "2026-10-02T09:30",
+   "amount": 180000,
+   "frm": "main",
+   "to": "g_emergency",
+   "note": null
+  },
+  {
+   "id": "t0167",
+   "kind": "transfer",
+   "date": "2026-10-02T18:00",
+   "amount": 200000,
+   "frm": "main",
+   "to": "cash",
+   "note": "ATM"
+  },
+  {
+   "id": "t0166",
+   "kind": "transfer",
+   "date": "2026-10-03T09:40",
+   "amount": 90000,
+   "frm": "main",
+   "to": "g_laptop"
+  },
+  {
+   "id": "t0157",
+   "kind": "expense",
+   "date": "2026-10-03T10:00",
+   "amount": 150000,
+   "frm": "main",
+   "category": "bills.insurance",
+   "merchant": "Insurance",
+   "recurringId": "r1",
+   "occurrence": "2026-10",
+   "debtId": null
+  },
+  {
+   "id": "t0168",
+   "kind": "expense",
+   "date": "2026-10-04T13:00",
+   "amount": 114840,
+   "frm": "main",
+   "category": "food.groceries",
+   "merchant": "Migros"
+  },
+  {
+   "id": "t0204",
+   "kind": "transfer",
+   "date": "2026-10-05T10:00",
+   "amount": 300000,
+   "frm": "other",
+   "to": "main",
+   "countInBudget": false,
+   "note": "Borrowed from brother"
+  },
+  {
+   "id": "t0172",
+   "kind": "expense",
+   "date": "2026-10-05T13:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "transport.fuel",
+   "merchant": "Fuel"
+  },
+  {
+   "id": "t0171",
+   "kind": "expense",
+   "date": "2026-10-06T13:00",
+   "amount": 43200,
+   "frm": "cash",
+   "category": "food.coffee",
+   "merchant": "Coffee"
+  },
+  {
+   "id": "t0158",
+   "kind": "expense",
+   "date": "2026-10-08T10:00",
+   "amount": 60000,
+   "frm": "main",
+   "category": "bills.internet",
+   "merchant": "Internet",
+   "recurringId": "r2",
+   "occurrence": "2026-10",
+   "debtId": null
+  },
+  {
+   "id": "t0159",
+   "kind": "expense",
+   "date": "2026-10-09T10:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "sports",
+   "merchant": "Gym",
+   "recurringId": "r3",
+   "occurrence": "2026-10",
+   "debtId": null
+  },
+  {
+   "id": "t0169",
+   "kind": "expense",
+   "date": "2026-10-11T13:00",
+   "amount": 93960,
+   "frm": "cash",
+   "category": "food.groceries",
+   "merchant": "BİM"
+  },
+  {
+   "id": "t0160",
+   "kind": "expense",
+   "date": "2026-10-12T19:00",
+   "amount": 100000,
+   "frm": "main",
+   "category": "bills",
+   "merchant": "Electricity",
+   "recurringId": "r4",
+   "occurrence": "2026-10",
+   "debtId": null
+  },
+  {
+   "id": "t0170",
+   "kind": "expense",
+   "date": "2026-10-14T13:00",
+   "amount": 108000,
+   "frm": "main",
+   "category": "food.restaurants",
+   "merchant": "Dinner out"
+  },
+  {
+   "id": "t0202",
+   "kind": "debt_receive",
+   "date": "2026-10-15T12:00",
+   "amount": 40000,
+   "to": "main",
+   "debtId": "d4",
+   "countInBudget": true,
+   "merchant": "Yusuf paid back"
+  },
+  {
+   "id": "t0173",
+   "kind": "expense",
+   "date": "2026-10-15T13:00",
+   "amount": 50000,
+   "frm": "cash",
+   "category": "transport.public",
+   "merchant": "İstanbulkart"
+  },
+  {
+   "id": "t0174",
+   "kind": "expense",
+   "date": "2026-10-17T13:00",
+   "amount": 75000,
+   "frm": "main",
+   "category": "health",
+   "merchant": "Pharmacy"
+  },
+  {
+   "id": "t0161",
+   "kind": "expense",
+   "date": "2026-10-18T10:00",
+   "amount": 210000,
+   "frm": "main",
+   "category": "bills.loan",
+   "merchant": "Loan",
+   "recurringId": "r5",
+   "occurrence": "2026-10",
+   "debtId": "d1"
+  },
+  {
+   "id": "t0177",
+   "kind": "expense",
+   "date": "2026-10-19T13:00",
+   "amount": 25000,
+   "frm": "cash",
+   "category": "personal_care",
+   "merchant": "Barber"
+  },
+  {
+   "id": "t0175",
+   "kind": "expense",
+   "date": "2026-10-20T13:00",
+   "amount": 105000,
+   "frm": "main",
+   "category": "shopping",
+   "merchant": "Home items"
+  },
+  {
+   "id": "t0176",
+   "kind": "expense",
+   "date": "2026-10-21T13:00",
+   "amount": 40000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Cinema"
+  },
+  {
+   "id": "t0162",
+   "kind": "expense",
+   "date": "2026-10-22T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "bills.phone",
+   "merchant": "Phone plan",
+   "recurringId": "r6",
+   "occurrence": "2026-10",
+   "debtId": null
+  },
+  {
+   "id": "t0217",
+   "kind": "expense",
+   "date": "2026-10-24T14:00",
+   "amount": 1000000,
+   "frm": "savings",
+   "category": "home",
+   "merchant": "Washing machine"
+  },
+  {
+   "id": "t0163",
+   "kind": "expense",
+   "date": "2026-10-25T10:00",
+   "amount": 45000,
+   "frm": "main",
+   "category": "fun",
+   "merchant": "Netflix",
+   "recurringId": "r7",
+   "occurrence": "2026-10",
+   "debtId": null
+  },
+  {
+   "id": "t0164",
+   "kind": "expense",
+   "date": "2026-10-28T10:00",
+   "amount": 500000,
+   "frm": "main",
+   "category": "home.rent",
+   "merchant": "Rent",
+   "recurringId": "r8",
+   "occurrence": "2026-10",
+   "debtId": null
+  },
+  {
+   "id": "t0212",
+   "kind": "month_end",
+   "date": "2026-10-31T23:59",
+   "amount": 625000,
+   "frm": "main",
+   "to": "savings",
+   "note": "Month-end leftover",
+   "system": true
+  },
+  {
+   "id": "t0214",
+   "kind": "transfer",
+   "date": "2026-10-31T23:59",
+   "amount": 220000,
+   "frm": "savings",
+   "to": "g_emergency",
+   "note": null
+  },
+  {
+   "id": "t0218",
+   "kind": "expense",
+   "date": "2026-10-31T23:59",
+   "amount": 450000,
+   "frm": "savings",
+   "category": "transport",
+   "merchant": "Winter tyres"
+  },
+  {
+   "id": "t0178",
+   "kind": "income",
+   "date": "2026-11-01T09:00",
+   "amount": 2800000,
+   "to": "main",
+   "category": "salary",
+   "merchant": "Salary",
+   "countInBudget": false
+  },
+  {
+   "id": "t0185",
+   "kind": "transfer",
+   "date": "2026-11-02T18:00",
+   "amount": 100000,
+   "frm": "main",
+   "to": "cash",
+   "note": "ATM"
+  },
+  {
+   "id": "t0203",
+   "kind": "lend",
+   "date": "2026-11-02T20:00",
+   "amount": 150000,
+   "frm": "savings",
+   "debtId": "d3",
+   "merchant": "Lent to Ahmet"
+  },
+  {
+   "id": "t0184",
+   "kind": "transfer",
+   "date": "2026-11-03T09:40",
+   "amount": 100000,
+   "frm": "main",
+   "to": "g_laptop"
+  },
+  {
+   "id": "t0179",
+   "kind": "expense",
+   "date": "2026-11-03T10:00",
+   "amount": 150000,
+   "frm": "main",
+   "category": "bills.insurance",
+   "merchant": "Insurance",
+   "recurringId": "r1",
+   "occurrence": "2026-11",
+   "debtId": null
+  },
+  {
+   "id": "t0186",
+   "kind": "expense",
+   "date": "2026-11-03T12:30",
+   "amount": 45720,
+   "frm": "cash",
+   "category": "food.groceries",
+   "merchant": "BİM"
+  },
+  {
+   "id": "t0190",
+   "kind": "expense",
+   "date": "2026-11-04T15:00",
+   "amount": 68000,
+   "frm": "main",
+   "category": "health",
+   "merchant": "Dentist check-up"
+  },
+  {
+   "id": "t0188",
+   "kind": "expense",
+   "date": "2026-11-05T08:20",
+   "amount": 40000,
+   "frm": "cash",
+   "category": "transport.public",
+   "merchant": "İstanbulkart"
+  },
+  {
+   "id": "t0187",
+   "kind": "expense",
+   "date": "2026-11-05T09:15",
+   "amount": 15500,
+   "frm": "cash",
+   "category": "food.coffee",
+   "merchant": "Coffee"
+  },
+  {
+   "id": "t0191",
+   "kind": "expense",
+   "date": "2026-11-06T17:30",
+   "amount": 100000,
+   "frm": "main",
+   "category": "shopping",
+   "merchant": "Winter jacket"
+  },
+  {
+   "id": "t0192",
+   "kind": "expense",
+   "date": "2026-11-07T21:00",
+   "amount": 65000,
+   "frm": "main",
+   "category": "food.restaurants",
+   "merchant": "Dinner with friends"
+  },
+  {
+   "id": "t0189",
+   "kind": "expense",
+   "date": "2026-11-07T23:10",
+   "amount": 25000,
+   "frm": "main",
+   "category": "transport",
+   "merchant": "Taxi"
+  },
+  {
+   "id": "t0180",
+   "kind": "expense",
+   "date": "2026-11-08T10:00",
+   "amount": 60000,
+   "frm": "main",
+   "category": "bills.internet",
+   "merchant": "Internet",
+   "recurringId": "r2",
+   "occurrence": "2026-11",
+   "debtId": null
+  },
+  {
+   "id": "t0193",
+   "kind": "expense",
+   "date": "2026-11-08T19:10",
+   "amount": 60000,
+   "frm": "main",
+   "category": "food.groceries",
+   "merchant": "A101"
+  },
+  {
+   "id": "t0181",
+   "kind": "expense",
+   "date": "2026-11-09T10:00",
+   "amount": 90000,
+   "frm": "main",
+   "category": "sports",
+   "merchant": "Gym",
+   "recurringId": "r3",
+   "occurrence": "2026-11",
+   "debtId": null
+  },
+  {
+   "id": "t0199",
+   "kind": "transfer",
+   "date": "2026-11-09T11:00",
+   "amount": 500000,
+   "frm": "other",
+   "to": "w_robot",
+   "note": "Bank loan for the robot"
+  },
+  {
+   "id": "t0194",
+   "kind": "expense",
+   "date": "2026-11-09T13:20",
+   "amount": 25000,
+   "frm": "main",
+   "category": "food.restaurants",
+   "merchant": "Lunch"
+  },
+  {
+   "id": "t0200",
+   "kind": "expense",
+   "date": "2026-11-10T16:00",
+   "amount": 78000,
+   "frm": "w_robot",
+   "category": "shopping.parts",
+   "merchant": "Servo motors"
+  },
+  {
+   "id": "t0183",
+   "kind": "transfer",
+   "date": "2026-11-10T20:00",
+   "amount": 180000,
+   "frm": "main",
+   "to": "g_emergency",
+   "note": "Monthly top-up"
+  },
+  {
+   "id": "t0195",
+   "kind": "expense",
+   "date": "2026-11-12T08:40",
+   "amount": 85000,
+   "frm": "main",
+   "category": "transport.fuel",
+   "merchant": "Fuel"
+  },
+  {
+   "id": "t0196",
+   "kind": "expense",
+   "date": "2026-11-12T18:05",
+   "amount": 32000,
+   "frm": "main",
+   "category": "health",
+   "merchant": "Pharmacy"
+  },
+  {
+   "id": "t0182",
+   "kind": "expense",
+   "date": "2026-11-12T19:00",
+   "amount": 100000,
+   "frm": "main",
+   "category": "bills",
+   "merchant": "Electricity",
+   "recurringId": "r4",
+   "occurrence": "2026-11",
+   "debtId": null
+  },
+  {
+   "id": "t0197",
+   "kind": "expense",
+   "date": "2026-11-13T09:10",
+   "amount": 14500,
+   "frm": "cash",
+   "category": "food.coffee",
+   "merchant": "Coffee"
+  },
+  {
+   "id": "t0198",
+   "kind": "expense",
+   "date": "2026-11-13T18:42",
+   "amount": 64280,
+   "frm": "main",
+   "category": "food.groceries",
+   "merchant": "Migros",
+   "note": "Weekly shopping",
+   "receipt": {
+    "items": [
+     [
+      "Milk 1L",
+      4250
+     ],
+     [
+      "Bread",
+      1200
+     ],
+     [
+      "Chocolate bar",
+      3840
+     ],
+     [
+      "Olive oil 1L",
+      28990
+     ],
+     [
+      "Cheese 500g",
+      26000
+     ]
+    ]
+   }
+  }
+ ]
+}
