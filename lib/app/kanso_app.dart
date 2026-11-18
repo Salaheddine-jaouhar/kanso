@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'l10n/app_localizations.dart';
-import 'theme/kanso_colors.dart';
 import 'theme/kanso_spacing.dart';
+import 'theme/kanso_theme.dart';
 import 'theme/kanso_typography.dart';
 
 /// The root widget of Kanso.
@@ -18,8 +18,8 @@ class KansoApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      theme: _themeFor(KansoColors.light, Brightness.light),
-      darkTheme: _themeFor(KansoColors.dark, Brightness.dark),
+      theme: KansoTheme.light(),
+      darkTheme: KansoTheme.dark(),
       // Follows the phone's light/dark setting until Settings exists (M9).
       themeMode: ThemeMode.system,
       // Why not `AppLocalizations.localizationsDelegates`? In Flutter 3.50 the
@@ -36,14 +36,6 @@ class KansoApp extends StatelessWidget {
       home: const _FontCheckScreen(),
     );
   }
-
-  ThemeData _themeFor(KansoColors colors, Brightness brightness) {
-    return ThemeData(
-      brightness: brightness,
-      scaffoldBackgroundColor: colors.bgBase,
-      fontFamily: KansoTypography.inter,
-    );
-  }
 }
 
 /// Temporary Milestone 0 screen: proves the app runs, the page colour is
@@ -54,9 +46,7 @@ class _FontCheckScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final colors = Theme.of(context).brightness == Brightness.dark
-        ? KansoColors.dark
-        : KansoColors.light;
+    final colors = context.kanso.colors;
 
     return Scaffold(
       body: SafeArea(
@@ -71,7 +61,7 @@ class _FontCheckScreen extends StatelessWidget {
               children: [
                 Text(
                   l10n.appTitle,
-                  style: KansoTypography.wordmarkCheck.copyWith(
+                  style: KansoTypography.titleScreenRoot.copyWith(
                     color: colors.textPrimary,
                   ),
                 ),
@@ -79,7 +69,7 @@ class _FontCheckScreen extends StatelessWidget {
                 Text(
                   l10n.fontCheckSample,
                   textAlign: TextAlign.center,
-                  style: KansoTypography.bodyCheck.copyWith(
+                  style: KansoTypography.bodyRegular.copyWith(
                     color: colors.textSecondary,
                   ),
                 ),

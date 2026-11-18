@@ -1,0 +1,64 @@
+import 'package:flutter/widgets.dart';
+
+/// Every animation duration and curve in Kanso (ANIMATIONS.md §2).
+///
+/// Widgets never write `Duration(milliseconds: …)` themselves. To change how
+/// the app moves, change the numbers here — nothing else.
+///
+/// Use `KansoMotion.of(context)`: when the phone's "Remove animations"
+/// setting is on, every duration becomes zero (ANIMATIONS.md §2).
+class KansoMotion {
+  const KansoMotion._(this._reduced);
+
+  final bool _reduced;
+
+  /// The motion values for this screen, respecting "Remove animations".
+  static KansoMotion of(BuildContext context) =>
+      KansoMotion._(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+
+  /// Full motion, ignoring accessibility settings (for tests).
+  static const KansoMotion full = KansoMotion._(false);
+
+  /// True when the user asked the phone to remove animations.
+  bool get reduced => _reduced;
+
+  Duration _d(int ms) => _reduced ? Duration.zero : Duration(milliseconds: ms);
+
+  /// Press states, chip/selection colour, toggles.
+  Duration get fast => _d(150);
+
+  /// Segmented pill slide, expand/collapse, fades, toast.
+  Duration get medium => _d(250);
+
+  /// Page transitions, sheets.
+  Duration get slow => _d(400);
+
+  /// Tube fill, donut, progress bars, number count.
+  Duration get data => _d(700);
+
+  /// Delay between list items entering (max 6 items).
+  Duration get stagger => _d(40);
+
+  /// How long a toast stays visible (not shortened by "Remove animations").
+  Duration get toastHold => const Duration(milliseconds: 2500);
+
+  /// Scan line sweep and spinner turn (A3, A4).
+  Duration get scanSweep => const Duration(milliseconds: 1600);
+  Duration get spinnerTurn => const Duration(milliseconds: 1100);
+
+  /// Caret blink in the amount field.
+  Duration get caretBlink => const Duration(milliseconds: 530);
+
+  /// Default curve.
+  static const Curve standard = Curves.easeOutCubic;
+
+  /// Page and sheet enter.
+  static const Curve emphasized = Cubic(0.2, 0.0, 0.0, 1.0);
+
+  /// Sheet / page exit (use with duration × [exitFactor]).
+  static const Curve exit = Curves.easeInCubic;
+  static const double exitFactor = 0.8;
+
+  /// Pressed buttons and cards shrink to this scale (P9).
+  static const double pressScale = 0.98;
+}
