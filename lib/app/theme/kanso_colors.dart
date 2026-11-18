@@ -326,6 +326,15 @@ abstract final class KansoHeroColors {
   static const Color tubeMarker = Color.fromRGBO(255, 255, 255, .85);
 }
 
+/// Icon colours of the Income / Expense / Transfer switch when that item is
+/// selected (on the forest pill). Unselected icons use positive / accent /
+/// textSecondary from [KansoColors] (DESIGN_SYSTEM.md §8 TypeSwitch).
+abstract final class KansoTypeSwitchColors {
+  static const Color incomeSelected = Color(0xFF9FD0A6);
+  static const Color expenseSelected = Color(0xFFE3A878);
+  static const Color transferSelected = Color(0xFFC9D3BE);
+}
+
 /// Controls drawn on dark camera backgrounds ("onDark" variants, Capture board).
 abstract final class KansoOnDarkColors {
   static const Color fill = Color.fromRGBO(255, 255, 255, .12);
