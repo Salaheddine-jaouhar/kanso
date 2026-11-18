@@ -1,0 +1,668 @@
+{
+ "about": "Kanso icon set extracted from the original design boards (HTML) on 18 Nov 2026. All icons: viewBox 0 0 24 24, fill none, stroke = colour from context, stroke-linecap round, stroke-linejoin round, strokeWidth as given (default 1.8). 'variants' = slightly different drawings of the same icon found on some boards; use the main 'd' everywhere (one icon per meaning) unless Salaheddine asks otherwise.",
+ "icons": [
+  {
+   "name": "back",
+   "group": "ui",
+   "d": "M15 6l-6 6 6 6",
+   "strokeWidth": 2,
+   "source": "all headers"
+  },
+  {
+   "name": "chevronRight",
+   "group": "ui",
+   "d": "M9 6l6 6-6 6",
+   "strokeWidth": 2,
+   "source": "list rows"
+  },
+  {
+   "name": "chevronDown",
+   "group": "ui",
+   "d": "M6 9l6 6 6-6",
+   "strokeWidth": 2,
+   "source": "selectors, budget pill (2.2)"
+  },
+  {
+   "name": "close",
+   "group": "ui",
+   "d": "M6 6l12 12M18 6L6 18",
+   "strokeWidth": 2,
+   "source": "scan screens; clear-amount uses 2.2"
+  },
+  {
+   "name": "plus",
+   "group": "ui",
+   "d": "M12 5v14M5 12h14",
+   "strokeWidth": 2,
+   "source": "buttons; FAB uses 2.4"
+  },
+  {
+   "name": "check",
+   "group": "ui",
+   "d": "M5 12l5 5 9-10",
+   "strokeWidth": 2.2,
+   "source": "Recurring paid; colour swatch 2.6"
+  },
+  {
+   "name": "scan",
+   "group": "ui",
+   "d": "M4 8V5h3M17 4h3v3M20 16v3h-3M7 20H4v-3M9 9h6M9 12h6M9 15h4",
+   "strokeWidth": 1.8,
+   "source": "Main, AddTransaction, Welcome"
+  },
+  {
+   "name": "fourEdges",
+   "group": "ui",
+   "d": "M4 8V5h3M17 4h3v3M20 16v3h-3M7 20H4v-3",
+   "strokeWidth": 1.8,
+   "source": "Failed tips"
+  },
+  {
+   "name": "search",
+   "group": "ui",
+   "d": "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
+   "strokeWidth": 1.8,
+   "source": "Activity"
+  },
+  {
+   "name": "sliders",
+   "group": "ui",
+   "d": "M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6",
+   "strokeWidth": 1.8,
+   "source": "Activity filter button"
+  },
+  {
+   "name": "calendar",
+   "group": "ui",
+   "d": "M5 6h14v14H5zM5 10h14M9 3v4M15 3v4",
+   "strokeWidth": 1.8,
+   "source": "date fields, Settings month start"
+  },
+  {
+   "name": "pencil",
+   "group": "ui",
+   "d": "M4 20l4-1 11-11-3-3L5 16z",
+   "strokeWidth": 1.8,
+   "source": "note field, Manual, edit name"
+  },
+  {
+   "name": "pencilEdit",
+   "group": "ui",
+   "d": "M4 20l4-1 11-11-3-3L5 16zM14 6l3 3",
+   "strokeWidth": 2,
+   "source": "Edit button (TransactionDetail)"
+  },
+  {
+   "name": "trash",
+   "group": "ui",
+   "d": "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6",
+   "strokeWidth": 2,
+   "source": "Delete button"
+  },
+  {
+   "name": "info",
+   "group": "ui",
+   "d": "M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
+   "strokeWidth": 1.8,
+   "source": "info notes, About",
+   "variants": [
+    {
+     "d": "<circle cx=12 cy=12 r=9> + M12 11v5M12 8h.01",
+     "where": "Transfer info note"
+    }
+   ]
+  },
+  {
+   "name": "warning",
+   "group": "ui",
+   "d": "M12 4l9 16H3zM12 10v4M12 17h.01",
+   "strokeWidth": 1.8,
+   "source": "Receipt warning note"
+  },
+  {
+   "name": "warningBold",
+   "group": "ui",
+   "d": "M12 8v5M12 16.5h.01M12 3l10 18H2z",
+   "strokeWidth": 2,
+   "source": "Totals don't match card"
+  },
+  {
+   "name": "exclamation",
+   "group": "ui",
+   "d": "M12 7v6M12 17h.01",
+   "strokeWidth": 2.4,
+   "source": "Failed badge"
+  },
+  {
+   "name": "question",
+   "group": "ui",
+   "d": "M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01",
+   "strokeWidth": 1.8,
+   "source": "'Needs you' receipt item"
+  },
+  {
+   "name": "swapVertical",
+   "group": "ui",
+   "d": "M8 5v14M8 5L4 9M16 19V5M16 19l4-4",
+   "strokeWidth": 2,
+   "source": "Transfer swap button"
+  },
+  {
+   "name": "transfer",
+   "group": "ui",
+   "d": "M4 9h14l-3-3M20 15H6l3 3",
+   "strokeWidth": 1.8,
+   "source": "transfer rows; type switch (2)"
+  },
+  {
+   "name": "incomeArrow",
+   "group": "ui",
+   "d": "M12 5v13M6 13l6 6 6-6",
+   "strokeWidth": 2,
+   "source": "type switch Income"
+  },
+  {
+   "name": "expenseArrow",
+   "group": "ui",
+   "d": "M7 17L17 7M9 7h8v8",
+   "strokeWidth": 2,
+   "source": "type switch Expense"
+  },
+  {
+   "name": "download",
+   "group": "ui",
+   "d": "M12 4v11M7 11l5 5 5-5M5 20h14",
+   "strokeWidth": 2,
+   "source": "Export this report"
+  },
+  {
+   "name": "dragHandle",
+   "group": "ui",
+   "d": "M9 7h.01M15 7h.01M9 12h.01M15 12h.01M9 17h.01M15 17h.01",
+   "strokeWidth": 3,
+   "source": "Categories reorder"
+  },
+  {
+   "name": "eye",
+   "group": "ui",
+   "d": "M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+   "strokeWidth": 1.8,
+   "source": "Privacy hide amounts"
+  },
+  {
+   "name": "moreDots",
+   "group": "ui",
+   "d": "FILLED circles: (5,12,r2) (12,12,r2) (19,12,r2)",
+   "strokeWidth": 0,
+   "source": "bottom bar More",
+   "fill": true,
+   "variants": [
+    {
+     "d": "FILLED circles (6,12,r1.8) (12,12,r1.8) (18,12,r1.8)",
+     "where": "category grid 'More'"
+    }
+   ]
+  },
+  {
+   "name": "homeNav",
+   "group": "nav",
+   "d": "M4 11l8-7 8 7M6 10v10h12V10",
+   "strokeWidth": 1.9,
+   "source": "bottom bar (also category Home in grids)"
+  },
+  {
+   "name": "activityNav",
+   "group": "nav",
+   "d": "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
+   "strokeWidth": 1.9,
+   "source": "bottom bar; Reading step 3 (1.8)"
+  },
+  {
+   "name": "budgetNav",
+   "group": "nav",
+   "d": "M12 3v9h9a9 9 0 1 1-9-9z",
+   "strokeWidth": 1.9,
+   "source": "bottom bar"
+  },
+  {
+   "name": "flash",
+   "group": "scan",
+   "d": "M13 3L6 14h5l-1 7 7-11h-5z",
+   "strokeWidth": 1.9,
+   "source": "Capture"
+  },
+  {
+   "name": "gallery",
+   "group": "scan",
+   "d": "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01",
+   "strokeWidth": 1.8,
+   "source": "Capture"
+  },
+  {
+   "name": "camera",
+   "group": "scan",
+   "d": "M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z",
+   "strokeWidth": 1.8,
+   "source": "Reading step 1",
+   "variants": [
+    {
+     "d": "M4 8h3l2-3h6l2 3h3v11H4z",
+     "where": "NewWallet icon picker (no lens)"
+    }
+   ]
+  },
+  {
+   "name": "store",
+   "group": "scan",
+   "d": "M4 9l1-5h14l1 5M4 9h16M5 9v11h14V9M10 20v-5h4v5",
+   "strokeWidth": 1.8,
+   "source": "Reading step 2"
+  },
+  {
+   "name": "tag",
+   "group": "scan",
+   "d": "M3 12V4h8l10 10-8 8zM7.5 8h.01",
+   "strokeWidth": 1.8,
+   "source": "Reading step 4; income Sales",
+   "variants": [
+    {
+     "d": "M3 12V4h8l9 9-8 8zM7.5 8h.01",
+     "where": "TransactionDetail Category row"
+    }
+   ]
+  },
+  {
+   "name": "sun",
+   "group": "scan",
+   "d": "M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+   "strokeWidth": 1.8,
+   "source": "Failed tip 'Use good light'"
+  },
+  {
+   "name": "flatLay",
+   "group": "scan",
+   "d": "M4 7h16v10H4zM8 7v10",
+   "strokeWidth": 1.8,
+   "source": "Failed tip 'Lay it flat'"
+  },
+  {
+   "name": "receipt",
+   "group": "scan",
+   "d": "M7 3h10v18l-2-1.5-3 1.5-3-1.5L7 21zM10 8h4M10 12h4",
+   "strokeWidth": 1.8,
+   "source": "category Bills; scanned-mark in Activity",
+   "variants": [
+    {
+     "d": "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
+     "where": "TransactionDetail Receipt row; Reports Fixed bills"
+    }
+   ]
+  },
+  {
+   "name": "note",
+   "group": "scan",
+   "d": "M6 4h12v16H6zM9 9h6M9 13h6",
+   "strokeWidth": 1.8,
+   "source": "TransactionDetail Note row"
+  },
+  {
+   "name": "cart",
+   "group": "scan",
+   "d": "M4 5h2l2 10h10l2-7H7M10 20h.01M17 20h.01",
+   "strokeWidth": 1.8,
+   "source": "TransactionDetail merchant icon (Migros)"
+  },
+  {
+   "name": "bars",
+   "group": "settings",
+   "d": "M5 20V10M12 20V4M19 20v-7",
+   "strokeWidth": 1.8,
+   "source": "More: Reports"
+  },
+  {
+   "name": "target",
+   "group": "settings",
+   "d": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+   "strokeWidth": 1.8,
+   "source": "More: Savings goals; goal rows"
+  },
+  {
+   "name": "banknote",
+   "group": "settings",
+   "d": "M3 7h18v10H3zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+   "strokeWidth": 1.8,
+   "source": "More: Debts",
+   "variants": [
+    {
+     "d": "M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+     "where": "Reports 'Salary' income row"
+    }
+   ]
+  },
+  {
+   "name": "cycle",
+   "group": "settings",
+   "d": "M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4",
+   "strokeWidth": 1.8,
+   "source": "More: Recurring payments"
+  },
+  {
+   "name": "grid",
+   "group": "settings",
+   "d": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+   "strokeWidth": 1.8,
+   "source": "More: Categories"
+  },
+  {
+   "name": "gear",
+   "group": "settings",
+   "d": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2M17 7l1.5-1.5M5.5 18.5L7 17M17 17l1.5 1.5M5.5 5.5L7 7",
+   "strokeWidth": 1.8,
+   "source": "More: Settings; Activity 'Servo motors' (Parts)"
+  },
+  {
+   "name": "lira",
+   "group": "settings",
+   "d": "M9 4v14l7-3M9 10l7-3M7 21h0",
+   "strokeWidth": 1.8,
+   "source": "Settings: Currency"
+  },
+  {
+   "name": "language",
+   "group": "settings",
+   "d": "M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M12 5c-1 4-4 7-7 8M13 20l4-9 4 9M14.5 17h5",
+   "strokeWidth": 1.8,
+   "source": "Settings: Language"
+  },
+  {
+   "name": "bell",
+   "group": "settings",
+   "d": "M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4",
+   "strokeWidth": 1.8,
+   "source": "Settings: Reminders"
+  },
+  {
+   "name": "cloud",
+   "group": "settings",
+   "d": "M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z",
+   "strokeWidth": 1.8,
+   "source": "Settings: Backup"
+  },
+  {
+   "name": "lock",
+   "group": "settings",
+   "d": "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3",
+   "strokeWidth": 1.8,
+   "source": "Settings/Privacy: lock"
+  },
+  {
+   "name": "fileExport",
+   "group": "settings",
+   "d": "M6 3h9l4 4v14H6zM14 3v5h5",
+   "strokeWidth": 1.8,
+   "source": "Settings: Export my data"
+  },
+  {
+   "name": "shield",
+   "group": "settings",
+   "d": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+   "strokeWidth": 1.8,
+   "source": "Settings data stays; Welcome; goal icon"
+  },
+  {
+   "name": "person",
+   "group": "settings",
+   "d": "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-7 8-7s8 3 8 7",
+   "strokeWidth": 1.8,
+   "source": "Debts: person"
+  },
+  {
+   "name": "bank",
+   "group": "accounts",
+   "d": "M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18",
+   "strokeWidth": 1.8,
+   "source": "Main bank; Loan"
+  },
+  {
+   "name": "savingsJar",
+   "group": "accounts",
+   "d": "M8 4h8M7 7h10v13H7zM10 13h4",
+   "strokeWidth": 1.8,
+   "source": "Savings; Reports Saved"
+  },
+  {
+   "name": "cashWallet",
+   "group": "accounts",
+   "d": "M4 7h15v12H4zM4 7l12-3v3M15 13h4",
+   "strokeWidth": 1.8,
+   "source": "Cash; More featured card; Welcome; income Allowance"
+  },
+  {
+   "name": "robotWallet",
+   "group": "accounts",
+   "d": "M6 8h12v10H6zM12 4v4M9 13h.01M15 13h.01",
+   "strokeWidth": 1.8,
+   "source": "wallet icon 'project'"
+  },
+  {
+   "name": "hammer",
+   "group": "accounts",
+   "d": "M4 20l8-8M10 6l4-3 5 5-3 4z",
+   "strokeWidth": 1.8,
+   "source": "wallet icon picker"
+  },
+  {
+   "name": "plane",
+   "group": "accounts",
+   "d": "M3 12l18-8-6 16-3-7z",
+   "strokeWidth": 1.8,
+   "source": "wallet/goal/category icon"
+  },
+  {
+   "name": "book",
+   "group": "accounts",
+   "d": "M5 4h14v16H5zM9 4v16",
+   "strokeWidth": 1.8,
+   "source": "wallet picker",
+   "variants": [
+    {
+     "d": "M5 4h13v16H5zM9 4v16",
+     "where": "EditCategory grid"
+    }
+   ]
+  },
+  {
+   "name": "food",
+   "group": "category",
+   "d": "M7 4v7M5 4v4a2 2 0 0 0 4 0V4M7 11v9M16 4c-2 2-2 6 0 8v8",
+   "strokeWidth": 1.8,
+   "source": "grids, rows (Main, AddTransaction, Activity, Receipt)",
+   "variants": [
+    {
+     "d": "M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10",
+     "where": "Categories, EditCategory, Reports"
+    }
+   ]
+  },
+  {
+   "name": "car",
+   "group": "category",
+   "d": "M5 16v-4l2-5h10l2 5v4M5 16h14M5 16v2M19 16v2M8 13h.01M16 13h.01",
+   "strokeWidth": 1.8,
+   "source": "Transport (grids, rows)",
+   "variants": [
+    {
+     "d": "M5 16V9l2-4h10l2 4v7M5 16h14M7 19v-3M17 19v-3M8 12h.01M16 12h.01",
+     "where": "Categories, EditCategory"
+    }
+   ]
+  },
+  {
+   "name": "house",
+   "group": "category",
+   "d": "M4 11l8-7 8 7v9H4zM10 20v-6h4v6",
+   "strokeWidth": 1.8,
+   "source": "Home in Categories/EditCategory, goal picker, Recurring Rent",
+   "variants": [
+    {
+     "d": "M4 11l8-7 8 7M6 10v10h12V10",
+     "where": "Home in Add grid, Coming up Rent (= homeNav)"
+    }
+   ]
+  },
+  {
+   "name": "bag",
+   "group": "category",
+   "d": "M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0",
+   "strokeWidth": 1.8,
+   "source": "Shopping in Add grid, Main",
+   "variants": [
+    {
+     "d": "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2",
+     "where": "Categories, EditCategory, NewGoal, Reports"
+    }
+   ]
+  },
+  {
+   "name": "heart",
+   "group": "category",
+   "d": "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z",
+   "strokeWidth": 1.8,
+   "source": "Health"
+  },
+  {
+   "name": "bottle",
+   "group": "category",
+   "d": "M9 3h6v4H9zM8 7h8v14H8z",
+   "strokeWidth": 1.8,
+   "source": "Personal care (Categories, EditCategory)",
+   "variants": [
+    {
+     "d": "M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z",
+     "where": "Receipt 'Shampoo' (drop)"
+    }
+   ]
+  },
+  {
+   "name": "dumbbell",
+   "group": "category",
+   "d": "M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12",
+   "strokeWidth": 1.8,
+   "source": "Sports"
+  },
+  {
+   "name": "graduation",
+   "group": "category",
+   "d": "M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5",
+   "strokeWidth": 1.8,
+   "source": "Education"
+  },
+  {
+   "name": "gift",
+   "group": "category",
+   "d": "M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-4 0M12 7c2-4 6-3 4 0",
+   "strokeWidth": 1.8,
+   "source": "Gifts",
+   "variants": [
+    {
+     "d": "M4 10h16v10H4zM3 7h18v3H3zM12 7v13",
+     "where": "EditCategory grid (no bow)"
+    }
+   ]
+  },
+  {
+   "name": "star",
+   "group": "category",
+   "d": "M12 4l2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.5-.8z",
+   "strokeWidth": 1.8,
+   "source": "Bonus; Fun"
+  },
+  {
+   "name": "cup",
+   "group": "category",
+   "d": "M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 4h-2",
+   "strokeWidth": 1.8,
+   "source": "EditCategory grid",
+   "variants": [
+    {
+     "d": "M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2",
+     "where": "Activity 'Coffee' (with steam)"
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "group": "category",
+   "d": "M8 3h8v18H8zM11 18h2",
+   "strokeWidth": 1.8,
+   "source": "Phone plan; EditCategory grid"
+  },
+  {
+   "name": "tv",
+   "group": "category",
+   "d": "M5 4h14v12H5zM9 20h6M12 16v4",
+   "strokeWidth": 1.8,
+   "source": "Netflix (Main)",
+   "variants": [
+    {
+     "d": "M4 6h16v11H4zM9 21h6M12 17v4",
+     "where": "Recurring Netflix"
+    }
+   ]
+  },
+  {
+   "name": "briefcase",
+   "group": "income",
+   "d": "M4 8h16v11H4zM9 8V6h6v2M4 13h16",
+   "strokeWidth": 1.8,
+   "source": "Salary"
+  },
+  {
+   "name": "laptop",
+   "group": "income",
+   "d": "M5 6h14v9H5zM3 19h18",
+   "strokeWidth": 1.8,
+   "source": "Freelance",
+   "variants": [
+    {
+     "d": "M5 6h14v10H5zM3 19h18",
+     "where": "NewGoal picker"
+    }
+   ]
+  },
+  {
+   "name": "refund",
+   "group": "income",
+   "d": "M4 12a8 8 0 1 0 3-6.2M4 4v4h4",
+   "strokeWidth": 1.8,
+   "source": "Refund"
+  },
+  {
+   "name": "percent",
+   "group": "income",
+   "d": "M6 18L18 6M8 8h.01M16 16h.01",
+   "strokeWidth": 1.8,
+   "source": "Interest"
+  }
+ ],
+ "logoKMark": {
+  "viewBox": "0 0 100 100",
+  "groupTransform": "translate(-1.17 10.82) scale(0.1289)",
+  "paths": [
+   {
+    "d": "M172 118H245C280 118 300 140 300 178V320C300 400 250 455 175 492H172Z",
+    "fill": "#F1E9DA"
+   },
+   {
+    "d": "M322 330C360 240 450 130 622 115C590 200 480 300 322 330Z",
+    "fill": "#D4A272"
+   },
+   {
+    "d": "M325 372C400 335 540 340 622 495C500 505 380 470 325 372Z",
+    "fill": "#F1E9DA"
+   }
+  ],
+  "container": "128x128, radius 35, gradient 150deg #2D5441 0% -> #214536 55% -> #183428 100%; svg 110x110 centred",
+  "source": "Welcome.dc.html"
+ }
+}

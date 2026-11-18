@@ -1,0 +1,90 @@
+# OPEN_QUESTIONS.md — decisions made, and what is still open
+
+> §1 = everything Salaheddine already decided (do not re-ask).
+> §2 = essential open questions that **block** work.
+> §3 = smaller implementation decisions Claude made as `[DERIVED]` defaults. Build them as written ("default"); Salaheddine may change any of them after seeing the app. When one comes up in a milestone, mention it in the report so he can confirm.
+
+## 1. Decisions already made (17–18 Nov 2026)
+
+| ID | Decision | Detail in |
+|---|---|---|
+| DEC-1 | Extra setup step "Your balances" (Main, Cash, Savings) saved as opening balances — not income, no budget effect | FINANCIAL_LOGIC §4 |
+| DEC-2 | Spent = non-recurring expenses from Main or Cash; Fixed bills = only Recurring items; Cash is part of the budget | FINANCIAL_LOGIC §6.2 |
+| DEC-3 | Dashboard hero colours win everywhere (Spent `#C99A6B`, Saved `#9FD0A6`, Fixed bills `#B9C8B4`); slightly deeper shades on light surfaces | DESIGN_SYSTEM §2.4 |
+| DEC-4 | Icon tint rule: icon in category colour on an 18 % tint of the same colour, one shared component | DESIGN_SYSTEM §2.5 |
+| DEC-5 + A | User picks category icon and colour from a 16-colour palette + Kanso icon set; Home olive and Personal care sage kept | DESIGN_SYSTEM §2.5 |
+| DEC-6 | New period: card asks for the budget; days left = days to next period start − today (today not counted); per day = floor(remaining ÷ days left); "Last day" on the final day | FINANCIAL_LOGIC §5 |
+| DEC-7 | Built-in fixed slices "Debt payments" and "Sent out", counted in Spent | FINANCIAL_LOGIC §10 |
+| DEC-8 | Real on-device OCR + a demo receipt + "Remember this" learning | ARCHITECTURE §4, DATA_MODEL §4.6 |
+| DEC-9 | All linked-but-undesigned screens are built from existing components, labelled "derived, not designed" | SCREEN_SPECIFICATIONS Part B |
+| DEC-10 | App lock, Reminders, Export, Backup & restore: screens only; toggles persist; actions show "Available in a later version" | INTERACTIONS §0 |
+| DEC-11 + J | Welcome: "Get started" · "Try the demo" (third quiet text button) · "Restore from a backup" (display-only); demo in a separate database; "Exit demo" in Settings | NAVIGATION_MAP §1 |
+| DEC-12 + I | Demo month start = 1st; real mode: user chooses (required); 29–31 fall back to the month's last day; all real-mode setup fields blank; budget quick chips removed | FINANCIAL_LOGIC §5.1 |
+| DEC-13 | Real blur only on bottom bar and sheets | DESIGN_SYSTEM, ANIMATIONS §5 |
+| DEC-14 | Claude proposes animations; Salaheddine reviews on the phone | ANIMATIONS |
+| DEC-15 | English and Turkish both complete; language switch works; money always Turkish format | ARCHITECTURE §4 |
+| B | Lending from Main counts in Spent under "Sent out" ("Lent to <name>") | FINANCIAL_LOGIC §7.6 |
+| C | Expenses paid from Savings or a goal stay outside the monthly budget | FINANCIAL_LOGIC §7.1 |
+| D | Optional name field in setup, editable in Settings; demo name Salaheddine | SCREEN_SPECIFICATIONS S03 |
+| E | Default categories (12 expense, 9 income) + automatic Uncategorized | DATA_MODEL §2.2 |
+| F | Totals mismatch: Confirm & Save stays enabled and saves the items total, with a toast | INTERACTIONS §4 |
+| G | Weekly donut = rolling last 7 days including today, includes Saved; Fixed bills = paid in the window | FINANCIAL_LOGIC §11.1 |
+| H | "Hide amounts on the dashboard" works (tap to reveal); "Hide in recent apps" row removed | INTERACTIONS §0 |
+| W | Main/Cash → wallet counts in Spent under a built-in "Wallets" slice | FINANCIAL_LOGIC §6.3 |
+| K | Cash flow chart: Used leaves out the automatic month-end leftover (only in that chart) | FINANCIAL_LOGIC §11.2 |
+
+## 2. Essential open questions (blocking)
+
+**None.** Every question that changes money rules, scope or the agreed design was answered in §1. If Claude Code finds a new one, it stops and asks (CLAUDE.md §4) and adds it here as `OPEN-n`.
+
+## 3. Implementation decisions to confirm (non-blocking defaults)
+
+### Money and data
+| ID | Topic | Default (build this) | Alternative | Where |
+|---|---|---|---|---|
+| O-1 | New-month card in **real** mode | prefilled with last period's budget (the "blank" rule is for first setup only) | start blank | FINANCIAL_LOGIC §5.3, S10 |
+| O-2 | Check of the days-left example | start day 15, today 20 Nov → **24** days left (today not counted). In chat it was said "25" once; the formula is the agreed one | — | FINANCIAL_LOGIC §5.2 |
+| O-3 | Recurring "Paid from" | Main or Cash only (a bill from Savings would contradict C) | allow Savings | FINANCIAL_LOGIC §6.2 |
+| O-4 | Near-limit badge | from 90 % to < 100 % of the limit; ≥ 100 % amount in danger colour | other thresholds | FINANCIAL_LOGIC §6.4 |
+| O-5 | Limits add up to more than everyday money | allowed; shows "Over-assigned ₺X" | block saving | FINANCIAL_LOGIC §6.4 |
+| O-6 | Income switch default | OFF for Salary (designed), **ON for other income categories** | OFF for all | FINANCIAL_LOGIC §7.2 |
+| O-7 | Month-end leftover larger than Main's balance | move only what Main has | move it all (Main negative) | FINANCIAL_LOGIC §9 |
+| O-8 | Changing "Month starts on" | applies from the next period | applies immediately | S71, DATA_MODEL §2.3 |
+| O-9 | Goal pace pill | uses this period's contribution, rounded to nearest month; hidden when 0 | average of last 3 periods | FINANCIAL_LOGIC §11.3 |
+| O-11 | Correcting an opening balance | edit the opening-balance transaction | add an `adjustment` transaction | FINANCIAL_LOGIC §4, S42 |
+| O-12 | Deleting a main category with subcategories | subcategories deleted too; all their transactions → Uncategorized; sheet says so | block until subcategories moved | S48 |
+| O-24 | Account would go below ₺0 | allowed, with an InfoNote and danger colour | block saving | INTERACTIONS §0 |
+| O-25 | Category limits history | one limit per category, used for all periods (past reports use today's limit) | store limits per period | DATA_MODEL §2.2 |
+| O-30 | App not opened for several periods | create each missing period in order (month-end for each, budget = previous); new-month card once | ask for each missing month | DATA_MODEL §2.3 |
+| O-31 | Future dates on transactions | not allowed (max today); allowed for due/target dates | allow future | S19 |
+
+### Screens and behaviour
+| ID | Topic | Default | Alternative | Where |
+|---|---|---|---|---|
+| O-RECUR | How to reach Edit recurring | quiet text button "Edit recurring payment" at the bottom of the Mark-as-paid sheet | long-press on a recurring row | S50, S53 |
+| O-13 | "Description" when transferring with Other | optional | required | S14 |
+| O-14 | Budget tab under the donut | row list with amount and % (as on the Donut boards), no legend chips | legend chips as on the Budget board | S34 |
+| O-15 | Choosing a wallet in Switch budget | dashboard switches to that wallet's view | simply open Wallet detail | NAVIGATION_MAP §4 |
+| O-16 | Hero overline wording | "REMAINING BUDGET" everywhere (Empty-home board said "REMAINING THIS MONTH"); "OVER BUDGET" when over | keep both wordings | S06–S08 |
+| O-10 | Goal target date | not shown on Goal detail (not designed) | a line "Target: Sep 2028" | S56 |
+| O-20 | "Start here" card | each row gets a check when done; card hides when all three are done | hide after the first transaction | S08 |
+| O-21 | About screen | includes quiet line "Made by Salaheddine" | leave out | S75 |
+| O-22 | Demo clock | demo time frozen at 16 Nov 2026 20:15 so every designed number appears | demo follows the real date (numbers would differ from the boards) | DATA_MODEL §4.2 |
+| O-26 | Demo receipt trigger | in demo mode the shutter uses the demo receipt | a visible "Use demo receipt" button | DATA_MODEL §4.6 |
+| O-32 | Editing a transaction | type (Expense/Income/Transfer) locked | allow changing type | S33 |
+| O-35 | Exit demo | confirmation sheet, then Welcome (or Home if real setup done) | — | INTERACTIONS §11 |
+
+### Visual details (judge on the phone)
+| ID | Topic | Default | Where |
+|---|---|---|---|
+| O-17 | Toggle OFF style (boards show two) | white knob on rgba(33,69,54,.18) | DESIGN_SYSTEM §2.2 |
+| O-18 | Selected style in pickers | categories: category colour + double ring; wallet/goal icons: primary fill + white ring | S57 |
+| O-19 | Subcategory colours | automatic tints of the parent (100 / 70 / 45 %) | DESIGN_SYSTEM §2.5 |
+| O-34 | Budget-part colours on light surfaces | slightly deeper shades `#B5845A` / `#6FAE7C` / `#8FA38C` (one token each) | DESIGN_SYSTEM §2.4 |
+| O-36 | Palette colours 13–16 and dark variants marked DERIVED | as in the palette table | DESIGN_SYSTEM §2.5 |
+| O-37 | Animations and haptics | ANIMATIONS §4 proposals + light haptics | ANIMATIONS, INTERACTIONS §0 |
+| O-38 | Turkish texts | drafted by Claude, reviewed by Salaheddine in M9 | app_tr.arb |
+| O-39 | Android application id | `com.salaheddine.kanso` (change before a store release) | ARCHITECTURE §6 |
+
+### Known board inconsistencies (resolved — for information)
+Sample data differs between boards (Recent vs Activity, Health limit, one ₺2.800 transfer vs two goal transfers, mock donut arcs not proportional, Delete sheet vs detail amounts, aria "this month" on the Yearly board, Reports/Export colours). All are resolved by the tokens, the money rules and the unified demo dataset (DATA_MODEL §4.5). Claude Code reports any new one it finds.
