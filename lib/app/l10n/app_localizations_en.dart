@@ -257,4 +257,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeSystem => 'System';
+
+  @override
+  String get screenAddTransaction => 'Add Transaction';
+
+  @override
+  String greetingEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get tagline => 'Less clutter. More control over your money.';
+
+  @override
+  String get categoryMore => 'More';
+
+  @override
+  String get budgetNotAssigned => 'Not assigned';
+
+  @override
+  String get budgetNotAssignedSub => 'Not given to any category yet';
+
+  @override
+  String dueInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String amountLeftOf(String left, String total) {
+    return '$left left of $total';
+  }
+
+  @override
+  String receiptItemsNeedEye(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items need your eye. We couldn\'t read them clearly, so nothing has been guessed for them.',
+      one: '1 item needs your eye. We couldn\'t read it clearly, so nothing has been guessed for it.',
+    );
+    return '$_temp0';
+  }
 }

@@ -245,4 +245,53 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get themeSystem => 'Sistem';
+
+  @override
+  String get screenAddTransaction => 'İşlem Ekle';
+
+  @override
+  String greetingEvening(String name) {
+    return 'İyi akşamlar, $name';
+  }
+
+  @override
+  String get tagline => 'Daha az karmaşa. Paran üzerinde daha çok kontrol.';
+
+  @override
+  String get categoryMore => 'Daha fazla';
+
+  @override
+  String get budgetNotAssigned => 'Atanmamış';
+
+  @override
+  String get budgetNotAssignedSub => 'Henüz bir kategoriye verilmedi';
+
+  @override
+  String dueInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days gün sonra',
+      one: 'yarın',
+      zero: 'bugün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String amountLeftOf(String left, String total) {
+    return '$total içinden $left kaldı';
+  }
+
+  @override
+  String receiptItemsNeedEye(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count kalem kontrol bekliyor. Net okuyamadık, bu yüzden onlar için hiçbir şey tahmin edilmedi.',
+      one: '1 kalem kontrol bekliyor. Net okuyamadık, bu yüzden onun için hiçbir şey tahmin edilmedi.',
+    );
+    return '$_temp0';
+  }
 }

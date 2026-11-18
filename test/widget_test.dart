@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kanso/app/kanso_app.dart';
 import 'package:kanso/core/clock.dart';
+import 'package:kanso/core/widgets/kanso_bottom_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'helpers/pump_kanso.dart';
@@ -17,7 +18,14 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(find.text('Component gallery'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
+    // Bottom bar tab (the category grid also has a "Home" tile).
+    expect(
+      find.descendant(
+        of: find.byType(KansoBottomBar),
+        matching: find.text('Home'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('App shows Turkish text when the phone is in Turkish', (

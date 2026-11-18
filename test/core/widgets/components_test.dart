@@ -2,6 +2,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kanso/core/icons/kanso_icon_data.dart';
 import 'package:kanso/core/widgets/amount_field.dart';
+import 'package:kanso/core/widgets/category_grid.dart';
 import 'package:kanso/core/widgets/category_icon.dart';
 import 'package:kanso/core/widgets/confirm_sheet.dart';
 import 'package:kanso/core/widgets/glass_tube.dart';
@@ -257,6 +258,43 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
       await tester.pumpAndSettle();
       expect(find.text('Available in a later version'), findsNothing);
+    });
+  });
+
+  group('CategoryGrid', () {
+    List<CategoryGridItem> items(int n) => [
+      for (var i = 0; i < n; i++)
+        CategoryGridItem(icon: KansoIcons.food, label: 'Cat $i'),
+    ];
+
+    testWidgets('10 items make 2 rows of 5, like the board', (tester) async {
+      await pumpKanso(
+        tester,
+        CategoryGrid(items: items(10), selectedIndex: 0, onSelected: (_) {}),
+      );
+      final firstRowY = tester.getCenter(find.text('Cat 0')).dy;
+      for (var i = 1; i < 5; i++) {
+        expect(tester.getCenter(find.text('Cat $i')).dy, firstRowY);
+      }
+      expect(tester.getCenter(find.text('Cat 5')).dy, greaterThan(firstRowY));
+      expect(
+        tester.getCenter(find.text('Cat 9')).dy,
+        tester.getCenter(find.text('Cat 5')).dy,
+      );
+    });
+
+    testWidgets('tapping a tile reports its index', (tester) async {
+      int? picked;
+      await pumpKanso(
+        tester,
+        CategoryGrid(
+          items: items(10),
+          selectedIndex: 0,
+          onSelected: (i) => picked = i,
+        ),
+      );
+      await tester.tap(find.text('Cat 7'));
+      expect(picked, 7);
     });
   });
 }

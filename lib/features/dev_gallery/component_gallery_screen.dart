@@ -2,9 +2,9 @@
 // Shows every shared Kanso component so Salaheddine can review them on the
 // phone in light/dark, English/Turkish and with large text.
 //
-// Section headings here ("Buttons", "Inputs"…) are developer labels and stay
-// in English on purpose. Everything a real user would read comes from the
-// EN/TR files. Amounts and category names are sample data, as on the boards.
+// Real app copy comes from the EN/TR files; sample names and section
+// headings come from gallery_samples.dart (also EN/TR). Amounts are the
+// demo numbers from the boards.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,6 +21,7 @@ import '../../core/widgets/kanso_scaffold.dart';
 import '../../core/widgets/segmented_pills.dart';
 import 'gallery_control_sections.dart';
 import 'gallery_money_sections.dart';
+import 'gallery_samples.dart';
 
 /// The component gallery: one long scrolling page of every component.
 class ComponentGalleryScreen extends ConsumerStatefulWidget {
@@ -38,11 +39,12 @@ class _ComponentGalleryScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final s = GallerySamples.of(context);
     return KansoScaffold(
       header: const GalleryControls(),
-      body: const Column(
+      body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [...galleryMoneySections, ...galleryControlSections],
+        children: [...galleryMoneySections(s), ...galleryControlSections(s)],
       ),
       bottom: KansoBottomBar(
         currentIndex: _tab,
@@ -72,11 +74,12 @@ class GalleryControls extends ConsumerWidget {
     final mode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
     final scale = ref.watch(debugTextScaleProvider);
+    final s = GallerySamples.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Component gallery',
+          s.galleryTitle,
           style: KansoTypography.titleScreenRoot.copyWith(
             color: context.kanso.colors.textPrimary,
           ),
@@ -110,7 +113,7 @@ class GalleryControls extends ConsumerWidget {
                   ref.read(localeProvider.notifier).select(const Locale('tr')),
             ),
             KansoChip(
-              label: 'Phone',
+              label: s.phoneLanguage,
               selected: locale == null,
               onTap: () => ref.read(localeProvider.notifier).select(null),
             ),

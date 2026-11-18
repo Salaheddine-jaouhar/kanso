@@ -27,15 +27,16 @@ import '../../core/widgets/step_dots.dart';
 import '../../core/widgets/toggle_row.dart';
 import '../../core/widgets/type_switch.dart';
 import 'component_gallery_screen.dart';
+import 'gallery_samples.dart';
 
-const List<Widget> galleryControlSections = [
-  GallerySection(title: 'Header + round buttons', child: _HeaderDemo()),
-  GallerySection(title: 'Buttons', child: _ButtonsDemo()),
-  GallerySection(title: 'Switches and chips', child: _SwitchesDemo()),
-  GallerySection(title: 'Inputs', child: _InputsDemo()),
-  GallerySection(title: 'Notes and badges', child: _NotesDemo()),
-  GallerySection(title: 'Sheets and toast', child: _SheetsDemo()),
-  GallerySection(title: 'Empty state', child: _EmptyDemo()),
+List<Widget> galleryControlSections(GallerySamples s) => [
+  GallerySection(title: s.secHeader, child: const _HeaderDemo()),
+  GallerySection(title: s.secButtons, child: const _ButtonsDemo()),
+  GallerySection(title: s.secSwitches, child: const _SwitchesDemo()),
+  GallerySection(title: s.secInputs, child: const _InputsDemo()),
+  GallerySection(title: s.secNotes, child: const _NotesDemo()),
+  GallerySection(title: s.secSheets, child: const _SheetsDemo()),
+  GallerySection(title: s.secEmpty, child: const _EmptyDemo()),
 ];
 
 class _HeaderDemo extends StatelessWidget {
@@ -44,10 +45,11 @@ class _HeaderDemo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final s = GallerySamples.of(context);
     return Column(
       children: [
         KansoHeader(
-          title: 'Add Transaction',
+          title: l10n.screenAddTransaction,
           leading: RoundIconButton(
             icon: KansoIcons.back,
             semanticLabel: l10n.a11yBack,
@@ -61,7 +63,7 @@ class _HeaderDemo extends StatelessWidget {
         ),
         const SizedBox(height: KansoSpacing.blockGap),
         MonthSwitcher(
-          label: 'November 2026',
+          label: s.monthYear(DateTime(2026, 11)),
           previousLabel: l10n.a11yPreviousMonth,
           nextLabel: l10n.a11yNextMonth,
           onPrevious: () {},
@@ -130,7 +132,8 @@ class _SwitchesDemoState extends State<_SwitchesDemo> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final chipLabels = ['Food', 'Transport', 'Health', 'Kişisel bakım'];
+    final s = GallerySamples.of(context);
+    final chipLabels = [s.food, s.transport, s.health, s.personalCare];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -206,17 +209,18 @@ class _InputsDemoState extends State<_InputsDemo> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final s = GallerySamples.of(context);
     final main = AccountSelector(
       icon: KansoIcons.bank,
-      name: 'Main bank',
+      name: s.mainBank,
       detail: '₺21.480',
       overline: _swapped ? l10n.transferTo : l10n.transferFrom,
       onTap: () {},
     );
     final wallet = AccountSelector(
       icon: KansoIcons.robotWallet,
-      name: 'Robot project',
-      detail: '₺4.220 left of ₺5.000',
+      name: s.robotProject,
+      detail: l10n.amountLeftOf('₺4.220', '₺5.000'),
       overline: _swapped ? l10n.transferFrom : l10n.transferTo,
       onTap: () {},
     );
@@ -234,7 +238,7 @@ class _InputsDemoState extends State<_InputsDemo> {
         const SizedBox(height: KansoSpacing.blockGap),
         AccountSelector(
           icon: KansoIcons.bank,
-          name: 'Main bank',
+          name: s.mainBank,
           detail: '₺21.480',
           onTap: () {},
         ),
@@ -270,7 +274,7 @@ class _InputsDemoState extends State<_InputsDemo> {
             Expanded(
               child: SelectField(
                 label: l10n.fieldDate,
-                value: '16 Nov 2026',
+                value: s.dayMonthYear(DateTime(2026, 11, 16)),
                 leading: KansoIcons.calendar,
                 onTap: () {},
               ),
@@ -290,7 +294,7 @@ class _InputsDemoState extends State<_InputsDemo> {
         const SizedBox(height: KansoSpacing.blockGap),
         ToggleRow(
           title: l10n.toggleAddToBudget,
-          subtitle: l10n.toggleAddToBudgetSub('Main bank'),
+          subtitle: l10n.toggleAddToBudgetSub(s.mainBank),
           value: _addToBudget,
           onChanged: (v) => setState(() => _addToBudget = v),
         ),
@@ -339,6 +343,7 @@ class _SheetsDemo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final s = GallerySamples.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -357,7 +362,7 @@ class _SheetsDemo extends StatelessWidget {
             builder: (sheet) => ConfirmSheet(
               title: l10n.deleteTransactionTitle,
               message:
-                  'Migros · −₺642,80\n${l10n.deleteExpenseMessage('Main bank')}',
+                  'Migros · −₺642,80\n${l10n.deleteExpenseMessage(s.mainBank)}',
               actions: [
                 DangerButton(
                   label: l10n.buttonDeleteTransaction,
@@ -374,7 +379,7 @@ class _SheetsDemo extends StatelessWidget {
         ),
         const SizedBox(height: KansoSpacing.m),
         SecondaryButton(
-          label: 'Toast',
+          label: s.toast,
           onPressed: () => KansoToast.show(context, l10n.toastLaterVersion),
         ),
       ],
@@ -395,13 +400,15 @@ class _SwitchBudgetSampleState extends State<_SwitchBudgetSample> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final s = GallerySamples.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SheetTitle(title: l10n.switchBudgetTitle),
         SelectableRow(
           title: l10n.mainBudget,
-          subtitle: 'Monthly · ₺6.800 left of ₺28.000',
+          subtitle:
+              '${l10n.periodMonthly} · ${l10n.amountLeftOf('₺6.800', '₺28.000')}',
           leading: const CategoryIcon(
             icon: KansoIcons.cashWallet,
             style: CategoryIconStyle.neutral,
@@ -411,9 +418,10 @@ class _SwitchBudgetSampleState extends State<_SwitchBudgetSample> {
         ),
         const SizedBox(height: KansoSpacing.s),
         SelectableRow(
-          title: 'Robot project',
+          title: s.robotProject,
           titleBadge: KansoBadge(text: l10n.badgeWallet),
-          subtitle: 'Wallet · ₺4.220 left of ₺5.000',
+          subtitle:
+              '${l10n.badgeWallet} · ${l10n.amountLeftOf('₺4.220', '₺5.000')}',
           leading: const CategoryIcon(
             icon: KansoIcons.robotWallet,
             style: CategoryIconStyle.neutral,

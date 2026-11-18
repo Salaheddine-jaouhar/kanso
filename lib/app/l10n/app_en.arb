@@ -4,13 +4,13 @@
   "@appTitle": {
     "description": "App name, shown in the Android app switcher. Not translated."
   },
-
   "navHome": "Home",
   "navActivity": "Activity",
   "navBudget": "Budget",
   "navMore": "More",
-  "@navHome": { "description": "Bottom bar tab labels (Main board)." },
-
+  "@navHome": {
+    "description": "Bottom bar tab labels (Main board)."
+  },
   "a11yAddTransaction": "Add transaction",
   "a11yBack": "Back",
   "a11yClose": "Close",
@@ -26,39 +26,84 @@
   "a11yStepOf": "Step {current} of {total}",
   "@a11yStepOf": {
     "description": "TalkBack label of the setup step dots.",
-    "placeholders": { "current": { "type": "int" }, "total": { "type": "int" } }
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
-
   "typeIncome": "Income",
   "typeExpense": "Expense",
   "typeTransfer": "Transfer",
-
   "heroRemainingBudget": "Remaining budget",
-  "@heroRemainingBudget": { "description": "Hero overline, shown in capitals (O-16)." },
+  "@heroRemainingBudget": {
+    "description": "Hero overline, shown in capitals (O-16)."
+  },
   "heroOverBudget": "Over budget",
   "heroDaysLeftPerDay": "{days, plural, =1{1 day left} other{{days} days left}} · about {amount} a day",
   "@heroDaysLeftPerDay": {
     "description": "Hero line under the remaining amount (DEC-6).",
-    "placeholders": { "days": { "type": "int" }, "amount": { "type": "String" } }
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "heroOverByDaysLeft": "Over by {amount} · {days, plural, =1{1 day left} other{{days} days left}}",
   "@heroOverByDaysLeft": {
-    "placeholders": { "amount": { "type": "String" }, "days": { "type": "int" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
   },
   "heroUsed": "{amount} used",
-  "@heroUsed": { "placeholders": { "amount": { "type": "String" } } },
+  "@heroUsed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "heroMonthlyBudget": "{amount} monthly budget",
-  "@heroMonthlyBudget": { "placeholders": { "amount": { "type": "String" } } },
+  "@heroMonthlyBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "heroTubeA11y": "{used} used of {budget} monthly budget",
   "@heroTubeA11y": {
-    "placeholders": { "used": { "type": "String" }, "budget": { "type": "String" } }
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
   },
   "chipSpent": "Spent",
   "chipSaved": "Saved",
   "chipFixedBills": "Fixed bills",
   "chipPaid": "{amount} paid",
-  "@chipPaid": { "placeholders": { "amount": { "type": "String" } } },
-
+  "@chipPaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "cardComingUp": "Coming up",
   "cardBudgetByCategory": "Budget by category",
   "cardRecent": "Recent",
@@ -67,7 +112,6 @@
   "badgeNearLimit": "Near limit",
   "badgeRecurring": "Recurring",
   "badgeWallet": "Wallet",
-
   "buttonAddExpense": "Add Expense",
   "buttonConfirmPayment": "Confirm payment",
   "buttonSkipThisMonth": "Skip this month",
@@ -75,11 +119,15 @@
   "buttonDeleteTransaction": "Delete transaction",
   "buttonAddExpenseShort": "Add expense",
   "buttonScan": "Scan",
-
   "deleteTransactionTitle": "Delete this transaction?",
   "deleteExpenseMessage": "The money goes back to {account} and back into your budget. This can't be undone.",
-  "@deleteExpenseMessage": { "placeholders": { "account": { "type": "String" } } },
-
+  "@deleteExpenseMessage": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
   "fieldCategory": "Category",
   "fieldAccount": "Account",
   "fieldDate": "Date",
@@ -89,17 +137,20 @@
   "amountTapToEnter": "Tap to enter amount",
   "transferFrom": "From",
   "transferTo": "To",
-
   "toggleAddToBudget": "Add to this month's budget",
   "toggleAddToBudgetSub": "Turn off to keep it in {account} outside your budget.",
-  "@toggleAddToBudgetSub": { "placeholders": { "account": { "type": "String" } } },
+  "@toggleAddToBudgetSub": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
   "noteCountsAsSaved": "Counts as Saved this month. Your remaining goes down by the amount you move.",
   "hintBorrowedMoney": "Borrowed money? Add the loan in Debts too, so your total owed stays right.",
   "toastLaterVersion": "Available in a later version",
-
   "emptyActivityTitle": "No transactions yet",
   "emptyActivityText": "When you add an expense or scan a receipt, it shows up here.",
-
   "switchBudgetTitle": "Switch budget",
   "mainBudget": "Main budget",
   "periodWeekly": "Weekly",
@@ -109,5 +160,50 @@
   "debtsOwedToMe": "Owed to me",
   "themeLight": "Light",
   "themeDark": "Dark",
-  "themeSystem": "System"
+  "themeSystem": "System",
+  "screenAddTransaction": "Add Transaction",
+  "greetingEvening": "Good evening, {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagline": "Less clutter. More control over your money.",
+  "categoryMore": "More",
+  "@categoryMore": {
+    "description": "Last tile of the category grid (3 dots)."
+  },
+  "budgetNotAssigned": "Not assigned",
+  "budgetNotAssignedSub": "Not given to any category yet",
+  "dueInDays": "{days, plural, =0{today} =1{tomorrow} other{in {days} days}}",
+  "@dueInDays": {
+    "description": "Under a bill amount (\"in 2 days\"). today/tomorrow wording [DERIVED].",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "amountLeftOf": "{left} left of {total}",
+  "@amountLeftOf": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptItemsNeedEye": "{count, plural, =1{1 item needs your eye. We couldn't read it clearly, so nothing has been guessed for it.} other{{count} items need your eye. We couldn't read them clearly, so nothing has been guessed for them.}}",
+  "@receiptItemsNeedEye": {
+    "description": "Receipt review warning. Plural wording [DERIVED].",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

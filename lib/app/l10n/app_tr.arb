@@ -1,12 +1,10 @@
 {
   "@@locale": "tr",
   "appTitle": "Kanso",
-
   "navHome": "Ana sayfa",
   "navActivity": "Hareketler",
   "navBudget": "Bütçe",
   "navMore": "Diğer",
-
   "a11yAddTransaction": "İşlem ekle",
   "a11yBack": "Geri",
   "a11yClose": "Kapat",
@@ -17,11 +15,9 @@
   "a11yPreviousMonth": "Önceki ay",
   "a11yNextMonth": "Sonraki ay",
   "a11yStepOf": "Adım {current} / {total}",
-
   "typeIncome": "Gelir",
   "typeExpense": "Gider",
   "typeTransfer": "Transfer",
-
   "heroRemainingBudget": "Kalan bütçe",
   "heroOverBudget": "Bütçe aşıldı",
   "heroDaysLeftPerDay": "{days} gün kaldı · günde yaklaşık {amount}",
@@ -33,7 +29,6 @@
   "chipSaved": "Biriken",
   "chipFixedBills": "Sabit giderler",
   "chipPaid": "{amount} ödendi",
-
   "cardComingUp": "Yaklaşan ödemeler",
   "cardBudgetByCategory": "Kategorilere göre bütçe",
   "cardRecent": "Son işlemler",
@@ -42,7 +37,6 @@
   "badgeNearLimit": "Limite yakın",
   "badgeRecurring": "Düzenli",
   "badgeWallet": "Cüzdan",
-
   "buttonAddExpense": "Gideri ekle",
   "buttonConfirmPayment": "Ödemeyi onayla",
   "buttonSkipThisMonth": "Bu ay atla",
@@ -50,10 +44,8 @@
   "buttonDeleteTransaction": "İşlemi sil",
   "buttonAddExpenseShort": "Gider ekle",
   "buttonScan": "Tara",
-
   "deleteTransactionTitle": "Bu işlem silinsin mi?",
   "deleteExpenseMessage": "Para {account} hesabına ve bütçene geri döner. Bu işlem geri alınamaz.",
-
   "fieldCategory": "Kategori",
   "fieldAccount": "Hesap",
   "fieldDate": "Tarih",
@@ -63,16 +55,13 @@
   "amountTapToEnter": "Tutar girmek için dokun",
   "transferFrom": "Nereden",
   "transferTo": "Nereye",
-
   "toggleAddToBudget": "Bu ayın bütçesine ekle",
   "toggleAddToBudgetSub": "Kapatırsan para bütçenin dışında, {account} hesabında kalır.",
   "noteCountsAsSaved": "Bu ay Biriken olarak sayılır. Aktardığın tutar kadar kalan bütçen azalır.",
   "hintBorrowedMoney": "Borç mu aldın? Toplam borcunun doğru kalması için krediyi Borçlar'a da ekle.",
   "toastLaterVersion": "Sonraki bir sürümde gelecek",
-
   "emptyActivityTitle": "Henüz işlem yok",
   "emptyActivityText": "Bir gider eklediğinde ya da fiş tarattığında burada görünür.",
-
   "switchBudgetTitle": "Bütçe değiştir",
   "mainBudget": "Ana bütçe",
   "periodWeekly": "Haftalık",
@@ -82,5 +71,14 @@
   "debtsOwedToMe": "Alacaklarım",
   "themeLight": "Açık",
   "themeDark": "Koyu",
-  "themeSystem": "Sistem"
+  "themeSystem": "Sistem",
+  "screenAddTransaction": "İşlem Ekle",
+  "greetingEvening": "İyi akşamlar, {name}",
+  "tagline": "Daha az karmaşa. Paran üzerinde daha çok kontrol.",
+  "categoryMore": "Daha fazla",
+  "budgetNotAssigned": "Atanmamış",
+  "budgetNotAssignedSub": "Henüz bir kategoriye verilmedi",
+  "dueInDays": "{days, plural, =0{bugün} =1{yarın} other{{days} gün sonra}}",
+  "amountLeftOf": "{total} içinden {left} kaldı",
+  "receiptItemsNeedEye": "{count, plural, =1{1 kalem kontrol bekliyor. Net okuyamadık, bu yüzden onun için hiçbir şey tahmin edilmedi.} other{{count} kalem kontrol bekliyor. Net okuyamadık, bu yüzden onlar için hiçbir şey tahmin edilmedi.}}"
 }

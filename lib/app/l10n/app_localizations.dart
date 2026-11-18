@@ -529,6 +529,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System'**
   String get themeSystem;
+
+  /// No description provided for @screenAddTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Transaction'**
+  String get screenAddTransaction;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String greetingEvening(String name);
+
+  /// No description provided for @tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Less clutter. More control over your money.'**
+  String get tagline;
+
+  /// Last tile of the category grid (3 dots).
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get categoryMore;
+
+  /// No description provided for @budgetNotAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get budgetNotAssigned;
+
+  /// No description provided for @budgetNotAssignedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Not given to any category yet'**
+  String get budgetNotAssignedSub;
+
+  /// Under a bill amount ("in 2 days"). today/tomorrow wording [DERIVED].
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{today} =1{tomorrow} other{in {days} days}}'**
+  String dueInDays(int days);
+
+  /// No description provided for @amountLeftOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} left of {total}'**
+  String amountLeftOf(String left, String total);
+
+  /// Receipt review warning. Plural wording [DERIVED].
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item needs your eye. We couldn\'t read it clearly, so nothing has been guessed for it.} other{{count} items need your eye. We couldn\'t read them clearly, so nothing has been guessed for them.}}'**
+  String receiptItemsNeedEye(int count);
 }
 
 class _AppLocalizationsDelegate

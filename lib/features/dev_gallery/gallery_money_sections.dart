@@ -12,6 +12,7 @@ import '../../app/theme/kanso_theme.dart';
 import '../../app/theme/kanso_typography.dart';
 import '../../core/icons/kanso_icon.dart';
 import '../../core/icons/kanso_icon_data.dart';
+import '../../core/widgets/category_grid.dart';
 import '../../core/widgets/category_icon.dart';
 import '../../core/widgets/glass_card.dart';
 import '../../core/widgets/glass_tube.dart';
@@ -22,13 +23,14 @@ import '../../core/widgets/kanso_notes.dart';
 import '../../core/widgets/list_row.dart';
 import '../../core/widgets/progress_bar.dart';
 import 'component_gallery_screen.dart';
+import 'gallery_samples.dart';
 
-const List<Widget> galleryMoneySections = [
-  GallerySection(title: 'Typography', child: _Typography()),
-  GallerySection(title: 'Hero card + glass tube', child: _HeroDemo()),
-  GallerySection(title: 'Cards and rows', child: _CardsDemo()),
-  GallerySection(title: 'Category icons', child: _IconsDemo()),
-  GallerySection(title: 'Progress bars', child: _BarsDemo()),
+List<Widget> galleryMoneySections(GallerySamples s) => [
+  GallerySection(title: s.secTypography, child: const _Typography()),
+  GallerySection(title: s.secHero, child: const _HeroDemo()),
+  GallerySection(title: s.secCards, child: const _CardsDemo()),
+  GallerySection(title: s.secCategoryGrid, child: const _CategoryGridDemo()),
+  GallerySection(title: s.secProgress, child: const _BarsDemo()),
 ];
 
 class _Typography extends StatelessWidget {
@@ -37,17 +39,22 @@ class _Typography extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.kanso.colors;
+    final l10n = AppLocalizations.of(context);
+    final samples = GallerySamples.of(context);
     TextStyle s(TextStyle t) => t.copyWith(color: c.textPrimary);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('KANSO', style: s(KansoTypography.wordmark)),
-        Text('Good evening, Salaheddine', style: s(KansoTypography.greeting)),
+        Text(
+          l10n.greetingEvening(samples.userName),
+          style: s(KansoTypography.greeting),
+        ),
         Text('₺642,80', style: s(KansoTypography.displayAmount)),
-        Text('Coming up · Yaklaşan', style: s(KansoTypography.titleCard)),
+        Text(l10n.cardComingUp, style: s(KansoTypography.titleCard)),
         Text('ğ ş ı İ ç ö ü Ğ Ş Ç Ö Ü', style: s(KansoTypography.bodyRegular)),
         Text(
-          'Less clutter. More control over your money.',
+          l10n.tagline,
           style: KansoTypography.tagline.copyWith(color: c.textSecondary),
         ),
       ],
@@ -177,7 +184,9 @@ class _HeroDemoState extends State<_HeroDemo> {
         ),
         const SizedBox(height: KansoSpacing.m),
         SecondaryButton(
-          label: _over ? '← Normal' : 'Over budget →',
+          label: _over
+              ? GallerySamples.of(context).normalDemo
+              : GallerySamples.of(context).overBudgetDemo,
           onPressed: () => setState(() => _over = !_over),
         ),
       ],
@@ -191,6 +200,7 @@ class _CardsDemo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final s = GallerySamples.of(context);
     final c = context.kanso.colors;
     Widget title(String text, String link) => Row(
       children: [
@@ -238,8 +248,8 @@ class _CardsDemo extends StatelessWidget {
               title(l10n.cardComingUp, l10n.linkSeeAll),
               ListRow(
                 showDivider: false,
-                title: 'Loan payment',
-                subtitle: '18 Nov',
+                title: s.loanPayment,
+                subtitle: s.dayMonth(DateTime(2026, 11, 18)),
                 leading: const CategoryIcon(
                   icon: KansoIcons.bank,
                   style: CategoryIconStyle.neutral,
@@ -248,8 +258,8 @@ class _CardsDemo extends StatelessWidget {
                 onTap: () {},
               ),
               ListRow(
-                title: 'Rent with a very long name that has to ellipsize',
-                subtitle: '28 Nov',
+                title: s.longRent,
+                subtitle: s.dayMonth(DateTime(2026, 11, 28)),
                 leading: const CategoryIcon(
                   icon: KansoIcons.house,
                   style: CategoryIconStyle.neutral,
@@ -267,7 +277,7 @@ class _CardsDemo extends StatelessWidget {
             children: [
               title(l10n.cardBudgetByCategory, l10n.linkEdit),
               limitRow(
-                'Food',
+                s.food,
                 KansoIcons.food,
                 KansoPalette.forest,
                 .644,
@@ -275,7 +285,7 @@ class _CardsDemo extends StatelessWidget {
                 first: true,
               ),
               limitRow(
-                'Shopping',
+                s.shopping,
                 KansoIcons.bag,
                 KansoPalette.plum,
                 .909,
@@ -283,21 +293,21 @@ class _CardsDemo extends StatelessWidget {
                 near: true,
               ),
               limitRow(
-                'Transport',
+                s.transport,
                 KansoIcons.car,
                 KansoPalette.slate,
                 .75,
                 '₺1.500 / ₺2.000',
               ),
-              const ListRow(
-                title: 'Not assigned',
-                subtitle: 'Not given to any category yet',
-                leading: CategoryIcon(
+              ListRow(
+                title: l10n.budgetNotAssigned,
+                subtitle: l10n.budgetNotAssignedSub,
+                leading: const CategoryIcon(
                   icon: KansoIcons.plus,
                   style: CategoryIconStyle.dashed,
                   size: 40,
                 ),
-                trailing: RowValue('₺4.100'),
+                trailing: const RowValue('₺4.100'),
               ),
             ],
           ),
@@ -308,37 +318,41 @@ class _CardsDemo extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               title(l10n.cardRecent, l10n.linkSeeAll),
-              const ListRow(
+              ListRow(
                 showDivider: false,
                 title: 'Migros',
-                subtitle: 'Food · Main bank',
-                leading: CategoryIcon(
+                subtitle: '${s.food} · ${s.mainBank}',
+                leading: const CategoryIcon(
                   icon: KansoIcons.food,
                   color: KansoPalette.forest,
                 ),
-                trailing: RowValue('−₺642,80'),
+                trailing: const RowValue('−₺642,80'),
               ),
-              const ListRow(
-                title: 'Transfer',
-                subtitle: 'Main bank → Emergency fund',
-                leading: CategoryIcon(
+              ListRow(
+                title: l10n.typeTransfer,
+                subtitle: '${s.mainBank} → ${s.emergencyFund}',
+                leading: const CategoryIcon(
                   icon: KansoIcons.transfer,
                   style: CategoryIconStyle.neutral,
                 ),
-                trailing: RowValue('₺1.800', tone: RowValueTone.muted),
+                trailing: const RowValue('₺1.800', tone: RowValueTone.muted),
               ),
-              const ListRow(
-                title: 'Salary',
-                subtitle: 'Income · Main bank',
-                leading: CategoryIcon(
+              ListRow(
+                title: s.salary,
+                subtitle: '${l10n.typeIncome} · ${s.mainBank}',
+                leading: const CategoryIcon(
                   icon: KansoIcons.briefcase,
                   style: CategoryIconStyle.neutral,
                 ),
-                trailing: RowValue('+₺28.000', tone: RowValueTone.positive),
+                trailing: const RowValue(
+                  '+₺28.000',
+                  tone: RowValueTone.positive,
+                ),
               ),
               ListRow(
-                title: 'Loan',
-                subtitle: 'Monthly · 18 Nov',
+                title: s.loan,
+                subtitle:
+                    '${l10n.periodMonthly} · ${s.dayMonth(DateTime(2026, 11, 18))}',
                 titleBadge: KansoBadge(
                   text: l10n.badgeRecurring,
                   kind: BadgeKind.neutralAccent,
@@ -347,9 +361,9 @@ class _CardsDemo extends StatelessWidget {
                   icon: KansoIcons.bank,
                   style: CategoryIconStyle.neutral,
                 ),
-                trailing: const RowValue(
+                trailing: RowValue(
                   '₺2.100,00',
-                  sub: 'in 2 days',
+                  sub: l10n.dueInDays(2),
                   subTone: RowValueTone.accent,
                 ),
               ),
@@ -361,104 +375,129 @@ class _CardsDemo extends StatelessWidget {
   }
 }
 
-/// All 16 palette colours, then the other icon styles. Tap to select.
-class _IconsDemo extends StatefulWidget {
-  const _IconsDemo();
+/// The category picker as on the Add Expense board: 9 categories and
+/// "More", 5 per row (2 rows). Colours from the demo dataset. Tap a tile
+/// to select it.
+class _CategoryGridDemo extends StatefulWidget {
+  const _CategoryGridDemo();
 
   @override
-  State<_IconsDemo> createState() => _IconsDemoState();
+  State<_CategoryGridDemo> createState() => _CategoryGridDemoState();
 }
 
-class _IconsDemoState extends State<_IconsDemo> {
+class _CategoryGridDemoState extends State<_CategoryGridDemo> {
   int _selected = 0;
-
-  static const _icons = [
-    KansoIcons.food,
-    KansoIcons.car,
-    KansoIcons.house,
-    KansoIcons.bag,
-    KansoIcons.heart,
-    KansoIcons.dumbbell,
-    KansoIcons.graduation,
-    KansoIcons.receipt,
-    KansoIcons.gift,
-    KansoIcons.star,
-    KansoIcons.bottle,
-    KansoIcons.cup,
-    KansoIcons.phone,
-    KansoIcons.tv,
-    KansoIcons.plane,
-    KansoIcons.book,
-  ];
 
   @override
   Widget build(BuildContext context) {
-    return GlassCard(
-      soft: true,
-      child: Wrap(
-        spacing: KansoSpacing.ml,
-        runSpacing: KansoSpacing.ml,
-        children: [
-          for (var i = 0; i < KansoPalette.all.length; i++)
-            GestureDetector(
-              onTap: () => setState(() => _selected = i),
-              child: CategoryIcon(
-                icon: _icons[i],
-                color: KansoPalette.all[i],
-                size: 52,
-                selected: i == _selected,
-              ),
-            ),
-          const CategoryIcon(
-            icon: KansoIcons.food,
-            color: KansoPalette.clay,
-            style: CategoryIconStyle.filled,
-            size: 52,
-          ),
-          const CategoryIcon(
-            icon: KansoIcons.moreDots,
-            style: CategoryIconStyle.neutral,
-            size: 52,
-          ),
-          const CategoryIcon(
-            icon: KansoIcons.question,
-            style: CategoryIconStyle.dashed,
-            size: 52,
-          ),
-          const CategoryIcon(
-            icon: KansoIcons.otherDots,
-            style: CategoryIconStyle.neutral,
-            size: 52,
-          ),
-        ],
-      ),
+    final l10n = AppLocalizations.of(context);
+    final s = GallerySamples.of(context);
+    return CategoryGrid(
+      selectedIndex: _selected,
+      onSelected: (i) => setState(() => _selected = i),
+      items: [
+        CategoryGridItem(
+          icon: KansoIcons.food,
+          label: s.food,
+          color: KansoPalette.forest,
+        ),
+        CategoryGridItem(
+          icon: KansoIcons.car,
+          label: s.transport,
+          color: KansoPalette.slate,
+        ),
+        CategoryGridItem(
+          icon: KansoIcons.house,
+          label: s.home,
+          color: KansoPalette.olive,
+        ),
+        CategoryGridItem(
+          icon: KansoIcons.bag,
+          label: s.shopping,
+          color: KansoPalette.plum,
+        ),
+        CategoryGridItem(
+          icon: KansoIcons.heart,
+          label: s.health,
+          color: KansoPalette.clay,
+        ),
+        CategoryGridItem(
+          icon: KansoIcons.dumbbell,
+          label: s.sports,
+          color: KansoPalette.teal,
+        ),
+        CategoryGridItem(
+          icon: KansoIcons.graduation,
+          label: s.education,
+          color: KansoPalette.indigo,
+        ),
+        CategoryGridItem(
+          icon: KansoIcons.receipt,
+          label: s.bills,
+          color: KansoPalette.sand,
+        ),
+        CategoryGridItem(
+          icon: KansoIcons.gift,
+          label: s.gifts,
+          color: KansoPalette.rose,
+        ),
+        CategoryGridItem(icon: KansoIcons.moreDots, label: l10n.categoryMore),
+      ],
     );
   }
 }
 
+/// The three bar sizes from DESIGN_SYSTEM §8, each labelled, all at the
+/// same width so only the height differs.
 class _BarsDemo extends StatelessWidget {
   const _BarsDemo();
 
   @override
   Widget build(BuildContext context) {
-    return const GlassCard(
+    final s = GallerySamples.of(context);
+    final c = context.kanso.colors;
+    Widget bar(String label, Widget child) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          label,
+          style: KansoTypography.sub.copyWith(color: c.textSecondary),
+        ),
+        const SizedBox(height: KansoSpacing.s),
+        child,
+      ],
+    );
+    return GlassCard(
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          KansoProgressBar(
-            value: .31,
-            gradient: true,
-            softTrack: true,
-            height: KansoSizes.barHeightLarge,
+          bar(
+            s.barList,
+            KansoProgressBar(
+              value: .644,
+              color: KansoPalette.forest.on(context.kanso.brightness),
+            ),
           ),
-          SizedBox(height: KansoSpacing.ml),
-          KansoProgressBar(
-            value: .4,
-            gradient: true,
-            softTrack: true,
-            height: KansoSizes.barHeightDetail,
+          const SizedBox(height: KansoSpacing.l),
+          bar(
+            s.barGoal,
+            const KansoProgressBar(
+              value: .31,
+              gradient: true,
+              softTrack: true,
+              height: KansoSizes.barHeightLarge,
+            ),
           ),
-          SizedBox(height: KansoSpacing.ml),
-          KansoProgressBar(value: 1.3),
+          const SizedBox(height: KansoSpacing.l),
+          bar(
+            s.barDetail,
+            const KansoProgressBar(
+              value: .4,
+              gradient: true,
+              softTrack: true,
+              height: KansoSizes.barHeightDetail,
+            ),
+          ),
         ],
       ),
     );

@@ -163,6 +163,11 @@ abstract final class KansoTypography {
   static final chip = interStyle(14, FontWeight.w500);
   static final chipSelected = interStyle(14, FontWeight.w600);
 
+  /// Labels under the category grid circles; [gridLabelSelected] when
+  /// selected (SCREEN_SPECIFICATIONS AddExpense: 12.5, selected 600).
+  static final gridLabel = interStyle(12.5, FontWeight.w500);
+  static final gridLabelSelected = interStyle(12.5, FontWeight.w600);
+
   /// Large segmented items (type switch).
   static final segmentLarge = interStyle(16, FontWeight.w500);
   static final segmentLargeSelected = interStyle(16, FontWeight.w600);
