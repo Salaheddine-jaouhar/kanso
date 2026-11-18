@@ -40,6 +40,8 @@ class KansoProgressBar extends StatelessWidget {
     final c = context.kanso.colors;
     final radius = BorderRadius.circular(height / 2);
     return SizedBox(
+      // Full width, so the pale track shows the whole 100 %.
+      width: double.infinity,
       height: height,
       child: DecoratedBox(
         decoration: BoxDecoration(

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../app/theme/kanso_spacing.dart';
 import '../../app/theme/kanso_theme.dart';
+import 'glass_shadow.dart';
 
 /// Kanso's translucent "glass" card: soft white fill, bright 1 px border and
 /// a soft shadow (DESIGN_SYSTEM.md §8 GlassCard).
@@ -31,14 +32,17 @@ class GlassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final k = context.kanso;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: soft ? k.colors.glassFillSoft : k.colors.glassFill,
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: k.colors.glassBorder),
-        boxShadow: shadow ? k.shadows.card : null,
+    return GlassShadow(
+      shadows: shadow ? k.shadows.card : null,
+      borderRadius: BorderRadius.circular(radius),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: soft ? k.colors.glassFillSoft : k.colors.glassFill,
+          borderRadius: BorderRadius.circular(radius),
+          border: Border.all(color: k.colors.glassBorder),
+        ),
+        child: Padding(padding: padding, child: child),
       ),
-      child: Padding(padding: padding, child: child),
     );
   }
 }

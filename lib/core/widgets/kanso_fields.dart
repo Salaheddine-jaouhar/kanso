@@ -6,6 +6,7 @@ import '../../app/theme/kanso_typography.dart';
 import '../icons/kanso_icon.dart';
 import '../icons/kanso_icon_data.dart';
 import 'pressable.dart';
+import 'glass_shadow.dart';
 
 /// Field label above an input: "Note (Optional)" (DESIGN_SYSTEM.md §8).
 class FieldLabel extends StatelessWidget {
@@ -52,31 +53,34 @@ class _FieldBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.kanso.colors;
-    return Container(
-      constraints: const BoxConstraints(minHeight: KansoSizes.fieldHeight),
-      padding: const EdgeInsets.symmetric(horizontal: KansoSpacing.xl),
-      decoration: BoxDecoration(
-        color: c.glassFill,
-        borderRadius: BorderRadius.circular(KansoRadii.field),
-        border: Border.all(color: c.glassBorder),
-        boxShadow: context.kanso.shadows.roundButton,
-      ),
-      child: Row(
-        children: [
-          if (leading != null) ...[
-            KansoIcon(
-              leading!,
-              color: c.iconNeutralFg,
-              size: KansoSizes.iconSmall,
-            ),
-            const SizedBox(width: KansoSpacing.ml),
+    return GlassShadow(
+      shadows: context.kanso.shadows.roundButton,
+      borderRadius: BorderRadius.circular(KansoRadii.field),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: KansoSizes.fieldHeight),
+        padding: const EdgeInsets.symmetric(horizontal: KansoSpacing.xl),
+        decoration: BoxDecoration(
+          color: c.glassFill,
+          borderRadius: BorderRadius.circular(KansoRadii.field),
+          border: Border.all(color: c.glassBorder),
+        ),
+        child: Row(
+          children: [
+            if (leading != null) ...[
+              KansoIcon(
+                leading!,
+                color: c.iconNeutralFg,
+                size: KansoSizes.iconSmall,
+              ),
+              const SizedBox(width: KansoSpacing.ml),
+            ],
+            Expanded(child: child),
+            if (trailing != null) ...[
+              const SizedBox(width: KansoSpacing.sm),
+              trailing!,
+            ],
           ],
-          Expanded(child: child),
-          if (trailing != null) ...[
-            const SizedBox(width: KansoSpacing.sm),
-            trailing!,
-          ],
-        ],
+        ),
       ),
     );
   }

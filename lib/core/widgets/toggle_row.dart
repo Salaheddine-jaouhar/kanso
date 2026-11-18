@@ -4,6 +4,7 @@ import '../../app/theme/kanso_spacing.dart';
 import '../../app/theme/kanso_theme.dart';
 import '../../app/theme/kanso_typography.dart';
 import 'kanso_toggle.dart';
+import 'glass_shadow.dart';
 
 /// A glass card with a title, an explanation and a switch
 /// ("Add to this month's budget") — DESIGN_SYSTEM.md §8 ToggleRow.
@@ -65,18 +66,21 @@ class ToggleRow extends StatelessWidget {
       ),
     );
     if (!inCard) return content;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: KansoSpacing.xl,
-        vertical: KansoSpacing.s,
+    return GlassShadow(
+      shadows: k.shadows.card,
+      borderRadius: BorderRadius.circular(KansoRadii.field),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: KansoSpacing.xl,
+          vertical: KansoSpacing.s,
+        ),
+        decoration: BoxDecoration(
+          color: c.glassFill,
+          borderRadius: BorderRadius.circular(KansoRadii.field),
+          border: Border.all(color: c.glassBorder),
+        ),
+        child: content,
       ),
-      decoration: BoxDecoration(
-        color: c.glassFill,
-        borderRadius: BorderRadius.circular(KansoRadii.field),
-        border: Border.all(color: c.glassBorder),
-        boxShadow: k.shadows.card,
-      ),
-      child: content,
     );
   }
 }

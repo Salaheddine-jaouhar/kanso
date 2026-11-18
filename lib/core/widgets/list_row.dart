@@ -74,23 +74,32 @@ class ListRow extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Flexible(
-                        child: Text(
-                          title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: KansoTypography.body.copyWith(
-                            color: c.textPrimary,
-                          ),
+                      // Title and badge share the left part; the title gets
+                      // more room and is shortened ("…") first.
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Flexible(
+                              flex: 3,
+                              child: Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: KansoTypography.body.copyWith(
+                                  color: c.textPrimary,
+                                ),
+                              ),
+                            ),
+                            if (titleBadge != null) ...[
+                              const SizedBox(width: KansoSpacing.sm),
+                              Flexible(flex: 2, child: titleBadge!),
+                            ],
+                          ],
                         ),
                       ),
-                      if (titleBadge != null) ...[
-                        const SizedBox(width: KansoSpacing.sm),
-                        Flexible(child: titleBadge!),
-                      ],
+                      // The value sits at the right edge, as on the boards.
                       if (titleTrailing != null) ...[
                         const SizedBox(width: KansoSpacing.sm),
-                        const Spacer(),
                         _fitted(titleTrailing!, box.maxWidth),
                       ],
                     ],

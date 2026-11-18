@@ -7,6 +7,7 @@ import '../../app/theme/kanso_theme.dart';
 import '../../app/theme/kanso_typography.dart';
 import '../icons/kanso_icon.dart';
 import 'pressable.dart';
+import 'glass_shadow.dart';
 
 /// A selectable pill: filter chips, type chips, suggestion chips
 /// (DESIGN_SYSTEM.md §8 ChipSelect). Put several in a `Wrap`.
@@ -44,49 +45,50 @@ class KansoChip extends StatelessWidget {
     final k = context.kanso;
     final c = k.colors;
     final fg = selected ? c.onPrimary : c.textPrimary;
-    return Pressable(
-      selected: selected,
-      semanticLabel: label,
-      onTap: onTap == null
-          ? null
-          : () {
-              HapticFeedback.selectionClick();
-              onTap!();
-            },
-      child: AnimatedContainer(
-        duration: context.motion.fast,
-        curve: KansoMotion.standard,
-        height: compact ? KansoSizes.segmentSmall : null,
-        padding: compact ? _compactPadding : _padding,
-        decoration: BoxDecoration(
-          color: selected ? c.primary : c.glassFill,
-          borderRadius: BorderRadius.circular(KansoRadii.field),
-          border: Border.all(color: selected ? c.primary : c.glassBorder),
-          boxShadow: selected
-              ? k.shadows.segmentSelected
-              : k.shadows.roundButton,
-        ),
-        child: ExcludeSemantics(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                KansoIcon(icon!, color: fg, size: KansoSizes.iconTiny),
-                const SizedBox(width: KansoSpacing.s),
-              ],
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style:
-                      (selected
-                              ? KansoTypography.chipSelected
-                              : KansoTypography.chip)
-                          .copyWith(color: fg),
+    return GlassShadow(
+      shadows: selected ? k.shadows.segmentSelected : k.shadows.roundButton,
+      borderRadius: BorderRadius.circular(KansoRadii.field),
+      child: Pressable(
+        selected: selected,
+        semanticLabel: label,
+        onTap: onTap == null
+            ? null
+            : () {
+                HapticFeedback.selectionClick();
+                onTap!();
+              },
+        child: AnimatedContainer(
+          duration: context.motion.fast,
+          curve: KansoMotion.standard,
+          height: compact ? KansoSizes.segmentSmall : null,
+          padding: compact ? _compactPadding : _padding,
+          decoration: BoxDecoration(
+            color: selected ? c.primary : c.glassFill,
+            borderRadius: BorderRadius.circular(KansoRadii.field),
+            border: Border.all(color: selected ? c.primary : c.glassBorder),
+          ),
+          child: ExcludeSemantics(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  KansoIcon(icon!, color: fg, size: KansoSizes.iconTiny),
+                  const SizedBox(width: KansoSpacing.s),
+                ],
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style:
+                        (selected
+                                ? KansoTypography.chipSelected
+                                : KansoTypography.chip)
+                            .copyWith(color: fg),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

@@ -5,6 +5,7 @@ import '../../app/theme/kanso_theme.dart';
 import '../../app/theme/kanso_typography.dart';
 import '../icons/kanso_icon.dart';
 import 'pressable.dart';
+import 'glass_shadow.dart';
 
 /// Button heights from the boards (DESIGN_SYSTEM.md §8 PrimaryButton).
 enum KansoButtonSize {
@@ -58,40 +59,43 @@ class _PillButton extends StatelessWidget {
       child: Pressable(
         onTap: onPressed,
         semanticLabel: label,
-        child: Container(
-          constraints: BoxConstraints(minHeight: size.height),
-          padding: const EdgeInsets.symmetric(horizontal: KansoSpacing.xxxl),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: background,
-            borderRadius: BorderRadius.circular(size.height / 2),
-            border: border == null
-                ? null
-                : Border.all(color: border!, width: 1.5),
-            boxShadow: enabled ? shadows : null,
-          ),
-          child: ExcludeSemantics(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (icon != null) ...[
-                  KansoIcon(
-                    icon!,
-                    color: foreground,
-                    size: KansoSizes.iconSmall,
+        child: GlassShadow(
+          shadows: enabled ? shadows : null,
+          borderRadius: BorderRadius.circular(size.height / 2),
+          child: Container(
+            constraints: BoxConstraints(minHeight: size.height),
+            padding: const EdgeInsets.symmetric(horizontal: KansoSpacing.xxxl),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: background,
+              borderRadius: BorderRadius.circular(size.height / 2),
+              border: border == null
+                  ? null
+                  : Border.all(color: border!, width: 1.5),
+            ),
+            child: ExcludeSemantics(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    KansoIcon(
+                      icon!,
+                      color: foreground,
+                      size: KansoSizes.iconSmall,
+                    ),
+                    const SizedBox(width: KansoSpacing.sm),
+                  ],
+                  Flexible(
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: textStyle.copyWith(color: foreground),
+                    ),
                   ),
-                  const SizedBox(width: KansoSpacing.sm),
                 ],
-                Flexible(
-                  child: Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: textStyle.copyWith(color: foreground),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),

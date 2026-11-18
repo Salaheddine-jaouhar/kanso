@@ -123,8 +123,9 @@ class _HeroDemoState extends State<_HeroDemo> {
               ),
               const SizedBox(height: KansoSpacing.m),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Expanded(
+                  Flexible(
                     child: Text(
                       l10n.heroUsed(_over ? '₺29.250' : '₺21.200'),
                       style: KansoTypography.label.copyWith(

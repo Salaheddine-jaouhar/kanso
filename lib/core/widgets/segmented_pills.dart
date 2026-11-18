@@ -7,6 +7,7 @@ import '../../app/theme/kanso_theme.dart';
 import '../../app/theme/kanso_typography.dart';
 import '../icons/kanso_icon.dart';
 import 'pressable.dart';
+import 'glass_shadow.dart';
 
 /// One choice inside [SegmentedPills].
 class SegmentItem<T> {
@@ -74,68 +75,71 @@ class SegmentedPills<T> extends StatelessWidget {
     final outerRadius = _itemHeight / 2 + _containerPadding;
     final glass = style == SegmentedStyle.glass;
 
-    return Container(
-      padding: const EdgeInsets.all(_containerPadding),
-      decoration: BoxDecoration(
-        color: glass ? c.glassFill : c.segmentBg,
-        borderRadius: BorderRadius.circular(outerRadius),
-        border: Border.all(color: glass ? c.glassBorder : c.segmentInset),
-        boxShadow: glass ? k.shadows.card : null,
-      ),
-      child: Stack(
-        children: [
-          // Sunken look: soft shadow along the inside top (CSS inset).
-          if (!glass)
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 0,
-              height: _insetDepth,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      c.segmentInset,
-                      c.segmentInset.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          // The sliding selected pill.
-          if (index >= 0)
-            Positioned.fill(
-              child: AnimatedAlign(
-                duration: motion.medium,
-                curve: KansoMotion.standard,
-                alignment: Alignment(
-                  items.length == 1 ? 0 : -1 + 2 * index / (items.length - 1),
-                  0,
-                ),
-                child: FractionallySizedBox(
-                  widthFactor: 1 / items.length,
-                  child: Container(
-                    height: _itemHeight,
-                    decoration: BoxDecoration(
-                      color: c.primary,
-                      borderRadius: BorderRadius.circular(_itemHeight / 2),
-                      boxShadow: k.shadows.segmentSelected,
+    return GlassShadow(
+      shadows: glass ? k.shadows.card : null,
+      borderRadius: BorderRadius.circular(outerRadius),
+      child: Container(
+        padding: const EdgeInsets.all(_containerPadding),
+        decoration: BoxDecoration(
+          color: glass ? c.glassFill : c.segmentBg,
+          borderRadius: BorderRadius.circular(outerRadius),
+          border: Border.all(color: glass ? c.glassBorder : c.segmentInset),
+        ),
+        child: Stack(
+          children: [
+            // Sunken look: soft shadow along the inside top (CSS inset).
+            if (!glass)
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: _insetDepth,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        c.segmentInset,
+                        c.segmentInset.withValues(alpha: 0),
+                      ],
                     ),
                   ),
                 ),
               ),
-            ),
-          Row(
-            children: [
-              for (final item in items)
-                Expanded(
-                  child: _segment(context, item, item.value == selected),
+            // The sliding selected pill.
+            if (index >= 0)
+              Positioned.fill(
+                child: AnimatedAlign(
+                  duration: motion.medium,
+                  curve: KansoMotion.standard,
+                  alignment: Alignment(
+                    items.length == 1 ? 0 : -1 + 2 * index / (items.length - 1),
+                    0,
+                  ),
+                  child: FractionallySizedBox(
+                    widthFactor: 1 / items.length,
+                    child: Container(
+                      height: _itemHeight,
+                      decoration: BoxDecoration(
+                        color: c.primary,
+                        borderRadius: BorderRadius.circular(_itemHeight / 2),
+                        boxShadow: k.shadows.segmentSelected,
+                      ),
+                    ),
+                  ),
                 ),
-            ],
-          ),
-        ],
+              ),
+            Row(
+              children: [
+                for (final item in items)
+                  Expanded(
+                    child: _segment(context, item, item.value == selected),
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

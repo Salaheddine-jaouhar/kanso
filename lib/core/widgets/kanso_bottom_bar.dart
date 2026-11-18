@@ -11,6 +11,7 @@ import '../../app/theme/kanso_typography.dart';
 import '../icons/kanso_icon.dart';
 import '../icons/kanso_icon_data.dart';
 import 'pressable.dart';
+import 'glass_shadow.dart';
 
 /// One tab of the bottom bar.
 class BottomBarTab {
@@ -59,11 +60,9 @@ class KansoBottomBar extends StatelessWidget {
     final motion = context.motion;
     final radius = BorderRadius.circular(KansoRadii.sheet);
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: radius,
-        boxShadow: k.shadows.bottomBar,
-      ),
+    return GlassShadow(
+      shadows: k.shadows.bottomBar,
+      borderRadius: radius,
       child: ClipRRect(
         borderRadius: radius,
         child: BackdropFilter(

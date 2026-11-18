@@ -5,6 +5,7 @@ import '../../app/theme/kanso_spacing.dart';
 import '../../app/theme/kanso_theme.dart';
 import '../icons/kanso_icon.dart';
 import 'pressable.dart';
+import 'glass_shadow.dart';
 
 /// 46-px round glass button with one icon: back, close, scan, + …
 /// (DESIGN_SYSTEM.md §8 RoundIconButton).
@@ -37,22 +38,25 @@ class RoundIconButton extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       semanticLabel: semanticLabel,
-      child: Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: onDark ? KansoOnDarkColors.fill : k.colors.glassFill,
-          border: Border.all(
-            color: onDark ? KansoOnDarkColors.border : k.colors.glassBorder,
+      child: GlassShadow(
+        shadows: onDark ? null : k.shadows.roundButton,
+        circle: true,
+        child: Container(
+          width: size,
+          height: size,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: onDark ? KansoOnDarkColors.fill : k.colors.glassFill,
+            border: Border.all(
+              color: onDark ? KansoOnDarkColors.border : k.colors.glassBorder,
+            ),
           ),
-          boxShadow: onDark ? null : k.shadows.roundButton,
-        ),
-        child: KansoIcon(
-          icon,
-          size: iconSize,
-          color: onDark ? KansoOnDarkColors.icon : k.colors.iconNeutralFg,
+          child: KansoIcon(
+            icon,
+            size: iconSize,
+            color: onDark ? KansoOnDarkColors.icon : k.colors.iconNeutralFg,
+          ),
         ),
       ),
     );
