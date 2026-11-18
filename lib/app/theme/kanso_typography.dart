@@ -119,6 +119,17 @@ abstract final class KansoTypography {
   /// Field values.
   static final bodyRegular = interStyle(15, FontWeight.w500);
 
+  /// Account name on selectors (16) and on the Transfer From/To cards (17).
+  static final accountName = interStyle(16, FontWeight.w600);
+  static final accountNameLarge = interStyle(17, FontWeight.w600);
+
+  /// "₺4.220 left of ₺5.000" on Transfer cards.
+  static final accountDetail = interStyle(14, FontWeight.w500);
+
+  /// Title and explanation inside a ToggleRow.
+  static final toggleTitle = interStyle(14, FontWeight.w600);
+  static final toggleSub = interStyle(12, FontWeight.w400);
+
   /// Paragraph text in notes, sheets and empty states.
   static final paragraph = interStyle(14, FontWeight.w400, height: 1.45);
 
@@ -165,6 +176,9 @@ abstract final class KansoTypography {
 
   /// Info / warning note text.
   static final note = interStyle(13, FontWeight.w400, height: 1.4);
+
+  /// Helper line under a field ("Tap to enter amount").
+  static final helper = interStyle(13, FontWeight.w400);
 
   /// Small hint line (12.5 muted).
   static final hint = interStyle(12.5, FontWeight.w400, height: 1.35);
