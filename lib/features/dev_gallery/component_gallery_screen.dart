@@ -15,6 +15,7 @@ import '../../app/theme/kanso_spacing.dart';
 import '../../app/theme/kanso_theme.dart';
 import '../../app/theme/kanso_typography.dart';
 import '../../core/icons/kanso_icon_data.dart';
+import '../../core/locale_case.dart';
 import '../../core/widgets/kanso_bottom_bar.dart';
 import '../../core/widgets/kanso_chip.dart';
 import '../../core/widgets/kanso_scaffold.dart';
@@ -147,7 +148,7 @@ class GallerySection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            title.toUpperCase(),
+            title.toUpperCaseFor(context),
             style: KansoTypography.overline.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: KansoSpacing.m),

@@ -170,11 +170,11 @@ class KansoBottomBar extends StatelessWidget {
                             ? KansoTypography.navLabelActive
                             : KansoTypography.navLabel)
                         .copyWith(color: colour),
-                child: Text(
-                  tab.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.fade,
-                  softWrap: false,
+                // Longer labels ("Ana sayfa", "Hareketler") shrink a little
+                // instead of being cut off; the tab keeps the board width.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(tab.label, maxLines: 1, softWrap: false),
                 ),
               ),
             ],

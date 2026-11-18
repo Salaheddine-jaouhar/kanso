@@ -12,6 +12,7 @@ import '../../app/theme/kanso_theme.dart';
 import '../../app/theme/kanso_typography.dart';
 import '../../core/icons/kanso_icon.dart';
 import '../../core/icons/kanso_icon_data.dart';
+import '../../core/locale_case.dart';
 import '../../core/widgets/category_grid.dart';
 import '../../core/widgets/category_icon.dart';
 import '../../core/widgets/glass_card.dart';
@@ -86,7 +87,7 @@ class _HeroDemoState extends State<_HeroDemo> {
             children: [
               Text(
                 (_over ? l10n.heroOverBudget : l10n.heroRemainingBudget)
-                    .toUpperCase(),
+                    .toUpperCaseFor(context),
                 style: KansoTypography.overline.copyWith(
                   color: KansoHeroColors.muted,
                 ),

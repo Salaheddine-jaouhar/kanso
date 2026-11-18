@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../app/theme/kanso_spacing.dart';
 import '../../app/theme/kanso_theme.dart';
 import '../../app/theme/kanso_typography.dart';
+import '../locale_case.dart';
 import '../icons/kanso_icon.dart';
 import '../icons/kanso_icon_data.dart';
 import 'category_icon.dart';
@@ -88,7 +89,7 @@ class AccountSelector extends StatelessWidget {
                     children: [
                       if (transfer)
                         Text(
-                          overline!.toUpperCase(),
+                          overline!.toUpperCaseFor(context),
                           style: KansoTypography.overline.copyWith(
                             color: c.textSecondary,
                           ),
