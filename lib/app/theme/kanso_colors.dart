@@ -321,6 +321,8 @@ abstract final class KansoHeroColors {
   ];
   static const Color tubeOverGlow = Color.fromRGBO(224, 90, 70, .75);
   static const Color tubeHighlight = Color.fromRGBO(255, 255, 255, .35);
+  static const Color tubeHighlightFade = Color.fromRGBO(255, 255, 255, 0);
+  static const Color tubeInnerShadowFade = Color.fromRGBO(0, 0, 0, 0);
   static const Color tubeMarker = Color.fromRGBO(255, 255, 255, .85);
 }
 
