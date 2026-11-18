@@ -34,6 +34,8 @@
 | K | Cash flow chart: Used leaves out the automatic month-end leftover (only in that chart) | FINANCIAL_LOGIC §11.2 |
 | M0-NET | Release builds have **no INTERNET permission** (removed in `android/app/src/release/AndroidManifest.xml`), because ML Kit's `transport-backend-cct` would otherwise be able to send usage logs. Debug/profile keep it for development tools. OCR must be checked in airplane mode in M8. (18 Nov 2026) | ARCHITECTURE §6 |
 | M0-ICONS | Icon names in DESIGN_SYSTEM §7 → `kanso_icons.json`: swap → `swapVertical`, transferArrows → `transfer`, salesTag → `tag`, pie → `budgetNav`, globe → `language`, list → `activityNav`, folder → `cloud` (no folder icon exists). (18 Nov 2026) | DESIGN_SYSTEM §7 |
+| M1-ICONS | Sports = `dumbbell`, Education = `graduation` (as on the AddExpense board; demo data used star/book and was changed). (19 Nov 2026) | DATA_MODEL demo, AddExpense board |
+| M1-COPY | Approved wording: due "today"/"tomorrow"/"in N days" (TR "bugün"/"yarın"/"N gün sonra"); plural receipt warning "N items need your eye…"; category grid "More" = TR "Daha fazla". (19 Nov 2026) | app_en/app_tr.arb |
 
 ## 2. Essential open questions (blocking)
 

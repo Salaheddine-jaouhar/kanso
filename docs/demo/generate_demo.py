@@ -167,7 +167,7 @@ ref=dict(
    ["health","Health","heart","clay",L(1500),[]],
    ["personal_care","Personal care","bottle","sage",None,[]],
    ["bills","Bills","receipt","sand",None,[["bills.insurance","Insurance"],["bills.internet","Internet"],["bills.loan","Loan"],["bills.phone","Phone"]]],
-   ["sports","Sports","star","teal",None,[]],["education","Education","book","indigo",None,[]],
+   ["sports","Sports","dumbbell","teal",None,[]],["education","Education","graduation","indigo",None,[]],
    ["gifts","Gifts","gift","rose",None,[]],["fun","Fun","tv","brown",None,[]],["other","Other","moreDots","stone",None,[]]],
   income=[["salary","Salary","briefcase","forest"],["freelance","Freelance","laptop","slate"],["bonus","Bonus","star","ochre"],
    ["gifts_in","Gifts","gift","rose"],["refund","Refund","refund","sage"],["interest","Interest","percent","indigo"],
