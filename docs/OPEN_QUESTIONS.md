@@ -32,6 +32,8 @@
 | H | "Hide amounts on the dashboard" works (tap to reveal); "Hide in recent apps" row removed | INTERACTIONS §0 |
 | W | Main/Cash → wallet counts in Spent under a built-in "Wallets" slice | FINANCIAL_LOGIC §6.3 |
 | K | Cash flow chart: Used leaves out the automatic month-end leftover (only in that chart) | FINANCIAL_LOGIC §11.2 |
+| M0-NET | Release builds have **no INTERNET permission** (removed in `android/app/src/release/AndroidManifest.xml`), because ML Kit's `transport-backend-cct` would otherwise be able to send usage logs. Debug/profile keep it for development tools. OCR must be checked in airplane mode in M8. (18 Nov 2026) | ARCHITECTURE §6 |
+| M0-ICONS | Icon names in DESIGN_SYSTEM §7 → `kanso_icons.json`: swap → `swapVertical`, transferArrows → `transfer`, salesTag → `tag`, pie → `budgetNav`, globe → `language`, list → `activityNav`, folder → `cloud` (no folder icon exists). (18 Nov 2026) | DESIGN_SYSTEM §7 |
 
 ## 2. Essential open questions (blocking)
 

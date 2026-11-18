@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Kanso never uses the network (CLAUDE.md §2). ML Kit's dependency
+         `transport-backend-cct` asks for INTERNET to send usage logs to Google;
+         removing the permission makes that impossible in the real app.
+         Decided by Salaheddine on 18 Nov 2026 (option A, decision M0-NET).
+         The debug build keeps INTERNET: `flutter run` needs it to talk to the app. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+</manifest>
