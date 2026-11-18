@@ -23,7 +23,6 @@ class KansoColors {
     required this.glassFill,
     required this.glassFillSoft,
     required this.glassBorder,
-    required this.glassHighlight,
     required this.track,
     required this.segmentBg,
     required this.segmentInset,
@@ -94,9 +93,6 @@ class KansoColors {
 
   /// 1 px card border.
   final Color glassBorder;
-
-  /// Bright 1 px line along the inside top edge of glass surfaces.
-  final Color glassHighlight;
 
   /// Progress-bar track.
   final Color track;
@@ -193,7 +189,6 @@ class KansoColors {
     glassFill: Color.fromRGBO(255, 255, 255, .55),
     glassFillSoft: Color.fromRGBO(255, 255, 255, .40),
     glassBorder: Color.fromRGBO(255, 255, 255, .90),
-    glassHighlight: Color.fromRGBO(255, 255, 255, .90),
     track: Color(0xFFE4E8DB),
     segmentBg: Color.fromRGBO(222, 214, 196, .55),
     segmentInset: Color.fromRGBO(120, 110, 85, .18),
@@ -244,7 +239,6 @@ class KansoColors {
     glassFill: Color.fromRGBO(255, 255, 255, .07),
     glassFillSoft: Color.fromRGBO(255, 255, 255, .05), // [DERIVED]
     glassBorder: Color.fromRGBO(255, 255, 255, .12),
-    glassHighlight: Color.fromRGBO(255, 255, 255, .12),
     track: Color.fromRGBO(255, 255, 255, .09),
     segmentBg: Color.fromRGBO(255, 255, 255, .05),
     segmentInset: Color.fromRGBO(0, 0, 0, .40),
@@ -292,6 +286,9 @@ abstract final class KansoHeroColors {
   /// Copper glow in the top-right corner of the hero.
   static const Color glow = Color.fromRGBO(201, 154, 107, .40);
 
+  /// The same copper, fully transparent: where the glow fades out.
+  static const Color glowFade = Color.fromRGBO(201, 154, 107, 0);
+
   static const Color text = Color(0xFFF3EFE6);
 
   /// Overline, the small ",00", labels.
@@ -325,6 +322,13 @@ abstract final class KansoHeroColors {
   static const Color tubeOverGlow = Color.fromRGBO(224, 90, 70, .75);
   static const Color tubeHighlight = Color.fromRGBO(255, 255, 255, .35);
   static const Color tubeMarker = Color.fromRGBO(255, 255, 255, .85);
+}
+
+/// Controls drawn on dark camera backgrounds ("onDark" variants, Capture board).
+abstract final class KansoOnDarkColors {
+  static const Color fill = Color.fromRGBO(255, 255, 255, .12);
+  static const Color border = Color.fromRGBO(255, 255, 255, .22);
+  static const Color icon = Color(0xFFF3EFE6);
 }
 
 /// The forest → copper gradient used by goal and debt progress bars.
