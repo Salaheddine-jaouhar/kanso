@@ -13,6 +13,248 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Kanso';
 
   @override
-  String get fontCheckSample =>
-      'Turkish letters: ğ ş ı İ ç ö ü Ğ Ş Ç Ö Ü · ₺28.000,00';
+  String get navHome => 'Home';
+
+  @override
+  String get navActivity => 'Activity';
+
+  @override
+  String get navBudget => 'Budget';
+
+  @override
+  String get navMore => 'More';
+
+  @override
+  String get a11yAddTransaction => 'Add transaction';
+
+  @override
+  String get a11yBack => 'Back';
+
+  @override
+  String get a11yClose => 'Close';
+
+  @override
+  String get a11yScanReceipt => 'Scan receipt';
+
+  @override
+  String get a11yClearAmount => 'Clear amount';
+
+  @override
+  String get a11ySwapAccounts => 'Swap accounts';
+
+  @override
+  String get a11yFilters => 'Filters';
+
+  @override
+  String get a11yPreviousMonth => 'Previous month';
+
+  @override
+  String get a11yNextMonth => 'Next month';
+
+  @override
+  String a11yStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get typeIncome => 'Income';
+
+  @override
+  String get typeExpense => 'Expense';
+
+  @override
+  String get typeTransfer => 'Transfer';
+
+  @override
+  String get heroRemainingBudget => 'Remaining budget';
+
+  @override
+  String get heroOverBudget => 'Over budget';
+
+  @override
+  String heroDaysLeftPerDay(int days, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return '$_temp0 · about $amount a day';
+  }
+
+  @override
+  String heroOverByDaysLeft(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return 'Over by $amount · $_temp0';
+  }
+
+  @override
+  String heroUsed(String amount) {
+    return '$amount used';
+  }
+
+  @override
+  String heroMonthlyBudget(String amount) {
+    return '$amount monthly budget';
+  }
+
+  @override
+  String heroTubeA11y(String used, String budget) {
+    return '$used used of $budget monthly budget';
+  }
+
+  @override
+  String get chipSpent => 'Spent';
+
+  @override
+  String get chipSaved => 'Saved';
+
+  @override
+  String get chipFixedBills => 'Fixed bills';
+
+  @override
+  String chipPaid(String amount) {
+    return '$amount paid';
+  }
+
+  @override
+  String get cardComingUp => 'Coming up';
+
+  @override
+  String get cardBudgetByCategory => 'Budget by category';
+
+  @override
+  String get cardRecent => 'Recent';
+
+  @override
+  String get linkSeeAll => 'See all ›';
+
+  @override
+  String get linkEdit => 'Edit';
+
+  @override
+  String get badgeNearLimit => 'Near limit';
+
+  @override
+  String get badgeRecurring => 'Recurring';
+
+  @override
+  String get badgeWallet => 'Wallet';
+
+  @override
+  String get buttonAddExpense => 'Add Expense';
+
+  @override
+  String get buttonConfirmPayment => 'Confirm payment';
+
+  @override
+  String get buttonSkipThisMonth => 'Skip this month';
+
+  @override
+  String get buttonKeepIt => 'Keep it';
+
+  @override
+  String get buttonDeleteTransaction => 'Delete transaction';
+
+  @override
+  String get buttonAddExpenseShort => 'Add expense';
+
+  @override
+  String get buttonScan => 'Scan';
+
+  @override
+  String get deleteTransactionTitle => 'Delete this transaction?';
+
+  @override
+  String deleteExpenseMessage(String account) {
+    return 'The money goes back to $account and back into your budget. This can\'t be undone.';
+  }
+
+  @override
+  String get fieldCategory => 'Category';
+
+  @override
+  String get fieldAccount => 'Account';
+
+  @override
+  String get fieldDate => 'Date';
+
+  @override
+  String get fieldNote => 'Note';
+
+  @override
+  String get fieldOptional => '(Optional)';
+
+  @override
+  String get fieldNotePlaceholder => 'Add a note...';
+
+  @override
+  String get amountTapToEnter => 'Tap to enter amount';
+
+  @override
+  String get transferFrom => 'From';
+
+  @override
+  String get transferTo => 'To';
+
+  @override
+  String get toggleAddToBudget => 'Add to this month\'s budget';
+
+  @override
+  String toggleAddToBudgetSub(String account) {
+    return 'Turn off to keep it in $account outside your budget.';
+  }
+
+  @override
+  String get noteCountsAsSaved =>
+      'Counts as Saved this month. Your remaining goes down by the amount you move.';
+
+  @override
+  String get hintBorrowedMoney =>
+      'Borrowed money? Add the loan in Debts too, so your total owed stays right.';
+
+  @override
+  String get toastLaterVersion => 'Available in a later version';
+
+  @override
+  String get emptyActivityTitle => 'No transactions yet';
+
+  @override
+  String get emptyActivityText =>
+      'When you add an expense or scan a receipt, it shows up here.';
+
+  @override
+  String get switchBudgetTitle => 'Switch budget';
+
+  @override
+  String get mainBudget => 'Main budget';
+
+  @override
+  String get periodWeekly => 'Weekly';
+
+  @override
+  String get periodMonthly => 'Monthly';
+
+  @override
+  String get periodYearly => 'Yearly';
+
+  @override
+  String get debtsIOwe => 'I owe';
+
+  @override
+  String get debtsOwedToMe => 'Owed to me';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
 }

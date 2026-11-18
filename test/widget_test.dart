@@ -1,28 +1,38 @@
-// Milestone 0 sample tests: prove `flutter test` runs and the app starts.
+// App-level checks: the app starts, follows the language, the demo clock.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kanso/app/kanso_app.dart';
 import 'package:kanso/core/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  testWidgets('App starts and shows "Kanso"', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: KansoApp()));
-    await tester.pumpAndSettle();
+import 'helpers/pump_kanso.dart';
 
-    expect(find.text('Kanso'), findsOneWidget);
+void main() {
+  testWidgets('App starts (debug build opens the component gallery)', (
+    tester,
+  ) async {
+    tester.view.physicalSize = phoneSize * tester.view.devicePixelRatio;
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(const ProviderScope(child: KansoApp()));
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.text('Component gallery'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
   });
 
   testWidgets('App shows Turkish text when the phone is in Turkish', (
     tester,
   ) async {
+    tester.view.physicalSize = phoneSize * tester.view.devicePixelRatio;
+    addTearDown(tester.view.resetPhysicalSize);
     tester.platformDispatcher.localesTestValue = const [Locale('tr')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
     await tester.pumpWidget(const ProviderScope(child: KansoApp()));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
 
-    expect(find.textContaining('Türkçe harfler'), findsOneWidget);
+    expect(find.text('Ana sayfa'), findsOneWidget);
+    expect(find.text('Bütçe'), findsOneWidget);
   });
 
   test('Demo clock is frozen at 16 Nov 2026, 20:15', () {

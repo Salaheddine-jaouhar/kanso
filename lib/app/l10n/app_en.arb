@@ -4,8 +4,110 @@
   "@appTitle": {
     "description": "App name, shown in the Android app switcher. Not translated."
   },
-  "fontCheckSample": "Turkish letters: ğ ş ı İ ç ö ü Ğ Ş Ç Ö Ü · ₺28.000,00",
-  "@fontCheckSample": {
-    "description": "Temporary line on the Milestone 0 screen to check that the bundled fonts draw every Turkish letter. Removed in Milestone 1."
-  }
+
+  "navHome": "Home",
+  "navActivity": "Activity",
+  "navBudget": "Budget",
+  "navMore": "More",
+  "@navHome": { "description": "Bottom bar tab labels (Main board)." },
+
+  "a11yAddTransaction": "Add transaction",
+  "a11yBack": "Back",
+  "a11yClose": "Close",
+  "a11yScanReceipt": "Scan receipt",
+  "a11yClearAmount": "Clear amount",
+  "a11ySwapAccounts": "Swap accounts",
+  "a11yFilters": "Filters",
+  "a11yPreviousMonth": "Previous month",
+  "a11yNextMonth": "Next month",
+  "@a11yAddTransaction": {
+    "description": "TalkBack labels of icon-only buttons (DESIGN_SYSTEM §10, from the boards' aria-labels)."
+  },
+  "a11yStepOf": "Step {current} of {total}",
+  "@a11yStepOf": {
+    "description": "TalkBack label of the setup step dots.",
+    "placeholders": { "current": { "type": "int" }, "total": { "type": "int" } }
+  },
+
+  "typeIncome": "Income",
+  "typeExpense": "Expense",
+  "typeTransfer": "Transfer",
+
+  "heroRemainingBudget": "Remaining budget",
+  "@heroRemainingBudget": { "description": "Hero overline, shown in capitals (O-16)." },
+  "heroOverBudget": "Over budget",
+  "heroDaysLeftPerDay": "{days, plural, =1{1 day left} other{{days} days left}} · about {amount} a day",
+  "@heroDaysLeftPerDay": {
+    "description": "Hero line under the remaining amount (DEC-6).",
+    "placeholders": { "days": { "type": "int" }, "amount": { "type": "String" } }
+  },
+  "heroOverByDaysLeft": "Over by {amount} · {days, plural, =1{1 day left} other{{days} days left}}",
+  "@heroOverByDaysLeft": {
+    "placeholders": { "amount": { "type": "String" }, "days": { "type": "int" } }
+  },
+  "heroUsed": "{amount} used",
+  "@heroUsed": { "placeholders": { "amount": { "type": "String" } } },
+  "heroMonthlyBudget": "{amount} monthly budget",
+  "@heroMonthlyBudget": { "placeholders": { "amount": { "type": "String" } } },
+  "heroTubeA11y": "{used} used of {budget} monthly budget",
+  "@heroTubeA11y": {
+    "placeholders": { "used": { "type": "String" }, "budget": { "type": "String" } }
+  },
+  "chipSpent": "Spent",
+  "chipSaved": "Saved",
+  "chipFixedBills": "Fixed bills",
+  "chipPaid": "{amount} paid",
+  "@chipPaid": { "placeholders": { "amount": { "type": "String" } } },
+
+  "cardComingUp": "Coming up",
+  "cardBudgetByCategory": "Budget by category",
+  "cardRecent": "Recent",
+  "linkSeeAll": "See all ›",
+  "linkEdit": "Edit",
+  "badgeNearLimit": "Near limit",
+  "badgeRecurring": "Recurring",
+  "badgeWallet": "Wallet",
+
+  "buttonAddExpense": "Add Expense",
+  "buttonConfirmPayment": "Confirm payment",
+  "buttonSkipThisMonth": "Skip this month",
+  "buttonKeepIt": "Keep it",
+  "buttonDeleteTransaction": "Delete transaction",
+  "buttonAddExpenseShort": "Add expense",
+  "buttonScan": "Scan",
+
+  "deleteTransactionTitle": "Delete this transaction?",
+  "deleteExpenseMessage": "The money goes back to {account} and back into your budget. This can't be undone.",
+  "@deleteExpenseMessage": { "placeholders": { "account": { "type": "String" } } },
+
+  "fieldCategory": "Category",
+  "fieldAccount": "Account",
+  "fieldDate": "Date",
+  "fieldNote": "Note",
+  "fieldOptional": "(Optional)",
+  "fieldNotePlaceholder": "Add a note...",
+  "amountTapToEnter": "Tap to enter amount",
+  "transferFrom": "From",
+  "transferTo": "To",
+
+  "toggleAddToBudget": "Add to this month's budget",
+  "toggleAddToBudgetSub": "Turn off to keep it in {account} outside your budget.",
+  "@toggleAddToBudgetSub": { "placeholders": { "account": { "type": "String" } } },
+  "noteCountsAsSaved": "Counts as Saved this month. Your remaining goes down by the amount you move.",
+  "hintBorrowedMoney": "Borrowed money? Add the loan in Debts too, so your total owed stays right.",
+  "toastLaterVersion": "Available in a later version",
+
+  "emptyActivityTitle": "No transactions yet",
+  "emptyActivityText": "When you add an expense or scan a receipt, it shows up here.",
+
+  "switchBudgetTitle": "Switch budget",
+  "mainBudget": "Main budget",
+  "periodWeekly": "Weekly",
+  "periodMonthly": "Monthly",
+  "periodYearly": "Yearly",
+  "debtsIOwe": "I owe",
+  "debtsOwedToMe": "Owed to me",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System"
 }

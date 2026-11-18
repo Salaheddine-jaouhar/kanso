@@ -1,27 +1,37 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/dev_gallery/component_gallery_screen.dart';
+import 'app_preferences.dart';
 import 'l10n/app_localizations.dart';
-import 'theme/kanso_spacing.dart';
+import 'theme/kanso_motion.dart';
 import 'theme/kanso_theme.dart';
 import 'theme/kanso_typography.dart';
 
 /// The root widget of Kanso.
 ///
-/// Milestone 0: themes for light/dark (page colour only) and English/Turkish
-/// set up, showing one check screen. Milestone 4 replaces `home` with the
-/// go_router routes (`MaterialApp.router`).
-class KansoApp extends StatelessWidget {
+/// Milestone 1: debug builds open the component gallery; release builds show
+/// a simple placeholder. Milestone 4 replaces `home` with the go_router
+/// routes (`MaterialApp.router`).
+class KansoApp extends ConsumerWidget {
   const KansoApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeMode = ref.watch(themeModeProvider);
+    final locale = ref.watch(localeProvider);
+    final textScale = ref.watch(debugTextScaleProvider);
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: KansoTheme.light(),
       darkTheme: KansoTheme.dark(),
-      // Follows the phone's light/dark setting until Settings exists (M9).
-      themeMode: ThemeMode.system,
+      themeMode: themeMode,
+      // P18: the whole app cross-fades when the theme changes.
+      themeAnimationDuration: KansoMotion.full.medium,
+      themeAnimationCurve: KansoMotion.standard,
       // Why not `AppLocalizations.localizationsDelegates`? In Flutter 3.50 the
       // generated list still uses the old, deprecated flutter_localizations
       // delegates, which material_ui's widgets cannot read. So we combine our
@@ -31,50 +41,37 @@ class KansoApp extends StatelessWidget {
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
-      // English and Turkish; the phone's language picks one (DEC-15).
+      // English and Turkish; null = the phone's language (DEC-15).
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const _FontCheckScreen(),
+      locale: locale,
+      builder: (context, child) {
+        if (textScale == null) return child!;
+        // Gallery-only: preview a larger text size.
+        return MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        );
+      },
+      home: kDebugMode
+          ? const ComponentGalleryScreen()
+          : const _PlaceholderScreen(),
     );
   }
 }
 
-/// Temporary Milestone 0 screen: proves the app runs, the page colour is
-/// right, and the bundled fonts draw every Turkish letter. Removed in M1.
-class _FontCheckScreen extends StatelessWidget {
-  const _FontCheckScreen();
+/// Release builds until Milestone 4: just the name on the page colour.
+class _PlaceholderScreen extends StatelessWidget {
+  const _PlaceholderScreen();
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colors = context.kanso.colors;
-
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: KansoSpacing.pageHorizontal,
-            vertical: KansoSpacing.pageVertical,
-          ),
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  l10n.appTitle,
-                  style: KansoTypography.titleScreenRoot.copyWith(
-                    color: colors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: KansoSpacing.blockGap),
-                Text(
-                  l10n.fontCheckSample,
-                  textAlign: TextAlign.center,
-                  style: KansoTypography.bodyRegular.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
+      body: Center(
+        child: Text(
+          AppLocalizations.of(context).appTitle,
+          style: KansoTypography.titleScreenRoot.copyWith(
+            color: context.kanso.colors.textPrimary,
           ),
         ),
       ),

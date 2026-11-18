@@ -13,6 +13,236 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appTitle => 'Kanso';
 
   @override
-  String get fontCheckSample =>
-      'Türkçe harfler: ğ ş ı İ ç ö ü Ğ Ş Ç Ö Ü · ₺28.000,00';
+  String get navHome => 'Ana sayfa';
+
+  @override
+  String get navActivity => 'Hareketler';
+
+  @override
+  String get navBudget => 'Bütçe';
+
+  @override
+  String get navMore => 'Diğer';
+
+  @override
+  String get a11yAddTransaction => 'İşlem ekle';
+
+  @override
+  String get a11yBack => 'Geri';
+
+  @override
+  String get a11yClose => 'Kapat';
+
+  @override
+  String get a11yScanReceipt => 'Fiş tara';
+
+  @override
+  String get a11yClearAmount => 'Tutarı temizle';
+
+  @override
+  String get a11ySwapAccounts => 'Hesapların yerini değiştir';
+
+  @override
+  String get a11yFilters => 'Filtreler';
+
+  @override
+  String get a11yPreviousMonth => 'Önceki ay';
+
+  @override
+  String get a11yNextMonth => 'Sonraki ay';
+
+  @override
+  String a11yStepOf(int current, int total) {
+    return 'Adım $current / $total';
+  }
+
+  @override
+  String get typeIncome => 'Gelir';
+
+  @override
+  String get typeExpense => 'Gider';
+
+  @override
+  String get typeTransfer => 'Transfer';
+
+  @override
+  String get heroRemainingBudget => 'Kalan bütçe';
+
+  @override
+  String get heroOverBudget => 'Bütçe aşıldı';
+
+  @override
+  String heroDaysLeftPerDay(int days, String amount) {
+    return '$days gün kaldı · günde yaklaşık $amount';
+  }
+
+  @override
+  String heroOverByDaysLeft(String amount, int days) {
+    return '$amount aşıldı · $days gün kaldı';
+  }
+
+  @override
+  String heroUsed(String amount) {
+    return '$amount kullanıldı';
+  }
+
+  @override
+  String heroMonthlyBudget(String amount) {
+    return '$amount aylık bütçe';
+  }
+
+  @override
+  String heroTubeA11y(String used, String budget) {
+    return '$budget aylık bütçenin $used kadarı kullanıldı';
+  }
+
+  @override
+  String get chipSpent => 'Harcanan';
+
+  @override
+  String get chipSaved => 'Biriken';
+
+  @override
+  String get chipFixedBills => 'Sabit giderler';
+
+  @override
+  String chipPaid(String amount) {
+    return '$amount ödendi';
+  }
+
+  @override
+  String get cardComingUp => 'Yaklaşan ödemeler';
+
+  @override
+  String get cardBudgetByCategory => 'Kategorilere göre bütçe';
+
+  @override
+  String get cardRecent => 'Son işlemler';
+
+  @override
+  String get linkSeeAll => 'Tümü ›';
+
+  @override
+  String get linkEdit => 'Düzenle';
+
+  @override
+  String get badgeNearLimit => 'Limite yakın';
+
+  @override
+  String get badgeRecurring => 'Düzenli';
+
+  @override
+  String get badgeWallet => 'Cüzdan';
+
+  @override
+  String get buttonAddExpense => 'Gideri ekle';
+
+  @override
+  String get buttonConfirmPayment => 'Ödemeyi onayla';
+
+  @override
+  String get buttonSkipThisMonth => 'Bu ay atla';
+
+  @override
+  String get buttonKeepIt => 'Vazgeç';
+
+  @override
+  String get buttonDeleteTransaction => 'İşlemi sil';
+
+  @override
+  String get buttonAddExpenseShort => 'Gider ekle';
+
+  @override
+  String get buttonScan => 'Tara';
+
+  @override
+  String get deleteTransactionTitle => 'Bu işlem silinsin mi?';
+
+  @override
+  String deleteExpenseMessage(String account) {
+    return 'Para $account hesabına ve bütçene geri döner. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String get fieldCategory => 'Kategori';
+
+  @override
+  String get fieldAccount => 'Hesap';
+
+  @override
+  String get fieldDate => 'Tarih';
+
+  @override
+  String get fieldNote => 'Not';
+
+  @override
+  String get fieldOptional => '(İsteğe bağlı)';
+
+  @override
+  String get fieldNotePlaceholder => 'Not ekle...';
+
+  @override
+  String get amountTapToEnter => 'Tutar girmek için dokun';
+
+  @override
+  String get transferFrom => 'Nereden';
+
+  @override
+  String get transferTo => 'Nereye';
+
+  @override
+  String get toggleAddToBudget => 'Bu ayın bütçesine ekle';
+
+  @override
+  String toggleAddToBudgetSub(String account) {
+    return 'Kapatırsan para bütçenin dışında, $account hesabında kalır.';
+  }
+
+  @override
+  String get noteCountsAsSaved =>
+      'Bu ay Biriken olarak sayılır. Aktardığın tutar kadar kalan bütçen azalır.';
+
+  @override
+  String get hintBorrowedMoney =>
+      'Borç mu aldın? Toplam borcunun doğru kalması için krediyi Borçlar\'a da ekle.';
+
+  @override
+  String get toastLaterVersion => 'Sonraki bir sürümde gelecek';
+
+  @override
+  String get emptyActivityTitle => 'Henüz işlem yok';
+
+  @override
+  String get emptyActivityText =>
+      'Bir gider eklediğinde ya da fiş tarattığında burada görünür.';
+
+  @override
+  String get switchBudgetTitle => 'Bütçe değiştir';
+
+  @override
+  String get mainBudget => 'Ana bütçe';
+
+  @override
+  String get periodWeekly => 'Haftalık';
+
+  @override
+  String get periodMonthly => 'Aylık';
+
+  @override
+  String get periodYearly => 'Yıllık';
+
+  @override
+  String get debtsIOwe => 'Borçlarım';
+
+  @override
+  String get debtsOwedToMe => 'Alacaklarım';
+
+  @override
+  String get themeLight => 'Açık';
+
+  @override
+  String get themeDark => 'Koyu';
+
+  @override
+  String get themeSystem => 'Sistem';
 }

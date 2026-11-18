@@ -104,11 +104,431 @@ abstract class AppLocalizations {
   /// **'Kanso'**
   String get appTitle;
 
-  /// Temporary line on the Milestone 0 screen to check that the bundled fonts draw every Turkish letter. Removed in Milestone 1.
+  /// Bottom bar tab labels (Main board).
   ///
   /// In en, this message translates to:
-  /// **'Turkish letters: ğ ş ı İ ç ö ü Ğ Ş Ç Ö Ü · ₺28.000,00'**
-  String get fontCheckSample;
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get navActivity;
+
+  /// No description provided for @navBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get navBudget;
+
+  /// No description provided for @navMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navMore;
+
+  /// TalkBack labels of icon-only buttons (DESIGN_SYSTEM §10, from the boards' aria-labels).
+  ///
+  /// In en, this message translates to:
+  /// **'Add transaction'**
+  String get a11yAddTransaction;
+
+  /// No description provided for @a11yBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get a11yBack;
+
+  /// No description provided for @a11yClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get a11yClose;
+
+  /// No description provided for @a11yScanReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan receipt'**
+  String get a11yScanReceipt;
+
+  /// No description provided for @a11yClearAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear amount'**
+  String get a11yClearAmount;
+
+  /// No description provided for @a11ySwapAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap accounts'**
+  String get a11ySwapAccounts;
+
+  /// No description provided for @a11yFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get a11yFilters;
+
+  /// No description provided for @a11yPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get a11yPreviousMonth;
+
+  /// No description provided for @a11yNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get a11yNextMonth;
+
+  /// TalkBack label of the setup step dots.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String a11yStepOf(int current, int total);
+
+  /// No description provided for @typeIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get typeIncome;
+
+  /// No description provided for @typeExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get typeExpense;
+
+  /// No description provided for @typeTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get typeTransfer;
+
+  /// Hero overline, shown in capitals (O-16).
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining budget'**
+  String get heroRemainingBudget;
+
+  /// No description provided for @heroOverBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get heroOverBudget;
+
+  /// Hero line under the remaining amount (DEC-6).
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day left} other{{days} days left}} · about {amount} a day'**
+  String heroDaysLeftPerDay(int days, String amount);
+
+  /// No description provided for @heroOverByDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {amount} · {days, plural, =1{1 day left} other{{days} days left}}'**
+  String heroOverByDaysLeft(String amount, int days);
+
+  /// No description provided for @heroUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} used'**
+  String heroUsed(String amount);
+
+  /// No description provided for @heroMonthlyBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} monthly budget'**
+  String heroMonthlyBudget(String amount);
+
+  /// No description provided for @heroTubeA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} used of {budget} monthly budget'**
+  String heroTubeA11y(String used, String budget);
+
+  /// No description provided for @chipSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get chipSpent;
+
+  /// No description provided for @chipSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get chipSaved;
+
+  /// No description provided for @chipFixedBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed bills'**
+  String get chipFixedBills;
+
+  /// No description provided for @chipPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid'**
+  String chipPaid(String amount);
+
+  /// No description provided for @cardComingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get cardComingUp;
+
+  /// No description provided for @cardBudgetByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget by category'**
+  String get cardBudgetByCategory;
+
+  /// No description provided for @cardRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get cardRecent;
+
+  /// No description provided for @linkSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all ›'**
+  String get linkSeeAll;
+
+  /// No description provided for @linkEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get linkEdit;
+
+  /// No description provided for @badgeNearLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Near limit'**
+  String get badgeNearLimit;
+
+  /// No description provided for @badgeRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get badgeRecurring;
+
+  /// No description provided for @badgeWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get badgeWallet;
+
+  /// No description provided for @buttonAddExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Expense'**
+  String get buttonAddExpense;
+
+  /// No description provided for @buttonConfirmPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm payment'**
+  String get buttonConfirmPayment;
+
+  /// No description provided for @buttonSkipThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this month'**
+  String get buttonSkipThisMonth;
+
+  /// No description provided for @buttonKeepIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get buttonKeepIt;
+
+  /// No description provided for @buttonDeleteTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete transaction'**
+  String get buttonDeleteTransaction;
+
+  /// No description provided for @buttonAddExpenseShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get buttonAddExpenseShort;
+
+  /// No description provided for @buttonScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get buttonScan;
+
+  /// No description provided for @deleteTransactionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this transaction?'**
+  String get deleteTransactionTitle;
+
+  /// No description provided for @deleteExpenseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The money goes back to {account} and back into your budget. This can\'t be undone.'**
+  String deleteExpenseMessage(String account);
+
+  /// No description provided for @fieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fieldCategory;
+
+  /// No description provided for @fieldAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get fieldAccount;
+
+  /// No description provided for @fieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get fieldDate;
+
+  /// No description provided for @fieldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get fieldNote;
+
+  /// No description provided for @fieldOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'(Optional)'**
+  String get fieldOptional;
+
+  /// No description provided for @fieldNotePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note...'**
+  String get fieldNotePlaceholder;
+
+  /// No description provided for @amountTapToEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to enter amount'**
+  String get amountTapToEnter;
+
+  /// No description provided for @transferFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get transferFrom;
+
+  /// No description provided for @transferTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get transferTo;
+
+  /// No description provided for @toggleAddToBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to this month\'s budget'**
+  String get toggleAddToBudget;
+
+  /// No description provided for @toggleAddToBudgetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off to keep it in {account} outside your budget.'**
+  String toggleAddToBudgetSub(String account);
+
+  /// No description provided for @noteCountsAsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts as Saved this month. Your remaining goes down by the amount you move.'**
+  String get noteCountsAsSaved;
+
+  /// No description provided for @hintBorrowedMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed money? Add the loan in Debts too, so your total owed stays right.'**
+  String get hintBorrowedMoney;
+
+  /// No description provided for @toastLaterVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in a later version'**
+  String get toastLaterVersion;
+
+  /// No description provided for @emptyActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet'**
+  String get emptyActivityTitle;
+
+  /// No description provided for @emptyActivityText.
+  ///
+  /// In en, this message translates to:
+  /// **'When you add an expense or scan a receipt, it shows up here.'**
+  String get emptyActivityText;
+
+  /// No description provided for @switchBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch budget'**
+  String get switchBudgetTitle;
+
+  /// No description provided for @mainBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Main budget'**
+  String get mainBudget;
+
+  /// No description provided for @periodWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get periodWeekly;
+
+  /// No description provided for @periodMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get periodMonthly;
+
+  /// No description provided for @periodYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get periodYearly;
+
+  /// No description provided for @debtsIOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'I owe'**
+  String get debtsIOwe;
+
+  /// No description provided for @debtsOwedToMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to me'**
+  String get debtsOwedToMe;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
 }
 
 class _AppLocalizationsDelegate

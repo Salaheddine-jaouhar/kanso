@@ -20,6 +20,7 @@ class ListRow extends StatelessWidget {
     this.subtitle,
     this.subtitleWidget,
     this.titleBadge,
+    this.titleTrailing,
     this.trailing,
     this.chevron = false,
     this.showDivider = true,
@@ -36,11 +37,20 @@ class ListRow extends StatelessWidget {
   /// Small badge right after the title ("Near limit", "Recurring").
   final Widget? titleBadge;
 
+  /// Value at the end of the *title line*, with the subtitle (e.g. a
+  /// progress bar) running full width underneath — "Budget by category".
+  final Widget? titleTrailing;
+
   /// Right-hand content, usually a [RowValue].
   final Widget? trailing;
   final bool chevron;
   final bool showDivider;
   final VoidCallback? onTap;
+
+  /// The right-hand value may use at most this share of the row; longer
+  /// values shrink to fit, so titles always keep room (no overflow at
+  /// large text sizes).
+  static const double _maxTrailingShare = .45;
 
   @override
   Widget build(BuildContext context) {
@@ -50,65 +60,83 @@ class ListRow extends StatelessWidget {
         border: showDivider ? Border(top: BorderSide(color: c.divider)) : null,
       ),
       padding: const EdgeInsets.symmetric(vertical: KansoSpacing.ml),
-      child: Row(
-        children: [
-          if (leading != null) ...[
-            leading!,
-            const SizedBox(width: KansoSpacing.l),
-          ],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: KansoTypography.body.copyWith(
-                          color: c.textPrimary,
+      child: LayoutBuilder(
+        builder: (context, box) => Row(
+          children: [
+            if (leading != null) ...[
+              leading!,
+              const SizedBox(width: KansoSpacing.l),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: KansoTypography.body.copyWith(
+                            color: c.textPrimary,
+                          ),
                         ),
                       ),
-                    ),
-                    if (titleBadge != null) ...[
-                      const SizedBox(width: KansoSpacing.sm),
-                      titleBadge!,
+                      if (titleBadge != null) ...[
+                        const SizedBox(width: KansoSpacing.sm),
+                        Flexible(child: titleBadge!),
+                      ],
+                      if (titleTrailing != null) ...[
+                        const SizedBox(width: KansoSpacing.sm),
+                        const Spacer(),
+                        _fitted(titleTrailing!, box.maxWidth),
+                      ],
                     ],
-                  ],
-                ),
-                if (subtitleWidget != null)
-                  subtitleWidget!
-                else if (subtitle != null)
-                  Text(
-                    subtitle!,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: KansoTypography.sub.copyWith(color: c.textSecondary),
                   ),
-              ],
+                  if (subtitleWidget != null)
+                    subtitleWidget!
+                  else if (subtitle != null)
+                    Text(
+                      subtitle!,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: KansoTypography.sub.copyWith(
+                        color: c.textSecondary,
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
-          if (trailing != null) ...[
-            const SizedBox(width: KansoSpacing.m),
-            trailing!,
+            if (trailing != null) ...[
+              const SizedBox(width: KansoSpacing.m),
+              _fitted(trailing!, box.maxWidth),
+            ],
+            if (chevron) ...[
+              const SizedBox(width: KansoSpacing.s),
+              KansoIcon(
+                KansoIcons.chevronRight,
+                color: c.textSecondary,
+                size: KansoSizes.iconSmall,
+              ),
+            ],
           ],
-          if (chevron) ...[
-            const SizedBox(width: KansoSpacing.s),
-            KansoIcon(
-              KansoIcons.chevronRight,
-              color: c.textSecondary,
-              size: KansoSizes.iconSmall,
-            ),
-          ],
-        ],
+        ),
       ),
     );
     if (onTap == null) return row;
     return Pressable(onTap: onTap, isButton: false, child: row);
   }
+
+  Widget _fitted(Widget child, double rowWidth) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: rowWidth * _maxTrailingShare),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: Alignment.centerRight,
+      child: child,
+    ),
+  );
 }
 
 /// How an amount on the right of a row is coloured (DESIGN_SYSTEM.md §4).

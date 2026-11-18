@@ -117,7 +117,12 @@ class KansoBadge extends StatelessWidget {
         color: kind == BadgeKind.accent ? c.warningBg : c.progressTrackSoft,
         borderRadius: BorderRadius.circular(KansoRadii.badge),
       ),
-      child: Text(text, style: KansoTypography.badge.copyWith(color: c.accent)),
+      child: Text(
+        text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: KansoTypography.badge.copyWith(color: c.accent),
+      ),
     );
   }
 }
