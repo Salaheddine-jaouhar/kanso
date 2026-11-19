@@ -48,3 +48,25 @@ DateTime _clampedDay(int year, int month, int day) {
   final last = daysInMonth(year, month);
   return DateTime(year, month, day > last ? last : day);
 }
+
+/// Readable, predictable occurrence id: "r5_2026-11-18". Because the id
+/// comes from the payment and the date, generating the same occurrence a
+/// second time finds the existing row instead of making a copy.
+String occurrenceId(String recurringId, DateTime dueDate) {
+  String two(int v) => v.toString().padLeft(2, '0');
+  return '${recurringId}_${dueDate.year}-${two(dueDate.month)}-'
+      '${two(dueDate.day)}';
+}
+
+/// New (upcoming) occurrences of [r] due in [period]. Deleted recurring
+/// payments get none.
+List<Occurrence> upcomingOccurrencesIn(Recurring r, PeriodRange period) => [
+  if (r.deletedAt == null)
+    for (final due in dueDatesInPeriod(r, period))
+      Occurrence(
+        id: occurrenceId(r.id, due),
+        recurringId: r.id,
+        dueDate: due,
+        plannedAmount: r.amount,
+      ),
+];

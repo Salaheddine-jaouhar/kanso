@@ -8,3 +8,12 @@ targets:
           # Unix numbers, so a transaction on 13 Nov stays on 13 Nov whatever
           # the time zone (DATA_MODEL.md §1, CLAUDE.md §7).
           store_date_time_values_as_text: true
+          # Kanso talks to the tables through its own repositories, so the
+          # extra "manager" helpers Drift can generate are switched off.
+          generate_manager: false
+          # Schema snapshots for migration tests (DATA_MODEL §1):
+          # `dart run drift_dev make-migrations` saves each version here.
+          databases:
+            kanso: lib/data/db/app_database.dart
+          schema_dir: drift_schemas/
+          test_dir: test/drift/
