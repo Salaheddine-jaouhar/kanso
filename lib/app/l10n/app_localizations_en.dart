@@ -384,4 +384,178 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryUncategorized => 'Uncategorized';
+
+  @override
+  String get taglineTwoLines => 'Less clutter.\nMore control over your money.';
+
+  @override
+  String get placeholderSoon => 'This screen comes in a later milestone.';
+
+  @override
+  String get welcomeFeatureBudget => 'Set one monthly budget';
+
+  @override
+  String get welcomeFeatureScan => 'Scan receipts, skip the typing';
+
+  @override
+  String get welcomeFeatureLocal => 'Your data stays on your phone';
+
+  @override
+  String get welcomeGetStarted => 'Get started';
+
+  @override
+  String get welcomeTryDemo => 'Try the demo';
+
+  @override
+  String get welcomeRestore => 'Restore from a backup';
+
+  @override
+  String get setupBalancesTitle => 'Your starting point';
+
+  @override
+  String get setupBalancesSub =>
+      'Enter what you have today. You can change these later.';
+
+  @override
+  String get fieldYourName => 'Your name';
+
+  @override
+  String get setAmount => 'Set the amount';
+
+  @override
+  String get setupBalancesNote =>
+      'This is not income and doesn\'t change your budget.';
+
+  @override
+  String get buttonContinue => 'Continue';
+
+  @override
+  String get buttonSkipForNow => 'Skip for now';
+
+  @override
+  String get buttonDone => 'Done';
+
+  @override
+  String get setupBudgetTitle => 'What is your monthly budget?';
+
+  @override
+  String get setupBudgetSub =>
+      'The money you plan to live on each month. You can change it any time.';
+
+  @override
+  String get monthStartsOn => 'Month starts on';
+
+  @override
+  String get monthStartsOnSub => 'Pick your pay day if it is not the 1st';
+
+  @override
+  String get setupBudgetNote =>
+      'Spending, fixed bills and savings all come out of this one number.';
+
+  @override
+  String get monthStartShorterNote =>
+      'If a month is shorter, it starts on its last day.';
+
+  @override
+  String get setupBillsTitle => 'Any fixed bills?';
+
+  @override
+  String get setupBillsSub =>
+      'Rent, phone, subscriptions: anything that repeats every month. We subtract them first, so what you see left is yours to spend.';
+
+  @override
+  String get billRent => 'Rent';
+
+  @override
+  String get billPhone => 'Phone';
+
+  @override
+  String get billInternet => 'Internet';
+
+  @override
+  String get billNetflix => 'Netflix';
+
+  @override
+  String get billElectricity => 'Electricity';
+
+  @override
+  String get billAddMyOwn => 'Add my own';
+
+  @override
+  String get buttonFinishSetup => 'Finish setup';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldDayOfMonth => 'Day of month';
+
+  @override
+  String a11yAddBill(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String a11yRemoveBill(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String billSummary(String amount, String day) {
+    return '$amount · $day';
+  }
+
+  @override
+  String dayOrdinal(String dayKey) {
+    String _temp0 = intl.Intl.selectLogic(dayKey, {
+      'd1': '1st',
+      'd2': '2nd',
+      'd3': '3rd',
+      'd4': '4th',
+      'd5': '5th',
+      'd6': '6th',
+      'd7': '7th',
+      'd8': '8th',
+      'd9': '9th',
+      'd10': '10th',
+      'd11': '11th',
+      'd12': '12th',
+      'd13': '13th',
+      'd14': '14th',
+      'd15': '15th',
+      'd16': '16th',
+      'd17': '17th',
+      'd18': '18th',
+      'd19': '19th',
+      'd20': '20th',
+      'd21': '21st',
+      'd22': '22nd',
+      'd23': '23rd',
+      'd24': '24th',
+      'd25': '25th',
+      'd26': '26th',
+      'd27': '27th',
+      'd28': '28th',
+      'd29': '29th',
+      'd30': '30th',
+      'd31': '31st',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get screenSettings => 'Settings';
+
+  @override
+  String get exitDemo => 'Exit demo';
+
+  @override
+  String get exitDemoTitle => 'Leave the demo?';
+
+  @override
+  String get exitDemoMessage => 'Demo data stays separate from your own.';
+
+  @override
+  String get buttonStayInDemo => 'Stay in the demo';
 }

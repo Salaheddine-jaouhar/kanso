@@ -739,6 +739,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Uncategorized'**
   String get categoryUncategorized;
+
+  /// No description provided for @taglineTwoLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Less clutter.\nMore control over your money.'**
+  String get taglineTwoLines;
+
+  /// Temporary text on screens that are not built yet (Milestone 4 placeholders).
+  ///
+  /// In en, this message translates to:
+  /// **'This screen comes in a later milestone.'**
+  String get placeholderSoon;
+
+  /// No description provided for @welcomeFeatureBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set one monthly budget'**
+  String get welcomeFeatureBudget;
+
+  /// No description provided for @welcomeFeatureScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan receipts, skip the typing'**
+  String get welcomeFeatureScan;
+
+  /// No description provided for @welcomeFeatureLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays on your phone'**
+  String get welcomeFeatureLocal;
+
+  /// No description provided for @welcomeGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get welcomeGetStarted;
+
+  /// No description provided for @welcomeTryDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the demo'**
+  String get welcomeTryDemo;
+
+  /// No description provided for @welcomeRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup'**
+  String get welcomeRestore;
+
+  /// S03, derived copy (SCREEN_SPECIFICATIONS Part B).
+  ///
+  /// In en, this message translates to:
+  /// **'Your starting point'**
+  String get setupBalancesTitle;
+
+  /// No description provided for @setupBalancesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what you have today. You can change these later.'**
+  String get setupBalancesSub;
+
+  /// No description provided for @fieldYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get fieldYourName;
+
+  /// No description provided for @setAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the amount'**
+  String get setAmount;
+
+  /// No description provided for @setupBalancesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not income and doesn\'t change your budget.'**
+  String get setupBalancesNote;
+
+  /// No description provided for @buttonContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get buttonContinue;
+
+  /// No description provided for @buttonSkipForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get buttonSkipForNow;
+
+  /// No description provided for @buttonDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get buttonDone;
+
+  /// No description provided for @setupBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your monthly budget?'**
+  String get setupBudgetTitle;
+
+  /// No description provided for @setupBudgetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The money you plan to live on each month. You can change it any time.'**
+  String get setupBudgetSub;
+
+  /// No description provided for @monthStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Month starts on'**
+  String get monthStartsOn;
+
+  /// No description provided for @monthStartsOnSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your pay day if it is not the 1st'**
+  String get monthStartsOnSub;
+
+  /// No description provided for @setupBudgetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending, fixed bills and savings all come out of this one number.'**
+  String get setupBudgetNote;
+
+  /// No description provided for @monthStartShorterNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If a month is shorter, it starts on its last day.'**
+  String get monthStartShorterNote;
+
+  /// No description provided for @setupBillsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Any fixed bills?'**
+  String get setupBillsTitle;
+
+  /// No description provided for @setupBillsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent, phone, subscriptions: anything that repeats every month. We subtract them first, so what you see left is yours to spend.'**
+  String get setupBillsSub;
+
+  /// Suggested fixed bills on S05 (names only, DEC-12).
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get billRent;
+
+  /// No description provided for @billPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get billPhone;
+
+  /// No description provided for @billInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet'**
+  String get billInternet;
+
+  /// No description provided for @billNetflix.
+  ///
+  /// In en, this message translates to:
+  /// **'Netflix'**
+  String get billNetflix;
+
+  /// No description provided for @billElectricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get billElectricity;
+
+  /// No description provided for @billAddMyOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add my own'**
+  String get billAddMyOwn;
+
+  /// No description provided for @buttonFinishSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setup'**
+  String get buttonFinishSetup;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// No description provided for @fieldDayOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of month'**
+  String get fieldDayOfMonth;
+
+  /// No description provided for @a11yAddBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String a11yAddBill(String name);
+
+  /// No description provided for @a11yRemoveBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String a11yRemoveBill(String name);
+
+  /// S05 row: "₺5.000 · 28th". day is dayOrdinal.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · {day}'**
+  String billSummary(String amount, String day);
+
+  /// Day of the month as an ordinal (28th / ayın 28'i). Pass dayKey = 'd' + day, e.g. 'd28' — use the dayOrdinalOf() helper.
+  ///
+  /// In en, this message translates to:
+  /// **'{dayKey, select, d1{1st} d2{2nd} d3{3rd} d4{4th} d5{5th} d6{6th} d7{7th} d8{8th} d9{9th} d10{10th} d11{11th} d12{12th} d13{13th} d14{14th} d15{15th} d16{16th} d17{17th} d18{18th} d19{19th} d20{20th} d21{21st} d22{22nd} d23{23rd} d24{24th} d25{25th} d26{26th} d27{27th} d28{28th} d29{29th} d30{30th} d31{31st} other{?}}'**
+  String dayOrdinal(String dayKey);
+
+  /// No description provided for @screenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get screenSettings;
+
+  /// No description provided for @exitDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit demo'**
+  String get exitDemo;
+
+  /// No description provided for @exitDemoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the demo?'**
+  String get exitDemoTitle;
+
+  /// No description provided for @exitDemoMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data stays separate from your own.'**
+  String get exitDemoMessage;
+
+  /// Derived copy: second button of the Exit demo sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in the demo'**
+  String get buttonStayInDemo;
 }
 
 class _AppLocalizationsDelegate

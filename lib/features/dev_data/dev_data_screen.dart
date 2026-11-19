@@ -78,7 +78,7 @@ class _DevDataScreenState extends ConsumerState<DevDataScreen> {
 
   Future<void> _loadDemo() async {
     setState(() => _busy = true);
-    ref.read(appModeProvider.notifier).select(AppMode.demo);
+    await ref.read(appModeProvider.notifier).select(AppMode.demo);
     await loadDemo(ref.read(databaseProvider), ref.read(clockProvider).now());
     if (mounted) setState(() => _busy = false);
   }

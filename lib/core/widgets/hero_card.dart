@@ -43,11 +43,10 @@ class HeroCard extends StatelessWidget {
             borderRadius: borderRadius,
             border: Border.all(color: KansoHeroColors.border),
             gradient: LinearGradient(
-              // CSS "150deg" = towards the bottom, slightly to the right.
-              begin: const Alignment(-.5, -.87),
-              end: const Alignment(.5, .87),
+              begin: KansoGradients.heroBegin,
+              end: KansoGradients.heroEnd,
               colors: context.kanso.colors.heroGradient,
-              stops: const [0, .55, 1],
+              stops: KansoGradients.heroStops,
             ),
           ),
           child: Stack(

@@ -345,4 +345,56 @@ abstract final class KansoOnDarkColors {
 /// The forest → copper gradient used by goal and debt progress bars.
 abstract final class KansoGradients {
   static const List<Color> progress = [Color(0xFF3C6B52), Color(0xFFC99A6B)];
+
+  // Hero gradient direction: CSS "150deg" = towards the bottom, slightly
+  // to the right. Colours: KansoColors.heroGradient.
+  static const Alignment heroBegin = Alignment(-.5, -.87);
+  static const Alignment heroEnd = Alignment(.5, .87);
+  static const List<double> heroStops = [0, .55, 1];
+}
+
+/// Colours of the K logo mark and the KANSO wordmark (Logo / LogoDark,
+/// Welcome boards). The mark is brand artwork, so it has its own small
+/// palette instead of reusing UI tokens.
+class KansoLogoColors {
+  const KansoLogoColors({
+    required this.stem,
+    required this.upperLeaf,
+    required this.wordmark,
+    required this.divider,
+  });
+
+  /// Stem and lower leaf.
+  final Color stem;
+
+  /// The bronze upper leaf.
+  final Color upperLeaf;
+  final Color wordmark;
+
+  /// The short line between the wordmark and the tagline.
+  final Color divider;
+
+  /// On the light page (Logo board).
+  static const KansoLogoColors light = KansoLogoColors(
+    stem: Color(0xFF214536),
+    upperLeaf: Color(0xFFB87942),
+    wordmark: Color(0xFF214536),
+    divider: Color(0xFFB87942),
+  );
+
+  /// On the dark page (LogoDark board).
+  static const KansoLogoColors dark = KansoLogoColors(
+    stem: Color(0xFFF1E9DA),
+    upperLeaf: Color(0xFFD4A272),
+    wordmark: Color(0xFFF1E9DA),
+    divider: Color(0xFFB87942),
+  );
+
+  /// Inside the green app icon, in both themes (Welcome board).
+  static const KansoLogoColors onAppIcon = KansoLogoColors(
+    stem: Color(0xFFF1E9DA),
+    upperLeaf: Color(0xFFD4A272),
+    wordmark: Color(0xFFF1E9DA),
+    divider: Color(0xFFD4A272),
+  );
 }

@@ -234,5 +234,92 @@
   "defaultIncomeRental": "Rental",
   "defaultIncomeSales": "Sales",
   "defaultIncomeAllowance": "Allowance",
-  "categoryUncategorized": "Uncategorized"
+  "categoryUncategorized": "Uncategorized",
+  "taglineTwoLines": "Less clutter.\nMore control over your money.",
+  "placeholderSoon": "This screen comes in a later milestone.",
+  "@placeholderSoon": {
+    "description": "Temporary text on screens that are not built yet (Milestone 4 placeholders)."
+  },
+  "welcomeFeatureBudget": "Set one monthly budget",
+  "welcomeFeatureScan": "Scan receipts, skip the typing",
+  "welcomeFeatureLocal": "Your data stays on your phone",
+  "welcomeGetStarted": "Get started",
+  "welcomeTryDemo": "Try the demo",
+  "welcomeRestore": "Restore from a backup",
+  "setupBalancesTitle": "Your starting point",
+  "@setupBalancesTitle": {
+    "description": "S03, derived copy (SCREEN_SPECIFICATIONS Part B)."
+  },
+  "setupBalancesSub": "Enter what you have today. You can change these later.",
+  "fieldYourName": "Your name",
+  "setAmount": "Set the amount",
+  "setupBalancesNote": "This is not income and doesn't change your budget.",
+  "buttonContinue": "Continue",
+  "buttonSkipForNow": "Skip for now",
+  "buttonDone": "Done",
+  "setupBudgetTitle": "What is your monthly budget?",
+  "setupBudgetSub": "The money you plan to live on each month. You can change it any time.",
+  "monthStartsOn": "Month starts on",
+  "monthStartsOnSub": "Pick your pay day if it is not the 1st",
+  "setupBudgetNote": "Spending, fixed bills and savings all come out of this one number.",
+  "monthStartShorterNote": "If a month is shorter, it starts on its last day.",
+  "setupBillsTitle": "Any fixed bills?",
+  "setupBillsSub": "Rent, phone, subscriptions: anything that repeats every month. We subtract them first, so what you see left is yours to spend.",
+  "billRent": "Rent",
+  "@billRent": {
+    "description": "Suggested fixed bills on S05 (names only, DEC-12)."
+  },
+  "billPhone": "Phone",
+  "billInternet": "Internet",
+  "billNetflix": "Netflix",
+  "billElectricity": "Electricity",
+  "billAddMyOwn": "Add my own",
+  "buttonFinishSetup": "Finish setup",
+  "fieldName": "Name",
+  "fieldDayOfMonth": "Day of month",
+  "a11yAddBill": "Add {name}",
+  "@a11yAddBill": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yRemoveBill": "Remove {name}",
+  "@a11yRemoveBill": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "billSummary": "{amount} · {day}",
+  "@billSummary": {
+    "description": "S05 row: \"₺5.000 · 28th\". day is dayOrdinal.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOrdinal": "{dayKey, select, d1{1st} d2{2nd} d3{3rd} d4{4th} d5{5th} d6{6th} d7{7th} d8{8th} d9{9th} d10{10th} d11{11th} d12{12th} d13{13th} d14{14th} d15{15th} d16{16th} d17{17th} d18{18th} d19{19th} d20{20th} d21{21st} d22{22nd} d23{23rd} d24{24th} d25{25th} d26{26th} d27{27th} d28{28th} d29{29th} d30{30th} d31{31st} other{?}}",
+  "@dayOrdinal": {
+    "description": "Day of the month as an ordinal (28th / ayın 28'i). Pass dayKey = 'd' + day, e.g. 'd28' — use the dayOrdinalOf() helper.",
+    "placeholders": {
+      "dayKey": {
+        "type": "String"
+      }
+    }
+  },
+  "screenSettings": "Settings",
+  "exitDemo": "Exit demo",
+  "exitDemoTitle": "Leave the demo?",
+  "exitDemoMessage": "Demo data stays separate from your own.",
+  "buttonStayInDemo": "Stay in the demo",
+  "@buttonStayInDemo": {
+    "description": "Derived copy: second button of the Exit demo sheet."
+  }
 }

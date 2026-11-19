@@ -46,6 +46,11 @@ class KansoMotion {
   Duration get scanSweep => const Duration(milliseconds: 1600);
   Duration get spinnerTurn => const Duration(milliseconds: 1100);
 
+  /// The splash logo stays at least this long while the database opens
+  /// (INTERACTIONS §1: ≥ 600 ms). Not shortened by "Remove animations":
+  /// it is a waiting time, not a movement.
+  Duration get splashMinimum => const Duration(milliseconds: 600);
+
   /// Caret blink in the amount field.
   Duration get caretBlink => const Duration(milliseconds: 530);
 
@@ -58,6 +63,9 @@ class KansoMotion {
   /// Sheet / page exit (use with duration × [exitFactor]).
   static const Curve exit = Curves.easeInCubic;
   static const double exitFactor = 0.8;
+
+  /// Splash logo grows from this scale to 1 (P17).
+  static const double splashStartScale = 0.96;
 
   /// Pressed buttons and cards shrink to this scale (P9).
   static const double pressScale = 0.98;

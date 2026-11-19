@@ -191,6 +191,15 @@ abstract final class KansoTypography {
   /// Toast text.
   static final toast = interStyle(14, FontWeight.w500);
 
+  /// Welcome feature rows ("Set one monthly budget").
+  static final welcomeFeature = interStyle(14.5, FontWeight.w500);
+
+  /// Welcome tagline under the wordmark (Inter, not italic).
+  static final welcomeTagline = interStyle(16, FontWeight.w400, height: 1.3);
+
+  /// Setup screen sub-title.
+  static final setupSub = interStyle(14.5, FontWeight.w400, height: 1.45);
+
   // ── Wordmark (Marcellus) ────────────────────────────────────────────────
   /// The KANSO wordmark. Marcellus is used for nothing else.
   static const wordmark = TextStyle(

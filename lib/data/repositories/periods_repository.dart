@@ -26,6 +26,10 @@ class PeriodsRepository {
   Future<void> add(BudgetPeriod period) =>
       _db.into(_db.periods).insert(periodCompanion(period, _db.nowUtc()));
 
+  /// Setup only: removes every period, so repeating the budget step
+  /// (back, change, Continue) leaves exactly one first period.
+  Future<void> deleteAll() => _db.delete(_db.periods).go();
+
   /// The new-month card (S10) or Budget tab changed this period's budget.
   Future<void> setBaseBudget(String id, Money baseBudget) =>
       _write(id, PeriodsCompanion(baseBudget: Value(baseBudget)));

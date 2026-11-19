@@ -1,4 +1,5 @@
 import 'money.dart';
+import 'money_format.dart';
 
 /// Reads what the user typed into an amount field and turns it into
 /// [Money] (INTERACTIONS §0 "Amount entry").
@@ -59,5 +60,41 @@ abstract final class MoneyInput {
     final groups = whole.split('.');
     if (groups.first.isEmpty || groups.first.length > 3) return false;
     return groups.skip(1).every((g) => g.length == 3);
+  }
+
+  // ── Live typing in an amount field (INTERACTIONS §0) ───────────────────
+  // While the user types, the hidden field holds plain digits with at most
+  // one decimal mark ("28000", "642,8", "642.80"). Thousand dots are never
+  // typed; the display adds them.
+
+  static final RegExp _typing = RegExp(r'^\d{0,8}([.,]\d{0,2})?$');
+
+  /// True when [text] is an acceptable state while typing: up to 8 digits
+  /// (₺99.999.999), then optionally "," or "." and up to 2 decimals.
+  static bool isValidTyping(String text) => _typing.hasMatch(text);
+
+  /// What the amount card shows for [text]: "₺28.000", "₺642,8", "₺0".
+  static String displayTyping(String text) {
+    final parts = text.split(RegExp('[.,]'));
+    final whole = parts.first.isEmpty ? 0 : int.parse(parts.first);
+    final base = MoneyFormat.whole(Money.lira(whole));
+    return parts.length > 1 ? '$base,${parts[1]}' : base;
+  }
+
+  /// The amount [text] stands for; null when nothing was typed.
+  static Money? valueOfTyping(String text) {
+    if (text.isEmpty) return null;
+    final parts = text.split(RegExp('[.,]'));
+    final whole = parts.first.isEmpty ? 0 : int.parse(parts.first);
+    final decimals = parts.length > 1 ? parts[1].padRight(2, '0') : '00';
+    return Money(whole * 100 + int.parse(decimals));
+  }
+
+  /// The typing text for an existing amount: ₺5.000,00 → "5000",
+  /// ₺642,80 → "642,80".
+  static String typingOf(Money m) {
+    final whole = m.kurus ~/ 100;
+    final kurus = m.kurus % 100;
+    return kurus == 0 ? '$whole' : '$whole,${kurus.toString().padLeft(2, '0')}';
   }
 }

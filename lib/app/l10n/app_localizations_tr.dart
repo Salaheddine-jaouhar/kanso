@@ -372,4 +372,179 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get categoryUncategorized => 'Kategorisiz';
+
+  @override
+  String get taglineTwoLines =>
+      'Daha az karmaşa.\nParan üzerinde daha çok kontrol.';
+
+  @override
+  String get placeholderSoon => 'Bu ekran sonraki bir aşamada gelecek.';
+
+  @override
+  String get welcomeFeatureBudget => 'Tek bir aylık bütçe belirle';
+
+  @override
+  String get welcomeFeatureScan => 'Fişleri tara, yazmakla uğraşma';
+
+  @override
+  String get welcomeFeatureLocal => 'Verilerin telefonunda kalır';
+
+  @override
+  String get welcomeGetStarted => 'Başla';
+
+  @override
+  String get welcomeTryDemo => 'Demoyu dene';
+
+  @override
+  String get welcomeRestore => 'Yedekten geri yükle';
+
+  @override
+  String get setupBalancesTitle => 'Başlangıç noktan';
+
+  @override
+  String get setupBalancesSub =>
+      'Bugün elinde olanı gir. Bunları sonra değiştirebilirsin.';
+
+  @override
+  String get fieldYourName => 'Adın';
+
+  @override
+  String get setAmount => 'Tutarı gir';
+
+  @override
+  String get setupBalancesNote =>
+      'Bu bir gelir değildir ve bütçeni değiştirmez.';
+
+  @override
+  String get buttonContinue => 'Devam';
+
+  @override
+  String get buttonSkipForNow => 'Şimdilik geç';
+
+  @override
+  String get buttonDone => 'Tamam';
+
+  @override
+  String get setupBudgetTitle => 'Aylık bütçen ne kadar?';
+
+  @override
+  String get setupBudgetSub =>
+      'Her ay geçinmeyi planladığın para. İstediğin zaman değiştirebilirsin.';
+
+  @override
+  String get monthStartsOn => 'Ay başlangıcı';
+
+  @override
+  String get monthStartsOnSub => 'Ayın 1\'i değilse maaş gününü seç';
+
+  @override
+  String get setupBudgetNote =>
+      'Harcamalar, sabit giderler ve birikimler hep bu tek rakamdan çıkar.';
+
+  @override
+  String get monthStartShorterNote =>
+      'Ay daha kısaysa, ayın son gününde başlar.';
+
+  @override
+  String get setupBillsTitle => 'Sabit giderlerin var mı?';
+
+  @override
+  String get setupBillsSub =>
+      'Kira, telefon, abonelikler: her ay tekrarlanan her şey. Önce bunları düşeriz, böylece kalanı gönül rahatlığıyla harcayabilirsin.';
+
+  @override
+  String get billRent => 'Kira';
+
+  @override
+  String get billPhone => 'Telefon';
+
+  @override
+  String get billInternet => 'İnternet';
+
+  @override
+  String get billNetflix => 'Netflix';
+
+  @override
+  String get billElectricity => 'Elektrik';
+
+  @override
+  String get billAddMyOwn => 'Kendim ekleyeyim';
+
+  @override
+  String get buttonFinishSetup => 'Kurulumu bitir';
+
+  @override
+  String get fieldName => 'Ad';
+
+  @override
+  String get fieldDayOfMonth => 'Ayın günü';
+
+  @override
+  String a11yAddBill(String name) {
+    return '$name ekle';
+  }
+
+  @override
+  String a11yRemoveBill(String name) {
+    return '$name kaldır';
+  }
+
+  @override
+  String billSummary(String amount, String day) {
+    return '$amount · $day';
+  }
+
+  @override
+  String dayOrdinal(String dayKey) {
+    String _temp0 = intl.Intl.selectLogic(dayKey, {
+      'd1': 'ayın 1\'i',
+      'd2': 'ayın 2\'si',
+      'd3': 'ayın 3\'ü',
+      'd4': 'ayın 4\'ü',
+      'd5': 'ayın 5\'i',
+      'd6': 'ayın 6\'sı',
+      'd7': 'ayın 7\'si',
+      'd8': 'ayın 8\'i',
+      'd9': 'ayın 9\'u',
+      'd10': 'ayın 10\'u',
+      'd11': 'ayın 11\'i',
+      'd12': 'ayın 12\'si',
+      'd13': 'ayın 13\'ü',
+      'd14': 'ayın 14\'ü',
+      'd15': 'ayın 15\'i',
+      'd16': 'ayın 16\'sı',
+      'd17': 'ayın 17\'si',
+      'd18': 'ayın 18\'i',
+      'd19': 'ayın 19\'u',
+      'd20': 'ayın 20\'si',
+      'd21': 'ayın 21\'i',
+      'd22': 'ayın 22\'si',
+      'd23': 'ayın 23\'ü',
+      'd24': 'ayın 24\'ü',
+      'd25': 'ayın 25\'i',
+      'd26': 'ayın 26\'sı',
+      'd27': 'ayın 27\'si',
+      'd28': 'ayın 28\'i',
+      'd29': 'ayın 29\'u',
+      'd30': 'ayın 30\'u',
+      'd31': 'ayın 31\'i',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get screenSettings => 'Ayarlar';
+
+  @override
+  String get exitDemo => 'Demodan çık';
+
+  @override
+  String get exitDemoTitle => 'Demodan çıkılsın mı?';
+
+  @override
+  String get exitDemoMessage => 'Demo verileri seninkilerden ayrı kalır.';
+
+  @override
+  String get buttonStayInDemo => 'Demoda kal';
 }

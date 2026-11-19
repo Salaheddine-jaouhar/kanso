@@ -111,6 +111,15 @@ class TransactionsRepository {
     await (_db.delete(_db.transactions)..where((t) => t.id.equals(id))).go();
   });
 
+  /// Removes a transaction if it exists (setup replaces its "Starting
+  /// balance" rows this way when a step is repeated).
+  Future<void> deleteIfExists(String id) async {
+    final row = await (_db.select(
+      _db.transactions,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (row != null) await delete(id);
+  }
+
   Future<TransactionRow> _refuseSystem(String id) async {
     final row = await (_db.select(
       _db.transactions,

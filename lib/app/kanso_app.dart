@@ -1,19 +1,16 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../features/dev_gallery/component_gallery_screen.dart';
 import 'app_preferences.dart';
 import 'l10n/app_localizations.dart';
+import 'router/app_router.dart';
 import 'theme/kanso_motion.dart';
 import 'theme/kanso_theme.dart';
-import 'theme/kanso_typography.dart';
 
 /// The root widget of Kanso.
 ///
-/// Milestone 1: debug builds open the component gallery; release builds show
-/// a simple placeholder. Milestone 4 replaces `home` with the go_router
-/// routes (`MaterialApp.router`).
+/// Navigation is go_router (lib/app/router/app_router.dart): it starts on
+/// the splash screen, which decides between Welcome and the dashboard.
 class KansoApp extends ConsumerWidget {
   const KansoApp({super.key});
 
@@ -23,7 +20,10 @@ class KansoApp extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final textScale = ref.watch(debugTextScaleProvider);
 
-    return MaterialApp(
+    final router = ref.watch(routerProvider);
+
+    return MaterialApp.router(
+      routerConfig: router,
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: KansoTheme.light(),
@@ -53,28 +53,6 @@ class KansoApp extends ConsumerWidget {
           child: child!,
         );
       },
-      home: kDebugMode
-          ? const ComponentGalleryScreen()
-          : const _PlaceholderScreen(),
-    );
-  }
-}
-
-/// Release builds until Milestone 4: just the name on the page colour.
-class _PlaceholderScreen extends StatelessWidget {
-  const _PlaceholderScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(
-          AppLocalizations.of(context).appTitle,
-          style: KansoTypography.titleScreenRoot.copyWith(
-            color: context.kanso.colors.textPrimary,
-          ),
-        ),
-      ),
     );
   }
 }

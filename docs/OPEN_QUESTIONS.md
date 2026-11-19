@@ -40,6 +40,7 @@
 | M2-WALLET | Lending or paying a debt **from a wallet** lowers that wallet's budget, like moving money out of it. (19 Nov 2026) | FINANCIAL_LOGIC §8, wallet_math.dart |
 | M3-NAMES | Built-in account names and default categories are created in the phone's language when a database is first created (Turkish phone → "Ana banka", "Yemek", "Maaş"; any other language → English). They are not renamed if the language changes later. TR names are a draft. The demo keeps its dataset's names. (19 Nov 2026) | DATA_MODEL §2.2, app_tr.arb |
 | M3-STARTDAY | After "Month starts on" changes, the next period starts where the current one ends and ends on the new start day (e.g. 1 → 15: one short period 1–15 Dec, then 15th to 15th). (19 Nov 2026) | O-8, app_start_service.dart |
+| M4-BILLSHEET | Setup "Fixed bills": tapping a bill or "+ Add my own" opens a small sheet (amount, day of month, category; + name for "Add my own"), not inline fields. (19 Nov 2026) | SCREEN_SPECIFICATIONS SetupBills vs INTERACTIONS §1 |
 
 ## 2. Essential open questions (blocking)
 

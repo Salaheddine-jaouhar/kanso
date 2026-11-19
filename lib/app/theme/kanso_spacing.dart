@@ -66,6 +66,10 @@ abstract final class KansoRadii {
 
 /// Common component sizes taken from the boards.
 abstract final class KansoSizes {
+  /// Space a tab page leaves at its bottom so nothing hides behind the
+  /// floating bottom bar (bar + its margin + a little air).
+  static const double bottomBarClearance = 120;
+
   /// Round header buttons (back, scan, +).
   static const double roundButton = 46;
 

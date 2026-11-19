@@ -117,4 +117,37 @@ void main() {
       expect(MoneyInput.parse('100.000.000,00'), isNull);
     });
   });
+
+  group('Live typing in an amount field', () {
+    test('accepts digits and one decimal mark with up to 2 decimals', () {
+      for (final ok in ['', '0', '28000', '642,8', '642.80', '99999999,99']) {
+        expect(MoneyInput.isValidTyping(ok), isTrue, reason: ok);
+      }
+      for (final bad in [
+        '1.234,5',
+        '642,801',
+        '1,2,3',
+        '-5',
+        'a',
+        '123456789',
+      ]) {
+        expect(MoneyInput.isValidTyping(bad), isFalse, reason: bad);
+      }
+    });
+
+    test('shows grouped Turkish money while typing', () {
+      expect(MoneyInput.displayTyping(''), '₺0');
+      expect(MoneyInput.displayTyping('28000'), '₺28.000');
+      expect(MoneyInput.displayTyping('642,8'), '₺642,8');
+      expect(MoneyInput.displayTyping('642.'), '₺642,');
+    });
+
+    test('value and back', () {
+      expect(MoneyInput.valueOfTyping(''), isNull);
+      expect(MoneyInput.valueOfTyping('642,8'), const Money(64280));
+      expect(MoneyInput.valueOfTyping('5000'), const Money.lira(5000));
+      expect(MoneyInput.typingOf(const Money.lira(5000)), '5000');
+      expect(MoneyInput.typingOf(const Money(64280)), '642,80');
+    });
+  });
 }
