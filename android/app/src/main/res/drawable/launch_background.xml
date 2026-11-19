@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Modify this file to customize your launch splash screen -->
+<!-- Launch screen before Flutter draws (Android 7-11): the page colour
+     with the K mark in the middle, so the start flows into S01 Splash
+     without a white flash. Android 12+ uses values-v31/styles.xml. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@android:color/white" />
-
-    <!-- You can insert your own image assets here -->
-    <!-- <item>
-        <bitmap
-            android:gravity="center"
-            android:src="@mipmap/launch_image" />
-    </item> -->
+    <item android:drawable="@color/kanso_page" />
+    <item
+        android:width="150dp"
+        android:height="150dp"
+        android:drawable="@drawable/splash_mark"
+        android:gravity="center" />
 </layer-list>

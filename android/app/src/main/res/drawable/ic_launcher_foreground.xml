@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon foreground: light K on the green background (Welcome board).
+     Paths: the K logo mark (docs/design/kanso_icons.json, logoKMark). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.111"
+        android:scaleY="0.111"
+        android:translateX="9.93"
+        android:translateY="19.59">
+        <path android:fillColor="#F1E9DA" android:pathData="M172,118H245C280,118 300,140 300,178V320C300,400 250,455 175,492H172Z" />
+        <path android:fillColor="#D4A272" android:pathData="M322,330C360,240 450,130 622,115C590,200 480,300 322,330Z" />
+        <path android:fillColor="#F1E9DA" android:pathData="M325,372C400,335 540,340 622,495C500,505 380,470 325,372Z" />
+    </group>
+</vector>

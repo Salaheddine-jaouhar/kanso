@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Page background (DESIGN_SYSTEM §2.2, dark). -->
+    <color name="kanso_page">#101714</color>
+</resources>
