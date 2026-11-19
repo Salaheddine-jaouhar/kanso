@@ -810,4 +810,230 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get buttonKeepEditing => 'Keep editing';
+
+  @override
+  String get searchTransactions => 'Search transactions';
+
+  @override
+  String get typeAll => 'All';
+
+  @override
+  String transactionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filterTitle => 'Filter';
+
+  @override
+  String get buttonReset => 'Reset';
+
+  @override
+  String get sectionType => 'Type';
+
+  @override
+  String get sectionPeriod => 'Period';
+
+  @override
+  String get periodThisMonth => 'This month';
+
+  @override
+  String get periodLastMonth => 'Last month';
+
+  @override
+  String get periodThreeMonths => '3 months';
+
+  @override
+  String get periodCustom => 'Custom';
+
+  @override
+  String get rangeFrom => 'From';
+
+  @override
+  String get rangeTo => 'To';
+
+  @override
+  String get includeWallets => 'Include wallet transactions';
+
+  @override
+  String includeWalletsSub(String name) {
+    return 'Spending from wallets like $name';
+  }
+
+  @override
+  String showResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count results',
+      one: 'Show 1 result',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noResultsTitle => 'Nothing found';
+
+  @override
+  String get noResultsText => 'Try another word or change the filters.';
+
+  @override
+  String get buttonResetFilters => 'Reset filters';
+
+  @override
+  String get screenTransaction => 'Transaction';
+
+  @override
+  String get fieldReceipt => 'Receipt';
+
+  @override
+  String receiptScannedItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Scanned · $count items',
+      one: 'Scanned · 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get confidenceSure => 'Sure';
+
+  @override
+  String statusCountedIn(String type, String budget) {
+    return '$type · counted in $budget';
+  }
+
+  @override
+  String statusSaved(String type) {
+    return '$type · counts as Saved this month';
+  }
+
+  @override
+  String statusAdded(String type) {
+    return '$type · added to this month\'s budget';
+  }
+
+  @override
+  String statusOutside(String type) {
+    return '$type · outside your monthly budget';
+  }
+
+  @override
+  String get buttonDelete => 'Delete';
+
+  @override
+  String deleteWalletExpenseMessage(String wallet) {
+    return 'The money goes back to $wallet. This can\'t be undone.';
+  }
+
+  @override
+  String deleteOutsideExpenseMessage(String account) {
+    return 'The money goes back to $account. Your budget doesn\'t change. This can\'t be undone.';
+  }
+
+  @override
+  String deleteRecurringMessage(String account) {
+    return 'The money goes back to $account and the bill shows as upcoming again. This can\'t be undone.';
+  }
+
+  @override
+  String deleteIncomeMessage(String account) {
+    return 'The money leaves $account again. This can\'t be undone.';
+  }
+
+  @override
+  String deleteIncomeBudgetMessage(String account) {
+    return 'The money leaves $account and your budget goes down by the same amount. This can\'t be undone.';
+  }
+
+  @override
+  String deleteTransferMessage(String from, String to) {
+    return 'The money moves back from $to to $from. This can\'t be undone.';
+  }
+
+  @override
+  String monthlyBudgetOverline(String month) {
+    return 'Monthly budget · $month';
+  }
+
+  @override
+  String reservedEveryday(String reserved, String everyday) {
+    return '$reserved reserved · $everyday for everyday spending';
+  }
+
+  @override
+  String get budgetMovement => 'Budget movement';
+
+  @override
+  String get donutUsed => 'Used';
+
+  @override
+  String donutOf(String amount) {
+    return 'of $amount';
+  }
+
+  @override
+  String get cardReserved => 'Reserved';
+
+  @override
+  String get cardReservedSub => 'Set aside before everyday spending';
+
+  @override
+  String fixedBillsSub(String paid, String upcoming) {
+    return '$paid paid · $upcoming upcoming';
+  }
+
+  @override
+  String get savedSub => 'Moved to goals and savings this month';
+
+  @override
+  String get cardEverydaySpending => 'Everyday spending';
+
+  @override
+  String get linkEditLimits => 'Edit limits';
+
+  @override
+  String everydaySub(String spent, String pool) {
+    return '$spent spent of $pool';
+  }
+
+  @override
+  String get overAssigned => 'Over-assigned';
+
+  @override
+  String get overAssignedSub => 'Limits add up to more than everyday spending';
+
+  @override
+  String get sliceDebtPayments => 'Debt payments';
+
+  @override
+  String get sliceSentOut => 'Sent out';
+
+  @override
+  String get sliceWallets => 'Wallets';
+
+  @override
+  String editBudgetTitle(String month) {
+    return 'Monthly budget · $month';
+  }
+
+  @override
+  String get buttonSave => 'Save';
+
+  @override
+  String get screenEditLimits => 'Edit limits';
+
+  @override
+  String get noLimit => 'No limit';
+
+  @override
+  String get buttonSaveLimits => 'Save limits';
 }

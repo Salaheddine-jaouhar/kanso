@@ -1392,6 +1392,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep editing'**
   String get buttonKeepEditing;
+
+  /// No description provided for @searchTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Search transactions'**
+  String get searchTransactions;
+
+  /// No description provided for @typeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get typeAll;
+
+  /// No description provided for @transactionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction} other{{count} transactions}}'**
+  String transactionsCount(int count);
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filterTitle;
+
+  /// No description provided for @buttonReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get buttonReset;
+
+  /// No description provided for @sectionType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get sectionType;
+
+  /// No description provided for @sectionPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get sectionPeriod;
+
+  /// No description provided for @periodThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get periodThisMonth;
+
+  /// No description provided for @periodLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get periodLastMonth;
+
+  /// No description provided for @periodThreeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'3 months'**
+  String get periodThreeMonths;
+
+  /// No description provided for @periodCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get periodCustom;
+
+  /// [DERIVED] Custom period start (date range not designed).
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get rangeFrom;
+
+  /// No description provided for @rangeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get rangeTo;
+
+  /// No description provided for @includeWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Include wallet transactions'**
+  String get includeWallets;
+
+  /// No description provided for @includeWalletsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending from wallets like {name}'**
+  String includeWalletsSub(String name);
+
+  /// No description provided for @showResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Show 1 result} other{Show {count} results}}'**
+  String showResults(int count);
+
+  /// No description provided for @noResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get noResultsTitle;
+
+  /// No description provided for @noResultsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word or change the filters.'**
+  String get noResultsText;
+
+  /// No description provided for @buttonResetFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get buttonResetFilters;
+
+  /// No description provided for @screenTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction'**
+  String get screenTransaction;
+
+  /// No description provided for @fieldReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get fieldReceipt;
+
+  /// No description provided for @receiptScannedItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Scanned · 1 item} other{Scanned · {count} items}}'**
+  String receiptScannedItems(int count);
+
+  /// No description provided for @confidenceSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Sure'**
+  String get confidenceSure;
+
+  /// Transaction detail status line.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · counted in {budget}'**
+  String statusCountedIn(String type, String budget);
+
+  /// [DERIVED]
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · counts as Saved this month'**
+  String statusSaved(String type);
+
+  /// [DERIVED]
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · added to this month\'s budget'**
+  String statusAdded(String type);
+
+  /// [DERIVED]
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · outside your monthly budget'**
+  String statusOutside(String type);
+
+  /// No description provided for @buttonDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get buttonDelete;
+
+  /// [DERIVED] delete messages by type (DeleteTransaction board note).
+  ///
+  /// In en, this message translates to:
+  /// **'The money goes back to {wallet}. This can\'t be undone.'**
+  String deleteWalletExpenseMessage(String wallet);
+
+  /// No description provided for @deleteOutsideExpenseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The money goes back to {account}. Your budget doesn\'t change. This can\'t be undone.'**
+  String deleteOutsideExpenseMessage(String account);
+
+  /// No description provided for @deleteRecurringMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The money goes back to {account} and the bill shows as upcoming again. This can\'t be undone.'**
+  String deleteRecurringMessage(String account);
+
+  /// No description provided for @deleteIncomeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The money leaves {account} again. This can\'t be undone.'**
+  String deleteIncomeMessage(String account);
+
+  /// No description provided for @deleteIncomeBudgetMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The money leaves {account} and your budget goes down by the same amount. This can\'t be undone.'**
+  String deleteIncomeBudgetMessage(String account);
+
+  /// No description provided for @deleteTransferMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The money moves back from {to} to {from}. This can\'t be undone.'**
+  String deleteTransferMessage(String from, String to);
+
+  /// No description provided for @monthlyBudgetOverline.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly budget · {month}'**
+  String monthlyBudgetOverline(String month);
+
+  /// No description provided for @reservedEveryday.
+  ///
+  /// In en, this message translates to:
+  /// **'{reserved} reserved · {everyday} for everyday spending'**
+  String reservedEveryday(String reserved, String everyday);
+
+  /// No description provided for @budgetMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget movement'**
+  String get budgetMovement;
+
+  /// No description provided for @donutUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get donutUsed;
+
+  /// No description provided for @donutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount}'**
+  String donutOf(String amount);
+
+  /// No description provided for @cardReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get cardReserved;
+
+  /// No description provided for @cardReservedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside before everyday spending'**
+  String get cardReservedSub;
+
+  /// No description provided for @fixedBillsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid · {upcoming} upcoming'**
+  String fixedBillsSub(String paid, String upcoming);
+
+  /// No description provided for @savedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to goals and savings this month'**
+  String get savedSub;
+
+  /// No description provided for @cardEverydaySpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday spending'**
+  String get cardEverydaySpending;
+
+  /// No description provided for @linkEditLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit limits'**
+  String get linkEditLimits;
+
+  /// No description provided for @everydaySub.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} spent of {pool}'**
+  String everydaySub(String spent, String pool);
+
+  /// No description provided for @overAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Over-assigned'**
+  String get overAssigned;
+
+  /// [DERIVED] O-5.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits add up to more than everyday spending'**
+  String get overAssignedSub;
+
+  /// No description provided for @sliceDebtPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt payments'**
+  String get sliceDebtPayments;
+
+  /// No description provided for @sliceSentOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent out'**
+  String get sliceSentOut;
+
+  /// No description provided for @sliceWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets'**
+  String get sliceWallets;
+
+  /// No description provided for @editBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly budget · {month}'**
+  String editBudgetTitle(String month);
+
+  /// No description provided for @buttonSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get buttonSave;
+
+  /// No description provided for @screenEditLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit limits'**
+  String get screenEditLimits;
+
+  /// No description provided for @noLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get noLimit;
+
+  /// No description provided for @buttonSaveLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Save limits'**
+  String get buttonSaveLimits;
 }
 
 class _AppLocalizationsDelegate

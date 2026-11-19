@@ -92,6 +92,9 @@ enum BadgeKind {
 
   /// Copper on a green tint: "Recurring".
   neutralAccent,
+
+  /// Green on a green tint: receipt "Sure" [DESIGN: TransactionDetail].
+  positive,
 }
 
 /// A tiny pill label next to a title.
@@ -114,14 +117,20 @@ class KansoBadge extends StatelessWidget {
         vertical: 1,
       ),
       decoration: BoxDecoration(
-        color: kind == BadgeKind.accent ? c.warningBg : c.progressTrackSoft,
+        color: switch (kind) {
+          BadgeKind.accent => c.warningBg,
+          BadgeKind.neutralAccent => c.progressTrackSoft,
+          BadgeKind.positive => c.positiveBg,
+        },
         borderRadius: BorderRadius.circular(KansoRadii.badge),
       ),
       child: Text(
         text,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: KansoTypography.badge.copyWith(color: c.accent),
+        style: KansoTypography.badge.copyWith(
+          color: kind == BadgeKind.positive ? c.positive : c.accent,
+        ),
       ),
     );
   }

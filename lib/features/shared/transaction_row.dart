@@ -2,12 +2,17 @@ import 'package:flutter/widgets.dart';
 
 import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/kanso_palette.dart';
+import '../../app/theme/kanso_spacing.dart';
+import '../../app/theme/kanso_theme.dart';
+import '../../app/theme/kanso_typography.dart';
 import '../../core/icons/kanso_icon.dart';
 import '../../core/icons/kanso_icon_data.dart';
 import '../../core/money/money_format.dart';
 import '../../core/widgets/category_icon.dart';
+import '../../core/widgets/kanso_notes.dart';
 import '../../core/widgets/list_row.dart';
 import '../../domain/budget/budget_data.dart';
+import '../../domain/models/account.dart';
 import '../../domain/models/category.dart';
 import '../../domain/models/transaction.dart';
 
@@ -85,9 +90,40 @@ class TransactionRow extends StatelessWidget {
       ),
     };
 
+    // Spending from a wallet: "Parts · [Robot project]" with the wallet as
+    // a copper badge [DESIGN: Activity].
+    final wallet =
+        data.typeOf(t.fromAccountId) == AccountType.wallet &&
+            t.kind == TxnKind.expense
+        ? data.accountsById[t.fromAccountId]
+        : null;
+    final c = context.kanso.colors;
     return ListRow(
       title: title,
-      subtitle: sub,
+      // A scanned receipt gets a small receipt mark after the name.
+      titleBadge: t.items.isEmpty
+          ? null
+          : KansoIcon(
+              KansoIcons.receipt,
+              color: c.textSecondary,
+              size: KansoSizes.iconTiny,
+            ),
+      subtitle: wallet == null ? sub : null,
+      subtitleWidget: wallet == null
+          ? null
+          : Row(
+              children: [
+                Flexible(
+                  child: Text(
+                    '${data.categoriesById[t.categoryId]?.name ?? _categoryLabel(l10n)} · ',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: KansoTypography.sub.copyWith(color: c.textSecondary),
+                  ),
+                ),
+                Flexible(child: KansoBadge(text: wallet.name)),
+              ],
+            ),
       leading: icon,
       showDivider: showDivider,
       onTap: onTap,

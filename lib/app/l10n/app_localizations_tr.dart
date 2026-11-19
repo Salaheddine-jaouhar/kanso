@@ -799,4 +799,213 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get buttonKeepEditing => 'Düzenlemeye devam et';
+
+  @override
+  String get searchTransactions => 'İşlemlerde ara';
+
+  @override
+  String get typeAll => 'Tümü';
+
+  @override
+  String transactionsCount(int count) {
+    return '$count işlem';
+  }
+
+  @override
+  String get filterTitle => 'Filtre';
+
+  @override
+  String get buttonReset => 'Sıfırla';
+
+  @override
+  String get sectionType => 'Tür';
+
+  @override
+  String get sectionPeriod => 'Dönem';
+
+  @override
+  String get periodThisMonth => 'Bu ay';
+
+  @override
+  String get periodLastMonth => 'Geçen ay';
+
+  @override
+  String get periodThreeMonths => '3 ay';
+
+  @override
+  String get periodCustom => 'Özel';
+
+  @override
+  String get rangeFrom => 'Başlangıç';
+
+  @override
+  String get rangeTo => 'Bitiş';
+
+  @override
+  String get includeWallets => 'Cüzdan işlemlerini dahil et';
+
+  @override
+  String includeWalletsSub(String name) {
+    return '$name gibi cüzdanlardan harcamalar';
+  }
+
+  @override
+  String showResults(int count) {
+    return '$count sonucu göster';
+  }
+
+  @override
+  String get noResultsTitle => 'Bir şey bulunamadı';
+
+  @override
+  String get noResultsText =>
+      'Başka bir kelime dene ya da filtreleri değiştir.';
+
+  @override
+  String get buttonResetFilters => 'Filtreleri sıfırla';
+
+  @override
+  String get screenTransaction => 'İşlem';
+
+  @override
+  String get fieldReceipt => 'Fiş';
+
+  @override
+  String receiptScannedItems(int count) {
+    return 'Tarandı · $count ürün';
+  }
+
+  @override
+  String get confidenceSure => 'Emin';
+
+  @override
+  String statusCountedIn(String type, String budget) {
+    return '$type · $budget içinde sayıldı';
+  }
+
+  @override
+  String statusSaved(String type) {
+    return '$type · bu ay Biriken olarak sayılır';
+  }
+
+  @override
+  String statusAdded(String type) {
+    return '$type · bu ayın bütçesine eklendi';
+  }
+
+  @override
+  String statusOutside(String type) {
+    return '$type · aylık bütçenin dışında';
+  }
+
+  @override
+  String get buttonDelete => 'Sil';
+
+  @override
+  String deleteWalletExpenseMessage(String wallet) {
+    return 'Para $wallet cüzdanına geri döner. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String deleteOutsideExpenseMessage(String account) {
+    return 'Para $account hesabına geri döner. Bütçen değişmez. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String deleteRecurringMessage(String account) {
+    return 'Para $account hesabına geri döner ve fatura yeniden yaklaşan olarak görünür. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String deleteIncomeMessage(String account) {
+    return 'Para yeniden $account hesabından çıkar. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String deleteIncomeBudgetMessage(String account) {
+    return 'Para $account hesabından çıkar ve bütçen aynı tutar kadar azalır. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String deleteTransferMessage(String from, String to) {
+    return 'Para $to hesabından $from hesabına geri döner. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String monthlyBudgetOverline(String month) {
+    return 'Aylık bütçe · $month';
+  }
+
+  @override
+  String reservedEveryday(String reserved, String everyday) {
+    return '$reserved ayrıldı · günlük harcamalar için $everyday';
+  }
+
+  @override
+  String get budgetMovement => 'Bütçe hareketi';
+
+  @override
+  String get donutUsed => 'Kullanılan';
+
+  @override
+  String donutOf(String amount) {
+    return '$amount içinden';
+  }
+
+  @override
+  String get cardReserved => 'Ayrılan';
+
+  @override
+  String get cardReservedSub => 'Günlük harcamalardan önce ayrılır';
+
+  @override
+  String fixedBillsSub(String paid, String upcoming) {
+    return '$paid ödendi · $upcoming yaklaşan';
+  }
+
+  @override
+  String get savedSub => 'Bu ay hedeflere ve birikime aktarıldı';
+
+  @override
+  String get cardEverydaySpending => 'Günlük harcamalar';
+
+  @override
+  String get linkEditLimits => 'Limitleri düzenle';
+
+  @override
+  String everydaySub(String spent, String pool) {
+    return '$pool içinden $spent harcandı';
+  }
+
+  @override
+  String get overAssigned => 'Fazla atanmış';
+
+  @override
+  String get overAssignedSub => 'Limitlerin toplamı günlük harcamadan fazla';
+
+  @override
+  String get sliceDebtPayments => 'Borç ödemeleri';
+
+  @override
+  String get sliceSentOut => 'Gönderilen';
+
+  @override
+  String get sliceWallets => 'Cüzdanlar';
+
+  @override
+  String editBudgetTitle(String month) {
+    return 'Aylık bütçe · $month';
+  }
+
+  @override
+  String get buttonSave => 'Kaydet';
+
+  @override
+  String get screenEditLimits => 'Limitleri düzenle';
+
+  @override
+  String get noLimit => 'Limit yok';
+
+  @override
+  String get buttonSaveLimits => 'Limitleri kaydet';
 }

@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/activity/activity_screen.dart';
 import '../../features/add_transaction/add_transaction_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/dev_data/dev_data_screen.dart';
@@ -14,6 +15,7 @@ import '../../features/onboarding/screens/splash_screen.dart';
 import '../../features/onboarding/screens/welcome_screen.dart';
 import '../../features/placeholder/placeholder_screen.dart';
 import '../../features/settings/settings_placeholder_screen.dart';
+import '../../features/transaction/transaction_detail_screen.dart';
 import '../l10n/app_localizations.dart';
 import 'app_routes.dart';
 import 'page_transitions.dart';
@@ -32,7 +34,6 @@ const List<(String, String)> _placeholderRoutes = [
   (AppRoutes.scanReading, 'S21'),
   (AppRoutes.scanReview, 'S23 / S24'),
   (AppRoutes.scanFailed, 'S22'),
-  ('/transaction/:id', 'S31'),
   (AppRoutes.budgetLimits, 'S39'),
   (AppRoutes.accounts, 'S41'),
   ('/accounts/:id', 'S42'),
@@ -133,7 +134,15 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          _tab(AppRoutes.activity, 'S27–S29', (l10n) => l10n.navActivity),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.activity,
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage(child: ActivityScreen()),
+              ),
+            ],
+          ),
           _tab(AppRoutes.budget, 'S34–S37', (l10n) => l10n.navBudget),
           _tab(
             AppRoutes.more,
@@ -158,6 +167,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           );
         },
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/transaction/:id',
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: TransactionDetailScreen(id: state.pathParameters['id']!),
+        ),
       ),
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,

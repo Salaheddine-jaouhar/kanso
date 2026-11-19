@@ -606,5 +606,227 @@
     "description": "[DERIVED] message of the Discard changes? sheet."
   },
   "buttonDiscard": "Discard",
-  "buttonKeepEditing": "Keep editing"
+  "buttonKeepEditing": "Keep editing",
+  "searchTransactions": "Search transactions",
+  "typeAll": "All",
+  "transactionsCount": "{count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@transactionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterTitle": "Filter",
+  "buttonReset": "Reset",
+  "sectionType": "Type",
+  "sectionPeriod": "Period",
+  "periodThisMonth": "This month",
+  "periodLastMonth": "Last month",
+  "periodThreeMonths": "3 months",
+  "periodCustom": "Custom",
+  "rangeFrom": "From",
+  "@rangeFrom": {
+    "description": "[DERIVED] Custom period start (date range not designed)."
+  },
+  "rangeTo": "To",
+  "includeWallets": "Include wallet transactions",
+  "includeWalletsSub": "Spending from wallets like {name}",
+  "@includeWalletsSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "showResults": "{count, plural, =1{Show 1 result} other{Show {count} results}}",
+  "@showResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noResultsTitle": "Nothing found",
+  "noResultsText": "Try another word or change the filters.",
+  "buttonResetFilters": "Reset filters",
+  "screenTransaction": "Transaction",
+  "fieldReceipt": "Receipt",
+  "receiptScannedItems": "{count, plural, =1{Scanned · 1 item} other{Scanned · {count} items}}",
+  "@receiptScannedItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "confidenceSure": "Sure",
+  "statusCountedIn": "{type} · counted in {budget}",
+  "@statusCountedIn": {
+    "description": "Transaction detail status line.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "statusSaved": "{type} · counts as Saved this month",
+  "@statusSaved": {
+    "description": "[DERIVED]",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "statusAdded": "{type} · added to this month's budget",
+  "@statusAdded": {
+    "description": "[DERIVED]",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "statusOutside": "{type} · outside your monthly budget",
+  "@statusOutside": {
+    "description": "[DERIVED]",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "buttonDelete": "Delete",
+  "deleteWalletExpenseMessage": "The money goes back to {wallet}. This can't be undone.",
+  "@deleteWalletExpenseMessage": {
+    "description": "[DERIVED] delete messages by type (DeleteTransaction board note).",
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteOutsideExpenseMessage": "The money goes back to {account}. Your budget doesn't change. This can't be undone.",
+  "@deleteOutsideExpenseMessage": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRecurringMessage": "The money goes back to {account} and the bill shows as upcoming again. This can't be undone.",
+  "@deleteRecurringMessage": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteIncomeMessage": "The money leaves {account} again. This can't be undone.",
+  "@deleteIncomeMessage": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteIncomeBudgetMessage": "The money leaves {account} and your budget goes down by the same amount. This can't be undone.",
+  "@deleteIncomeBudgetMessage": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTransferMessage": "The money moves back from {to} to {from}. This can't be undone.",
+  "@deleteTransferMessage": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "monthlyBudgetOverline": "Monthly budget · {month}",
+  "@monthlyBudgetOverline": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "reservedEveryday": "{reserved} reserved · {everyday} for everyday spending",
+  "@reservedEveryday": {
+    "placeholders": {
+      "reserved": {
+        "type": "String"
+      },
+      "everyday": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetMovement": "Budget movement",
+  "donutUsed": "Used",
+  "donutOf": "of {amount}",
+  "@donutOf": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cardReserved": "Reserved",
+  "cardReservedSub": "Set aside before everyday spending",
+  "fixedBillsSub": "{paid} paid · {upcoming} upcoming",
+  "@fixedBillsSub": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "upcoming": {
+        "type": "String"
+      }
+    }
+  },
+  "savedSub": "Moved to goals and savings this month",
+  "cardEverydaySpending": "Everyday spending",
+  "linkEditLimits": "Edit limits",
+  "everydaySub": "{spent} spent of {pool}",
+  "@everydaySub": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "pool": {
+        "type": "String"
+      }
+    }
+  },
+  "overAssigned": "Over-assigned",
+  "overAssignedSub": "Limits add up to more than everyday spending",
+  "@overAssignedSub": {
+    "description": "[DERIVED] O-5."
+  },
+  "sliceDebtPayments": "Debt payments",
+  "sliceSentOut": "Sent out",
+  "sliceWallets": "Wallets",
+  "editBudgetTitle": "Monthly budget · {month}",
+  "@editBudgetTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "buttonSave": "Save",
+  "screenEditLimits": "Edit limits",
+  "noLimit": "No limit",
+  "buttonSaveLimits": "Save limits"
 }

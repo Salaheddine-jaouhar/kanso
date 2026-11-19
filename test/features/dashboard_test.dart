@@ -69,14 +69,15 @@ void main() {
     expect(find.text('Wallet · ₺4.220 left of ₺5.000'), findsOneWidget);
     await TestApp.tap(tester, find.text('Robot project'));
 
-    expect(find.text('Robot project'), findsOneWidget); // the pill
+    // The pill (and the wallet badge on Servo motors in Recent).
+    expect(find.text('Robot project'), findsWidgets);
     expect(find.text('REMAINING IN WALLET'), findsOneWidget);
     expect(find.text('₺780 used'), findsOneWidget);
     expect(find.text('₺5.000 wallet budget'), findsOneWidget);
     expect(find.text('Coming up'), findsNothing);
     expect(find.text('Servo motors'), findsOneWidget);
 
-    await TestApp.tap(tester, find.text('Robot project'));
+    await TestApp.tap(tester, find.text('Robot project').first); // the pill
     await TestApp.tap(tester, find.text('Main budget').last);
     expect(find.text('REMAINING BUDGET'), findsOneWidget);
   });
