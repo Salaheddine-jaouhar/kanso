@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kanso/app/l10n/app_localizations.dart';
 import 'package:kanso/app/theme/kanso_theme.dart';
@@ -15,11 +16,13 @@ Future<void> pumpKanso(
   Locale locale = const Locale('en'),
   double textScale = 1,
   Size size = phoneSize,
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size * tester.view.devicePixelRatio;
   addTearDown(tester.view.resetPhysicalSize);
   await tester.pumpWidget(
     ProviderScope(
+      overrides: overrides,
       child: MaterialApp(
         theme: KansoTheme.light(),
         darkTheme: KansoTheme.dark(),

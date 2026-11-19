@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app/app_mode.dart';
+
 /// The one place Kanso asks "what time is it?".
 ///
 /// Why not call `DateTime.now()` directly? Because the demo must always
@@ -35,8 +37,11 @@ class FixedClock implements Clock {
   DateTime now() => _moment;
 }
 
-/// Gives every part of the app the clock to use.
-///
-/// Real mode for now. In Milestone 4, when demo mode exists, this provider
-/// will return [FixedClock.demo] while the demo is active.
-final clockProvider = Provider<Clock>((ref) => const RealClock());
+/// Gives every part of the app the clock to use: the real clock in real
+/// mode, the frozen demo moment in demo mode (DATA_MODEL §4.2, O-22).
+final clockProvider = Provider<Clock>(
+  (ref) => switch (ref.watch(appModeProvider)) {
+    AppMode.real => const RealClock(),
+    AppMode.demo => FixedClock.demo,
+  },
+);

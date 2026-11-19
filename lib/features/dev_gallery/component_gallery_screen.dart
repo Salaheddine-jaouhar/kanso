@@ -17,9 +17,12 @@ import '../../app/theme/kanso_typography.dart';
 import '../../core/icons/kanso_icon_data.dart';
 import '../../core/locale_case.dart';
 import '../../core/widgets/kanso_bottom_bar.dart';
+import '../../core/widgets/kanso_buttons.dart';
 import '../../core/widgets/kanso_chip.dart';
 import '../../core/widgets/kanso_scaffold.dart';
 import '../../core/widgets/segmented_pills.dart';
+import '../dev_data/dev_data_samples.dart';
+import '../dev_data/dev_data_screen.dart';
 import 'gallery_control_sections.dart';
 import 'gallery_money_sections.dart';
 import 'gallery_samples.dart';
@@ -83,6 +86,16 @@ class GalleryControls extends ConsumerWidget {
           s.galleryTitle,
           style: KansoTypography.titleScreenRoot.copyWith(
             color: context.kanso.colors.textPrimary,
+          ),
+        ),
+        // Milestone 3: the database check (debug tool).
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: KansoLink(
+            label: DevDataSamples.of(context).open,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const DevDataScreen()),
+            ),
           ),
         ),
         const SizedBox(height: KansoSpacing.m),
