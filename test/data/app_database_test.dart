@@ -1,12 +1,15 @@
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart' show SqliteException;
 import 'package:kanso/core/money/money.dart';
+import 'package:kanso/core/icons/kanso_icon_data.dart';
 import 'package:kanso/data/db/app_database.dart';
+import 'package:kanso/data/demo/demo_dataset.dart';
 import 'package:kanso/domain/models/account.dart';
 import 'package:kanso/domain/models/category.dart';
 import 'package:kanso/domain/models/transaction.dart';
 import 'package:test/test.dart';
 
+import '../helpers/demo_budget_data.dart' show demoJson;
 import '../helpers/test_database.dart';
 
 void main() {
@@ -54,6 +57,45 @@ void main() {
       expect(main.createdAt.isUtc, isTrue);
       expect(main.createdAt, testNowUtc);
     });
+  });
+
+  group('Default names follow the phone language (M3-NAMES)', () {
+    Future<Map<String, String>> names(AppDatabase d) async => {
+      for (final r in await d.select(d.accounts).get()) r.id: r.name,
+      for (final r in await d.select(d.categories).get()) r.id: r.name,
+    };
+
+    test('Turkish phone → Turkish names', () async {
+      final tr = openTestDatabase(language: 'tr');
+      addTearDown(tr.close);
+      final n = await names(tr);
+      expect(n['main'], 'Ana banka');
+      expect(n['food'], 'Yemek');
+      expect(n['salary'], 'Maaş');
+      expect(n['uncategorized'], 'Kategorisiz');
+    });
+
+    test('English and any other language → English names', () async {
+      expect((await names(db))['food'], 'Food');
+      final de = openTestDatabase(language: 'de');
+      addTearDown(de.close);
+      expect((await names(de))['main'], 'Main bank');
+    });
+
+    test(
+      'every stored icon name exists in KansoIcons (defaults and demo)',
+      () async {
+        final demo = DemoDataset.parse(demoJson());
+        final icons = <String>{
+          for (final r in await db.select(db.accounts).get()) r.icon,
+          for (final r in await db.select(db.categories).get()) r.icon,
+          for (final a in demo.accounts) a.icon,
+          for (final c in demo.categories) c.icon,
+          for (final d in demo.debts) d.icon,
+        };
+        expect(icons.difference(KansoIcons.byName.keys.toSet()), isEmpty);
+      },
+    );
   });
 
   group('Stored formats (DATA_MODEL §1)', () {

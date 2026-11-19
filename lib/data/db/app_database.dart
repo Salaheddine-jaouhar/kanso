@@ -47,11 +47,16 @@ part 'app_database.g.dart';
 )
 class AppDatabase extends _$AppDatabase {
   /// [nowUtc] gives the moment written into createdAt / updatedAt (UTC).
-  AppDatabase(super.executor, {required this.nowUtc});
+  /// [defaults] names the built-in rows in the phone's language; it is
+  /// only used when the file is created.
+  AppDatabase(super.executor, {required this.nowUtc, required this.defaults});
 
   /// The current moment in UTC, for createdAt / updatedAt. Comes from the
   /// app's Clock (never `DateTime.now()` directly).
   final DateTime Function() nowUtc;
+
+  /// The default accounts and categories (DEC-E).
+  final DefaultData defaults;
 
   /// Version 1. Every later change to the tables needs a migration, a new
   /// schema snapshot (`dart run drift_dev make-migrations`) and a
@@ -79,10 +84,10 @@ class AppDatabase extends _$AppDatabase {
     final now = nowUtc();
     await batch((b) {
       b.insertAll(accounts, [
-        for (final a in DefaultData.accounts) accountCompanion(a, now),
+        for (final a in defaults.accounts) accountCompanion(a, now),
       ]);
       b.insertAll(categories, [
-        for (final c in DefaultData.categories) categoryCompanion(c, now),
+        for (final c in defaults.categories) categoryCompanion(c, now),
       ]);
     });
   }

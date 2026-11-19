@@ -1,3 +1,4 @@
+import '../../app/l10n/app_localizations.dart';
 import '../../domain/models/account.dart';
 import '../../domain/models/category.dart';
 
@@ -9,83 +10,91 @@ import '../../domain/models/category.dart';
 /// real mode and demo mode look the same. Ids are readable keys
 /// ("food", "salary"): they are valid TEXT ids and never shown.
 ///
-/// Names are stored in English, as listed in DATA_MODEL §2.2. (Whether a
-/// Turkish user should get Turkish default names is a question for
-/// Salaheddine — see the Milestone 3 report.)
-abstract final class DefaultData {
-  static const List<Account> accounts = [
+/// Names come from the translation files, in the phone's language **at
+/// the moment the database is created** (Turkish phone → "Yemek",
+/// "Maaş"). They are ordinary names after that: changing the app language
+/// later does not rename them, and the user can rename them (decided
+/// 19 Nov 2026, OPEN_QUESTIONS M3-NAMES).
+class DefaultData {
+  DefaultData(this._t);
+
+  final AppLocalizations _t;
+
+  /// Id of the automatic "Uncategorized" category.
+  static const String uncategorizedId = 'uncategorized';
+
+  List<Account> get accounts => [
     Account(
       id: Account.mainId,
       type: AccountType.main,
-      name: 'Main bank',
+      name: _t.defaultAccountMain,
       icon: 'bank',
       sortOrder: 0,
     ),
     Account(
       id: Account.cashId,
       type: AccountType.cash,
-      name: 'Cash',
+      name: _t.defaultAccountCash,
       icon: 'cashWallet',
       sortOrder: 1,
     ),
     Account(
       id: Account.savingsId,
       type: AccountType.savings,
-      name: 'Savings',
+      name: _t.defaultAccountSavings,
       icon: 'savingsJar',
       sortOrder: 2,
     ),
     Account(
       id: Account.otherId,
       type: AccountType.other,
-      name: 'Other',
+      name: _t.defaultAccountOther,
       icon: 'moreDots',
       sortOrder: 99,
     ),
   ];
 
   /// (id, name, icon, colour key) — in the default order.
-  static const List<(String, String, String, String)> _expense = [
-    ('food', 'Food', 'food', 'forest'),
-    ('transport', 'Transport', 'car', 'slate'),
-    ('home', 'Home', 'house', 'olive'),
-    ('shopping', 'Shopping', 'bag', 'plum'),
-    ('health', 'Health', 'heart', 'clay'),
-    ('personal_care', 'Personal care', 'bottle', 'sage'),
-    ('bills', 'Bills', 'receipt', 'sand'),
-    ('sports', 'Sports', 'dumbbell', 'teal'),
-    ('education', 'Education', 'graduation', 'indigo'),
-    ('gifts', 'Gifts', 'gift', 'rose'),
-    ('fun', 'Fun', 'tv', 'brown'),
-    ('other', 'Other', 'moreDots', 'stone'),
+  List<(String, String, String, String)> get _expense => [
+    ('food', _t.defaultCategoryFood, 'food', 'forest'),
+    ('transport', _t.defaultCategoryTransport, 'car', 'slate'),
+    ('home', _t.defaultCategoryHome, 'house', 'olive'),
+    ('shopping', _t.defaultCategoryShopping, 'bag', 'plum'),
+    ('health', _t.defaultCategoryHealth, 'heart', 'clay'),
+    ('personal_care', _t.defaultCategoryPersonalCare, 'bottle', 'sage'),
+    ('bills', _t.defaultCategoryBills, 'receipt', 'sand'),
+    ('sports', _t.defaultCategorySports, 'dumbbell', 'teal'),
+    ('education', _t.defaultCategoryEducation, 'graduation', 'indigo'),
+    ('gifts', _t.defaultCategoryGifts, 'gift', 'rose'),
+    ('fun', _t.defaultCategoryFun, 'tv', 'brown'),
+    ('other', _t.defaultCategoryOther, 'moreDots', 'stone'),
   ];
 
-  static const List<(String, String, String, String)> _income = [
-    ('salary', 'Salary', 'briefcase', 'forest'),
-    ('freelance', 'Freelance', 'laptop', 'slate'),
-    ('bonus', 'Bonus', 'star', 'ochre'),
-    ('gifts_in', 'Gifts', 'gift', 'rose'),
-    ('refund', 'Refund', 'refund', 'sage'),
-    ('interest', 'Interest', 'percent', 'indigo'),
-    ('rental', 'Rental', 'house', 'olive'),
-    ('sales', 'Sales', 'salesTag', 'copper'),
-    ('allowance', 'Allowance', 'cashWallet', 'teal'),
+  List<(String, String, String, String)> get _income => [
+    ('salary', _t.defaultIncomeSalary, 'briefcase', 'forest'),
+    ('freelance', _t.defaultIncomeFreelance, 'laptop', 'slate'),
+    ('bonus', _t.defaultIncomeBonus, 'star', 'ochre'),
+    ('gifts_in', _t.defaultIncomeGifts, 'gift', 'rose'),
+    ('refund', _t.defaultIncomeRefund, 'refund', 'sage'),
+    ('interest', _t.defaultIncomeInterest, 'percent', 'indigo'),
+    ('rental', _t.defaultIncomeRental, 'house', 'olive'),
+    ('sales', _t.defaultIncomeSales, 'tag', 'copper'),
+    ('allowance', _t.defaultIncomeAllowance, 'cashWallet', 'teal'),
   ];
 
   /// The automatic category for transactions of deleted categories
-  /// (FINANCIAL_LOGIC §10). Hidden from pickers; its name on screen comes
-  /// from the translations, not from this row.
-  static const Category uncategorized = Category(
-    id: 'uncategorized',
+  /// (FINANCIAL_LOGIC §10). Hidden from pickers.
+  Category get uncategorized => Category(
+    id: uncategorizedId,
     type: CategoryType.expense,
-    name: 'Uncategorized',
+    name: _t.categoryUncategorized,
     icon: 'question',
     colorKey: 'stone',
     systemKey: Category.uncategorizedKey,
     sortOrder: 999,
   );
 
-  static List<Category> get categories => [
+  List<Category> get categories => [
     for (final (i, c) in _expense.indexed)
       Category(
         id: c.$1,

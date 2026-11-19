@@ -45,7 +45,7 @@ class CategoriesRepository {
   /// all their transactions and receipt lines move to "Uncategorized".
   /// The rows stay (soft delete) so nothing in history breaks.
   Future<void> softDelete(String id) async {
-    final uncategorized = DefaultData.uncategorized.id;
+    const uncategorized = DefaultData.uncategorizedId;
     if (id == uncategorized) {
       throw StateError('"Uncategorized" cannot be deleted.');
     }
@@ -63,7 +63,7 @@ class CategoriesRepository {
         _db.transactions,
       )..where((t) => t.categoryId.isIn(ids))).write(
         TransactionsCompanion(
-          categoryId: Value(uncategorized),
+          categoryId: const Value(uncategorized),
           updatedAt: Value(now),
         ),
       );
@@ -71,7 +71,7 @@ class CategoriesRepository {
         _db.transactionItems,
       )..where((i) => i.categoryId.isIn(ids))).write(
         TransactionItemsCompanion(
-          categoryId: Value(uncategorized),
+          categoryId: const Value(uncategorized),
           updatedAt: Value(now),
         ),
       );

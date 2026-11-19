@@ -18,7 +18,6 @@ import '../../domain/models/debt.dart';
 import '../../domain/models/receipt.dart';
 import '../../domain/models/recurring.dart';
 import '../../domain/models/transaction.dart';
-import '../db/default_data.dart';
 
 /// Everything in the demo file, as domain models.
 class DemoDataset {
@@ -184,7 +183,16 @@ class _Reader {
           colorKey: c[3] as String,
           sortOrder: i,
         ),
-      DefaultData.uncategorized,
+      // The automatic "Uncategorized" row (same id as in real mode).
+      const Category(
+        id: 'uncategorized',
+        type: CategoryType.expense,
+        name: 'Uncategorized',
+        icon: 'question',
+        colorKey: 'stone',
+        systemKey: Category.uncategorizedKey,
+        sortOrder: 999,
+      ),
     ];
   }
 

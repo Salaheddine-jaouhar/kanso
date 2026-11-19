@@ -36,6 +36,9 @@
 | M0-ICONS | Icon names in DESIGN_SYSTEM §7 → `kanso_icons.json`: swap → `swapVertical`, transferArrows → `transfer`, salesTag → `tag`, pie → `budgetNav`, globe → `language`, list → `activityNav`, folder → `cloud` (no folder icon exists). (18 Nov 2026) | DESIGN_SYSTEM §7 |
 | M1-ICONS | Sports = `dumbbell`, Education = `graduation` (as on the AddExpense board; demo data used star/book and was changed). (19 Nov 2026) | DATA_MODEL demo, AddExpense board |
 | M1-COPY | Approved wording: due "today"/"tomorrow"/"in N days" (TR "bugün"/"yarın"/"N gün sonra"); plural receipt warning "N items need your eye…"; category grid "More" = TR "Daha fazla". (19 Nov 2026) | app_en/app_tr.arb |
+| M2-INPUT | Typed amounts: one "." followed by 1–2 digits is a decimal point ("642.80" → ₺642,80), for keyboards without a comma; "1.234" stays ₺1.234. (19 Nov 2026) | money_input.dart |
+| M2-WALLET | Lending or paying a debt **from a wallet** lowers that wallet's budget, like moving money out of it. (19 Nov 2026) | FINANCIAL_LOGIC §8, wallet_math.dart |
+| M3-NAMES | Built-in account names and default categories are created in the phone's language when a database is first created (Turkish phone → "Ana banka", "Yemek", "Maaş"; any other language → English). They are not renamed if the language changes later. TR names are a draft. The demo keeps its dataset's names. (19 Nov 2026) | DATA_MODEL §2.2, app_tr.arb |
 
 ## 2. Essential open questions (blocking)
 

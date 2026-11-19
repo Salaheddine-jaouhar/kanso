@@ -205,5 +205,34 @@
         "type": "int"
       }
     }
-  }
+  },
+  "defaultAccountMain": "Main bank",
+  "@defaultAccountMain": {
+    "description": "Names given to the built-in accounts and default categories when a new database is created, in the phone's language (DEC-E). The user can rename them later. Not used for the demo, whose names come from demo_dataset.json."
+  },
+  "defaultAccountCash": "Cash",
+  "defaultAccountSavings": "Savings",
+  "defaultAccountOther": "Other",
+  "defaultCategoryFood": "Food",
+  "defaultCategoryTransport": "Transport",
+  "defaultCategoryHome": "Home",
+  "defaultCategoryShopping": "Shopping",
+  "defaultCategoryHealth": "Health",
+  "defaultCategoryPersonalCare": "Personal care",
+  "defaultCategoryBills": "Bills",
+  "defaultCategorySports": "Sports",
+  "defaultCategoryEducation": "Education",
+  "defaultCategoryGifts": "Gifts",
+  "defaultCategoryFun": "Fun",
+  "defaultCategoryOther": "Other",
+  "defaultIncomeSalary": "Salary",
+  "defaultIncomeFreelance": "Freelance",
+  "defaultIncomeBonus": "Bonus",
+  "defaultIncomeGifts": "Gifts",
+  "defaultIncomeRefund": "Refund",
+  "defaultIncomeInterest": "Interest",
+  "defaultIncomeRental": "Rental",
+  "defaultIncomeSales": "Sales",
+  "defaultIncomeAllowance": "Allowance",
+  "categoryUncategorized": "Uncategorized"
 }

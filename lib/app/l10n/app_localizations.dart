@@ -583,6 +583,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 item needs your eye. We couldn\'t read it clearly, so nothing has been guessed for it.} other{{count} items need your eye. We couldn\'t read them clearly, so nothing has been guessed for them.}}'**
   String receiptItemsNeedEye(int count);
+
+  /// Names given to the built-in accounts and default categories when a new database is created, in the phone's language (DEC-E). The user can rename them later. Not used for the demo, whose names come from demo_dataset.json.
+  ///
+  /// In en, this message translates to:
+  /// **'Main bank'**
+  String get defaultAccountMain;
+
+  /// No description provided for @defaultAccountCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get defaultAccountCash;
+
+  /// No description provided for @defaultAccountSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings'**
+  String get defaultAccountSavings;
+
+  /// No description provided for @defaultAccountOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get defaultAccountOther;
+
+  /// No description provided for @defaultCategoryFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get defaultCategoryFood;
+
+  /// No description provided for @defaultCategoryTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get defaultCategoryTransport;
+
+  /// No description provided for @defaultCategoryHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get defaultCategoryHome;
+
+  /// No description provided for @defaultCategoryShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get defaultCategoryShopping;
+
+  /// No description provided for @defaultCategoryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get defaultCategoryHealth;
+
+  /// No description provided for @defaultCategoryPersonalCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal care'**
+  String get defaultCategoryPersonalCare;
+
+  /// No description provided for @defaultCategoryBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get defaultCategoryBills;
+
+  /// No description provided for @defaultCategorySports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get defaultCategorySports;
+
+  /// No description provided for @defaultCategoryEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get defaultCategoryEducation;
+
+  /// No description provided for @defaultCategoryGifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Gifts'**
+  String get defaultCategoryGifts;
+
+  /// No description provided for @defaultCategoryFun.
+  ///
+  /// In en, this message translates to:
+  /// **'Fun'**
+  String get defaultCategoryFun;
+
+  /// No description provided for @defaultCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get defaultCategoryOther;
+
+  /// No description provided for @defaultIncomeSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get defaultIncomeSalary;
+
+  /// No description provided for @defaultIncomeFreelance.
+  ///
+  /// In en, this message translates to:
+  /// **'Freelance'**
+  String get defaultIncomeFreelance;
+
+  /// No description provided for @defaultIncomeBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus'**
+  String get defaultIncomeBonus;
+
+  /// No description provided for @defaultIncomeGifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Gifts'**
+  String get defaultIncomeGifts;
+
+  /// No description provided for @defaultIncomeRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get defaultIncomeRefund;
+
+  /// No description provided for @defaultIncomeInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest'**
+  String get defaultIncomeInterest;
+
+  /// No description provided for @defaultIncomeRental.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental'**
+  String get defaultIncomeRental;
+
+  /// No description provided for @defaultIncomeSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get defaultIncomeSales;
+
+  /// No description provided for @defaultIncomeAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance'**
+  String get defaultIncomeAllowance;
+
+  /// No description provided for @categoryUncategorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorized'**
+  String get categoryUncategorized;
 }
 
 class _AppLocalizationsDelegate

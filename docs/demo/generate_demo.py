@@ -171,7 +171,7 @@ ref=dict(
    ["gifts","Gifts","gift","rose",None,[]],["fun","Fun","tv","brown",None,[]],["other","Other","moreDots","stone",None,[]]],
   income=[["salary","Salary","briefcase","forest"],["freelance","Freelance","laptop","slate"],["bonus","Bonus","star","ochre"],
    ["gifts_in","Gifts","gift","rose"],["refund","Refund","refund","sage"],["interest","Interest","percent","indigo"],
-   ["rental","Rental","house","olive"],["sales","Sales","salesTag","copper"],["allowance","Allowance","cashWallet","teal"]]),
+   ["rental","Rental","house","olive"],["sales","Sales","tag","copper"],["allowance","Allowance","cashWallet","teal"]]),
  recurring=[dict(id=r[0],name=r[1],amount=L(r[2]),repeat="monthly",day=r[3],category=r[4],paidFrom="main",remind=True,debtId=r[5],start="2026-03-01") for r in recurring],
  debts=[dict(id="d1",kind="owe",person="Bank loan",icon="bank",total=L(42000),dueDate=None,installments=True,recurringId="r5",note=None,created="2026-02-18"),
    dict(id="d2",kind="owe",person="Brother",icon="person",total=L(3000),dueDate=None,installments=False,note="Personal",created="2026-10-05"),

@@ -306,4 +306,82 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get defaultAccountMain => 'Main bank';
+
+  @override
+  String get defaultAccountCash => 'Cash';
+
+  @override
+  String get defaultAccountSavings => 'Savings';
+
+  @override
+  String get defaultAccountOther => 'Other';
+
+  @override
+  String get defaultCategoryFood => 'Food';
+
+  @override
+  String get defaultCategoryTransport => 'Transport';
+
+  @override
+  String get defaultCategoryHome => 'Home';
+
+  @override
+  String get defaultCategoryShopping => 'Shopping';
+
+  @override
+  String get defaultCategoryHealth => 'Health';
+
+  @override
+  String get defaultCategoryPersonalCare => 'Personal care';
+
+  @override
+  String get defaultCategoryBills => 'Bills';
+
+  @override
+  String get defaultCategorySports => 'Sports';
+
+  @override
+  String get defaultCategoryEducation => 'Education';
+
+  @override
+  String get defaultCategoryGifts => 'Gifts';
+
+  @override
+  String get defaultCategoryFun => 'Fun';
+
+  @override
+  String get defaultCategoryOther => 'Other';
+
+  @override
+  String get defaultIncomeSalary => 'Salary';
+
+  @override
+  String get defaultIncomeFreelance => 'Freelance';
+
+  @override
+  String get defaultIncomeBonus => 'Bonus';
+
+  @override
+  String get defaultIncomeGifts => 'Gifts';
+
+  @override
+  String get defaultIncomeRefund => 'Refund';
+
+  @override
+  String get defaultIncomeInterest => 'Interest';
+
+  @override
+  String get defaultIncomeRental => 'Rental';
+
+  @override
+  String get defaultIncomeSales => 'Sales';
+
+  @override
+  String get defaultIncomeAllowance => 'Allowance';
+
+  @override
+  String get categoryUncategorized => 'Uncategorized';
 }

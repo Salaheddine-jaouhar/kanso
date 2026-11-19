@@ -1,5 +1,3 @@
-import 'package:drift/drift.dart' show driftRuntimeOptions;
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kanso/app/app_mode.dart';
 import 'package:kanso/core/clock.dart';
@@ -8,13 +6,13 @@ import 'package:kanso/data/db/database_provider.dart';
 import 'package:kanso/features/dev_data/dev_data_screen.dart';
 
 import '../helpers/pump_kanso.dart';
+import '../helpers/test_database.dart';
 
 void main() {
   testWidgets('Data check: loading the demo shows every §4.4 figure as '
       'matching', (tester) async {
     // One in-memory database per mode, instead of files on a phone.
     // (Two separate in-memory databases on purpose: real and demo.)
-    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
     final dbs = <AppMode, AppDatabase>{};
     await pumpKanso(
       tester,
@@ -23,8 +21,7 @@ void main() {
         databaseProvider.overrideWith((ref) {
           final mode = ref.watch(appModeProvider);
           final clock = ref.watch(clockProvider);
-          return dbs[mode] ??= AppDatabase(
-            NativeDatabase.memory(),
+          return dbs[mode] ??= openTestDatabase(
             nowUtc: () => clock.now().toUtc(),
           );
         }),

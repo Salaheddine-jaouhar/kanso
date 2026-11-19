@@ -294,4 +294,82 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get defaultAccountMain => 'Ana banka';
+
+  @override
+  String get defaultAccountCash => 'Nakit';
+
+  @override
+  String get defaultAccountSavings => 'Birikim';
+
+  @override
+  String get defaultAccountOther => 'Diğer';
+
+  @override
+  String get defaultCategoryFood => 'Yemek';
+
+  @override
+  String get defaultCategoryTransport => 'Ulaşım';
+
+  @override
+  String get defaultCategoryHome => 'Ev';
+
+  @override
+  String get defaultCategoryShopping => 'Alışveriş';
+
+  @override
+  String get defaultCategoryHealth => 'Sağlık';
+
+  @override
+  String get defaultCategoryPersonalCare => 'Kişisel bakım';
+
+  @override
+  String get defaultCategoryBills => 'Faturalar';
+
+  @override
+  String get defaultCategorySports => 'Spor';
+
+  @override
+  String get defaultCategoryEducation => 'Eğitim';
+
+  @override
+  String get defaultCategoryGifts => 'Hediyeler';
+
+  @override
+  String get defaultCategoryFun => 'Eğlence';
+
+  @override
+  String get defaultCategoryOther => 'Diğer';
+
+  @override
+  String get defaultIncomeSalary => 'Maaş';
+
+  @override
+  String get defaultIncomeFreelance => 'Serbest iş';
+
+  @override
+  String get defaultIncomeBonus => 'Prim';
+
+  @override
+  String get defaultIncomeGifts => 'Hediyeler';
+
+  @override
+  String get defaultIncomeRefund => 'İade';
+
+  @override
+  String get defaultIncomeInterest => 'Faiz';
+
+  @override
+  String get defaultIncomeRental => 'Kira geliri';
+
+  @override
+  String get defaultIncomeSales => 'Satış';
+
+  @override
+  String get defaultIncomeAllowance => 'Harçlık';
+
+  @override
+  String get categoryUncategorized => 'Kategorisiz';
 }
