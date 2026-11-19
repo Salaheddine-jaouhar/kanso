@@ -19,7 +19,7 @@ void main() {
   final nov = engine.periodFigures(demo.november, today: demoToday);
   Money lira(int v) => Money.lira(v);
 
-  group('Demo dataset (DATA_MODEL §4.4)', () {
+  group('From the JSON file', () {
     demoNumberTests(DemoFixture.load);
   });
 
