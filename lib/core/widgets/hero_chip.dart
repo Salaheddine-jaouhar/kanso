@@ -78,9 +78,12 @@ class HeroChip extends StatelessWidget {
             child: Text(
               value,
               maxLines: 1,
-              style: KansoTypography.amountChip.copyWith(
-                color: KansoHeroColors.text,
-              ),
+              // Empty dashboard (no dot): plain Inter value [DESIGN: EmptyHome].
+              style:
+                  (dotColor == null
+                          ? KansoTypography.amountChipPlain
+                          : KansoTypography.amountChip)
+                      .copyWith(color: KansoHeroColors.text),
             ),
           ),
           if (sub != null)

@@ -1183,6 +1183,215 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last day · {amount} left'**
   String heroLastDay(String amount);
+
+  /// No description provided for @screenEditTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transaction'**
+  String get screenEditTransaction;
+
+  /// No description provided for @amountTapToChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to change amount'**
+  String get amountTapToChange;
+
+  /// No description provided for @receivedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Received in'**
+  String get receivedIn;
+
+  /// No description provided for @moveMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Move money'**
+  String get moveMoney;
+
+  /// No description provided for @fieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get fieldDescription;
+
+  /// No description provided for @scanReceiptRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Receipt'**
+  String get scanReceiptRow;
+
+  /// No description provided for @scanReceiptRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Let Kanso suggest details'**
+  String get scanReceiptRowSub;
+
+  /// No description provided for @buttonAddIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Income'**
+  String get buttonAddIncome;
+
+  /// No description provided for @buttonAddTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Transfer'**
+  String get buttonAddTransfer;
+
+  /// No description provided for @buttonSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get buttonSaveChanges;
+
+  /// No description provided for @incomeToggleSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary doesn\'t change your budget. Turn on for extra money you plan to spend.'**
+  String get incomeToggleSub;
+
+  /// No description provided for @noteSavedFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts as Saved this month. Your remaining goes from {from} to {to}.'**
+  String noteSavedFromTo(String from, String to);
+
+  /// No description provided for @noteWalletFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'The budget leaves {account} now: your remaining goes from {from} to {to}. Spending from the wallet doesn\'t count again.'**
+  String noteWalletFromTo(String account, String from, String to);
+
+  /// [DERIVED] Transfer from Main/Cash to Other.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts as spent this month (Sent out): your remaining goes from {from} to {to}.'**
+  String noteSentOutFromTo(String from, String to);
+
+  /// [DERIVED] Transfers with no budget effect (FINANCIAL_LOGIC §7.3).
+  ///
+  /// In en, this message translates to:
+  /// **'Moves money between your accounts. Your budget doesn\'t change.'**
+  String get noteBetweenAccounts;
+
+  /// No description provided for @noteFromOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Money from outside your accounts isn\'t counted as income in your Main budget.'**
+  String get noteFromOther;
+
+  /// No description provided for @noteBudgetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your budget goes from {budgetFrom} to {budgetTo} and your remaining from {remainingFrom} to {remainingTo}.'**
+  String noteBudgetUp(
+    String budgetFrom,
+    String budgetTo,
+    String remainingFrom,
+    String remainingTo,
+  );
+
+  /// [DERIVED] Money into Main/Cash with the budget switch off.
+  ///
+  /// In en, this message translates to:
+  /// **'It stays in {account}, outside this month\'s budget.'**
+  String noteStaysOutside(String account);
+
+  /// No description provided for @noteBelowZero.
+  ///
+  /// In en, this message translates to:
+  /// **'This takes {account} below ₺0.'**
+  String noteBelowZero(String account);
+
+  /// [DERIVED] Wallet move-out above what is left (FINANCIAL_LOGIC §8, T25).
+  ///
+  /// In en, this message translates to:
+  /// **'Only {amount} is left in this wallet.'**
+  String noteWalletLimit(String amount);
+
+  /// No description provided for @goalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String goalProgress(String saved, String target);
+
+  /// No description provided for @otherOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside your accounts'**
+  String get otherOutside;
+
+  /// No description provided for @otherOutsideSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Money outside your accounts'**
+  String get otherOutsideSub;
+
+  /// No description provided for @chooseAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose account'**
+  String get chooseAccount;
+
+  /// No description provided for @sectionAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get sectionAccounts;
+
+  /// No description provided for @sectionWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets'**
+  String get sectionWallets;
+
+  /// No description provided for @sectionGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get sectionGoals;
+
+  /// No description provided for @sectionOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the app'**
+  String get sectionOutside;
+
+  /// [DERIVED] First chip of the subcategory row.
+  ///
+  /// In en, this message translates to:
+  /// **'All {name}'**
+  String allOfCategory(String name);
+
+  /// No description provided for @buttonToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get buttonToday;
+
+  /// [DERIVED] NAVIGATION_MAP §3.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardTitle;
+
+  /// [DERIVED] message of the Discard changes? sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'What you entered will not be saved.'**
+  String get discardMessage;
+
+  /// No description provided for @buttonDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get buttonDiscard;
+
+  /// No description provided for @buttonKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get buttonKeepEditing;
 }
 
 class _AppLocalizationsDelegate

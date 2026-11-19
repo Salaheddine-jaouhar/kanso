@@ -682,4 +682,132 @@ class AppLocalizationsEn extends AppLocalizations {
   String heroLastDay(String amount) {
     return 'Last day · $amount left';
   }
+
+  @override
+  String get screenEditTransaction => 'Edit transaction';
+
+  @override
+  String get amountTapToChange => 'Tap to change amount';
+
+  @override
+  String get receivedIn => 'Received in';
+
+  @override
+  String get moveMoney => 'Move money';
+
+  @override
+  String get fieldDescription => 'Description';
+
+  @override
+  String get scanReceiptRow => 'Scan Receipt';
+
+  @override
+  String get scanReceiptRowSub => 'Let Kanso suggest details';
+
+  @override
+  String get buttonAddIncome => 'Add Income';
+
+  @override
+  String get buttonAddTransfer => 'Add Transfer';
+
+  @override
+  String get buttonSaveChanges => 'Save changes';
+
+  @override
+  String get incomeToggleSub =>
+      'Salary doesn\'t change your budget. Turn on for extra money you plan to spend.';
+
+  @override
+  String noteSavedFromTo(String from, String to) {
+    return 'Counts as Saved this month. Your remaining goes from $from to $to.';
+  }
+
+  @override
+  String noteWalletFromTo(String account, String from, String to) {
+    return 'The budget leaves $account now: your remaining goes from $from to $to. Spending from the wallet doesn\'t count again.';
+  }
+
+  @override
+  String noteSentOutFromTo(String from, String to) {
+    return 'Counts as spent this month (Sent out): your remaining goes from $from to $to.';
+  }
+
+  @override
+  String get noteBetweenAccounts =>
+      'Moves money between your accounts. Your budget doesn\'t change.';
+
+  @override
+  String get noteFromOther =>
+      'Money from outside your accounts isn\'t counted as income in your Main budget.';
+
+  @override
+  String noteBudgetUp(
+    String budgetFrom,
+    String budgetTo,
+    String remainingFrom,
+    String remainingTo,
+  ) {
+    return 'Your budget goes from $budgetFrom to $budgetTo and your remaining from $remainingFrom to $remainingTo.';
+  }
+
+  @override
+  String noteStaysOutside(String account) {
+    return 'It stays in $account, outside this month\'s budget.';
+  }
+
+  @override
+  String noteBelowZero(String account) {
+    return 'This takes $account below ₺0.';
+  }
+
+  @override
+  String noteWalletLimit(String amount) {
+    return 'Only $amount is left in this wallet.';
+  }
+
+  @override
+  String goalProgress(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String get otherOutside => 'Outside your accounts';
+
+  @override
+  String get otherOutsideSub => 'Money outside your accounts';
+
+  @override
+  String get chooseAccount => 'Choose account';
+
+  @override
+  String get sectionAccounts => 'Accounts';
+
+  @override
+  String get sectionWallets => 'Wallets';
+
+  @override
+  String get sectionGoals => 'Goals';
+
+  @override
+  String get sectionOutside => 'Outside the app';
+
+  @override
+  String allOfCategory(String name) {
+    return 'All $name';
+  }
+
+  @override
+  String get buttonToday => 'Today';
+
+  @override
+  String get discardTitle => 'Discard changes?';
+
+  @override
+  String get discardMessage => 'What you entered will not be saved.';
+
+  @override
+  String get buttonDiscard => 'Discard';
+
+  @override
+  String get buttonKeepEditing => 'Keep editing';
 }

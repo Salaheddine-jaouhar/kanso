@@ -78,6 +78,9 @@ abstract final class KansoTypography {
   /// Values inside hero chips.
   static final amountChip = frauncesStyle(17, FontWeight.w600);
 
+  /// Hero chip value on the empty dashboard (EmptyHome: Inter 15/600).
+  static final amountChipPlain = interStyle(15, FontWeight.w600);
+
   // ── Titles (Fraunces) ───────────────────────────────────────────────────
   /// Tab roots: Budget, Activity, More.
   static final titleScreenRoot = frauncesStyle(30, FontWeight.w600);

@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/add_transaction/add_transaction_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/dev_data/dev_data_screen.dart';
 import '../../features/dev_gallery/component_gallery_screen.dart';
@@ -27,13 +28,11 @@ final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
 /// Full-screen routes that are still placeholders: path → screen ID.
 /// Order matters: "/wallets/new" must come before "/wallets/:id".
 const List<(String, String)> _placeholderRoutes = [
-  (AppRoutes.add, 'S11–S16'),
   (AppRoutes.scan, 'S20'),
   (AppRoutes.scanReading, 'S21'),
   (AppRoutes.scanReview, 'S23 / S24'),
   (AppRoutes.scanFailed, 'S22'),
   ('/transaction/:id', 'S31'),
-  ('/transaction/:id/edit', 'S33'),
   (AppRoutes.budgetLimits, 'S39'),
   (AppRoutes.accounts, 'S41'),
   ('/accounts/:id', 'S42'),
@@ -143,6 +142,30 @@ final routerProvider = Provider<GoRouter>((ref) {
             links: [..._moreLinks, if (kDebugMode) ..._devLinks],
           ),
         ],
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.add,
+        pageBuilder: (context, state) {
+          final q = state.uri.queryParameters;
+          return KansoPage(
+            context: context,
+            child: AddTransactionScreen(
+              type: q['type'],
+              from: q['from'],
+              to: q['to'],
+              editId: q['edit'],
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/transaction/:id/edit',
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: AddTransactionScreen(editId: state.pathParameters['id']),
+        ),
       ),
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,

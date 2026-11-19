@@ -472,5 +472,139 @@
         "type": "String"
       }
     }
-  }
+  },
+  "screenEditTransaction": "Edit transaction",
+  "amountTapToChange": "Tap to change amount",
+  "receivedIn": "Received in",
+  "moveMoney": "Move money",
+  "fieldDescription": "Description",
+  "scanReceiptRow": "Scan Receipt",
+  "scanReceiptRowSub": "Let Kanso suggest details",
+  "buttonAddIncome": "Add Income",
+  "buttonAddTransfer": "Add Transfer",
+  "buttonSaveChanges": "Save changes",
+  "incomeToggleSub": "Salary doesn't change your budget. Turn on for extra money you plan to spend.",
+  "noteSavedFromTo": "Counts as Saved this month. Your remaining goes from {from} to {to}.",
+  "@noteSavedFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "noteWalletFromTo": "The budget leaves {account} now: your remaining goes from {from} to {to}. Spending from the wallet doesn't count again.",
+  "@noteWalletFromTo": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "noteSentOutFromTo": "Counts as spent this month (Sent out): your remaining goes from {from} to {to}.",
+  "@noteSentOutFromTo": {
+    "description": "[DERIVED] Transfer from Main/Cash to Other.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "noteBetweenAccounts": "Moves money between your accounts. Your budget doesn't change.",
+  "@noteBetweenAccounts": {
+    "description": "[DERIVED] Transfers with no budget effect (FINANCIAL_LOGIC §7.3)."
+  },
+  "noteFromOther": "Money from outside your accounts isn't counted as income in your Main budget.",
+  "noteBudgetUp": "Your budget goes from {budgetFrom} to {budgetTo} and your remaining from {remainingFrom} to {remainingTo}.",
+  "@noteBudgetUp": {
+    "placeholders": {
+      "budgetFrom": {
+        "type": "String"
+      },
+      "budgetTo": {
+        "type": "String"
+      },
+      "remainingFrom": {
+        "type": "String"
+      },
+      "remainingTo": {
+        "type": "String"
+      }
+    }
+  },
+  "noteStaysOutside": "It stays in {account}, outside this month's budget.",
+  "@noteStaysOutside": {
+    "description": "[DERIVED] Money into Main/Cash with the budget switch off.",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "noteBelowZero": "This takes {account} below ₺0.",
+  "@noteBelowZero": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "noteWalletLimit": "Only {amount} is left in this wallet.",
+  "@noteWalletLimit": {
+    "description": "[DERIVED] Wallet move-out above what is left (FINANCIAL_LOGIC §8, T25).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalProgress": "{saved} of {target}",
+  "@goalProgress": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOutside": "Outside your accounts",
+  "otherOutsideSub": "Money outside your accounts",
+  "chooseAccount": "Choose account",
+  "sectionAccounts": "Accounts",
+  "sectionWallets": "Wallets",
+  "sectionGoals": "Goals",
+  "sectionOutside": "Outside the app",
+  "allOfCategory": "All {name}",
+  "@allOfCategory": {
+    "description": "[DERIVED] First chip of the subcategory row.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buttonToday": "Today",
+  "discardTitle": "Discard changes?",
+  "@discardTitle": {
+    "description": "[DERIVED] NAVIGATION_MAP §3."
+  },
+  "discardMessage": "What you entered will not be saved.",
+  "@discardMessage": {
+    "description": "[DERIVED] message of the Discard changes? sheet."
+  },
+  "buttonDiscard": "Discard",
+  "buttonKeepEditing": "Keep editing"
 }

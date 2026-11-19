@@ -671,4 +671,132 @@ class AppLocalizationsTr extends AppLocalizations {
   String heroLastDay(String amount) {
     return 'Son gün · $amount kaldı';
   }
+
+  @override
+  String get screenEditTransaction => 'İşlemi düzenle';
+
+  @override
+  String get amountTapToChange => 'Tutarı değiştirmek için dokun';
+
+  @override
+  String get receivedIn => 'Geldiği hesap';
+
+  @override
+  String get moveMoney => 'Para aktar';
+
+  @override
+  String get fieldDescription => 'Açıklama';
+
+  @override
+  String get scanReceiptRow => 'Fiş tara';
+
+  @override
+  String get scanReceiptRowSub => 'Ayrıntıları Kanso önersin';
+
+  @override
+  String get buttonAddIncome => 'Gelir ekle';
+
+  @override
+  String get buttonAddTransfer => 'Transfer ekle';
+
+  @override
+  String get buttonSaveChanges => 'Değişiklikleri kaydet';
+
+  @override
+  String get incomeToggleSub =>
+      'Maaş bütçeni değiştirmez. Harcamayı planladığın ek para için aç.';
+
+  @override
+  String noteSavedFromTo(String from, String to) {
+    return 'Bu ay Biriken olarak sayılır. Kalan tutarın $from değerinden $to değerine iner.';
+  }
+
+  @override
+  String noteWalletFromTo(String account, String from, String to) {
+    return 'Bütçe şimdi $account hesabından çıkar: kalan tutarın $from değerinden $to değerine iner. Cüzdandan harcama tekrar sayılmaz.';
+  }
+
+  @override
+  String noteSentOutFromTo(String from, String to) {
+    return 'Bu ay harcanmış sayılır (Gönderilen): kalan tutarın $from değerinden $to değerine iner.';
+  }
+
+  @override
+  String get noteBetweenAccounts =>
+      'Parayı hesapların arasında taşır. Bütçen değişmez.';
+
+  @override
+  String get noteFromOther =>
+      'Hesaplarının dışından gelen para Ana bütçende gelir sayılmaz.';
+
+  @override
+  String noteBudgetUp(
+    String budgetFrom,
+    String budgetTo,
+    String remainingFrom,
+    String remainingTo,
+  ) {
+    return 'Bütçen $budgetFrom değerinden $budgetTo değerine, kalan tutarın $remainingFrom değerinden $remainingTo değerine çıkar.';
+  }
+
+  @override
+  String noteStaysOutside(String account) {
+    return '$account hesabında, bu ayın bütçesi dışında kalır.';
+  }
+
+  @override
+  String noteBelowZero(String account) {
+    return 'Bu, $account hesabını ₺0\'ın altına düşürür.';
+  }
+
+  @override
+  String noteWalletLimit(String amount) {
+    return 'Bu cüzdanda yalnızca $amount kaldı.';
+  }
+
+  @override
+  String goalProgress(String saved, String target) {
+    return '$target içinden $saved';
+  }
+
+  @override
+  String get otherOutside => 'Hesaplarının dışında';
+
+  @override
+  String get otherOutsideSub => 'Hesaplarının dışındaki para';
+
+  @override
+  String get chooseAccount => 'Hesap seç';
+
+  @override
+  String get sectionAccounts => 'Hesaplar';
+
+  @override
+  String get sectionWallets => 'Cüzdanlar';
+
+  @override
+  String get sectionGoals => 'Hedefler';
+
+  @override
+  String get sectionOutside => 'Uygulama dışı';
+
+  @override
+  String allOfCategory(String name) {
+    return 'Tüm $name';
+  }
+
+  @override
+  String get buttonToday => 'Bugün';
+
+  @override
+  String get discardTitle => 'Değişiklikler silinsin mi?';
+
+  @override
+  String get discardMessage => 'Girdiğin bilgiler kaydedilmeyecek.';
+
+  @override
+  String get buttonDiscard => 'Sil';
+
+  @override
+  String get buttonKeepEditing => 'Düzenlemeye devam et';
 }
