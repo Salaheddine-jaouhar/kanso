@@ -995,5 +995,110 @@
   "nameTaken": "A category with this name already exists.",
   "@nameTaken": {
     "description": "[DERIVED] S49 unique names."
+  },
+  "screenRecurring": "Recurring",
+  "fixedBillsOverline": "Fixed bills · {month}",
+  "@fixedBillsOverline": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "upcomingAmount": "{amount} upcoming",
+  "@upcomingAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cardUpcoming": "Upcoming",
+  "cardPaid": "Paid",
+  "billsCount": "{count, plural, =1{1 bill} other{{count} bills}}",
+  "@billsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurringSub": "{repeat} · {date}",
+  "@recurringSub": {
+    "placeholders": {
+      "repeat": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statusPaid": "Paid",
+  "statusSkipped": "Skipped",
+  "@statusSkipped": {
+    "description": "[DERIVED] skipped occurrence in the Paid card."
+  },
+  "overdueDays": "{days, plural, =1{1 day late} other{{days} days late}}",
+  "@overdueDays": {
+    "description": "[DERIVED] an upcoming bill whose day has passed.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "addRecurring": "Add recurring payment",
+  "markAsPaidTitle": "Mark {name} as paid",
+  "@markAsPaidTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dueOn": "Due {date} · {repeat}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "repeat": {
+        "type": "String"
+      }
+    }
+  },
+  "paidFrom": "Paid from",
+  "todayDate": "Today, {date}",
+  "@todayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "markPaidNote": "If the amount changed, edit it. Nothing extra is counted against your budget.",
+  "editRecurringLink": "Edit recurring payment",
+  "screenNewRecurring": "New recurring",
+  "screenEditRecurring": "Edit recurring",
+  "fieldAmount": "Amount",
+  "fieldRepeats": "Repeats",
+  "dayOfTheMonth": "Day of the month",
+  "fieldWeekday": "Day of the week",
+  "@fieldWeekday": {
+    "description": "[DERIVED] weekly recurring."
+  },
+  "fieldMonthOfYear": "Month",
+  "@fieldMonthOfYear": {
+    "description": "[DERIVED] yearly recurring."
+  },
+  "remindMe": "Remind me",
+  "remindMeSub": "The day before it is due",
+  "recurringNote": "It counts against your budget from the start of the month. When you pay it, we match it so nothing is counted twice.",
+  "buttonSaveRecurring": "Save recurring payment",
+  "buttonDeleteRecurring": "Delete recurring payment",
+  "deleteRecurringPaymentMessage": "Payments already made stay in Activity. Upcoming dates are removed. This can't be undone.",
+  "@deleteRecurringPaymentMessage": {
+    "description": "[DERIVED] S52 delete."
   }
 }

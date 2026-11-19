@@ -2172,6 +2172,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A category with this name already exists.'**
   String get nameTaken;
+
+  /// No description provided for @screenRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get screenRecurring;
+
+  /// No description provided for @fixedBillsOverline.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed bills · {month}'**
+  String fixedBillsOverline(String month);
+
+  /// No description provided for @upcomingAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} upcoming'**
+  String upcomingAmount(String amount);
+
+  /// No description provided for @cardUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get cardUpcoming;
+
+  /// No description provided for @cardPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get cardPaid;
+
+  /// No description provided for @billsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 bill} other{{count} bills}}'**
+  String billsCount(int count);
+
+  /// No description provided for @recurringSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{repeat} · {date}'**
+  String recurringSub(String repeat, String date);
+
+  /// No description provided for @statusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get statusPaid;
+
+  /// [DERIVED] skipped occurrence in the Paid card.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get statusSkipped;
+
+  /// [DERIVED] an upcoming bill whose day has passed.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day late} other{{days} days late}}'**
+  String overdueDays(int days);
+
+  /// No description provided for @addRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Add recurring payment'**
+  String get addRecurring;
+
+  /// No description provided for @markAsPaidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {name} as paid'**
+  String markAsPaidTitle(String name);
+
+  /// No description provided for @dueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date} · {repeat}'**
+  String dueOn(String date, String repeat);
+
+  /// No description provided for @paidFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from'**
+  String get paidFrom;
+
+  /// No description provided for @todayDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {date}'**
+  String todayDate(String date);
+
+  /// No description provided for @markPaidNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If the amount changed, edit it. Nothing extra is counted against your budget.'**
+  String get markPaidNote;
+
+  /// No description provided for @editRecurringLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit recurring payment'**
+  String get editRecurringLink;
+
+  /// No description provided for @screenNewRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'New recurring'**
+  String get screenNewRecurring;
+
+  /// No description provided for @screenEditRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit recurring'**
+  String get screenEditRecurring;
+
+  /// No description provided for @fieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get fieldAmount;
+
+  /// No description provided for @fieldRepeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get fieldRepeats;
+
+  /// No description provided for @dayOfTheMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the month'**
+  String get dayOfTheMonth;
+
+  /// [DERIVED] weekly recurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the week'**
+  String get fieldWeekday;
+
+  /// [DERIVED] yearly recurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get fieldMonthOfYear;
+
+  /// No description provided for @remindMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get remindMe;
+
+  /// No description provided for @remindMeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The day before it is due'**
+  String get remindMeSub;
+
+  /// No description provided for @recurringNote.
+  ///
+  /// In en, this message translates to:
+  /// **'It counts against your budget from the start of the month. When you pay it, we match it so nothing is counted twice.'**
+  String get recurringNote;
+
+  /// No description provided for @buttonSaveRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Save recurring payment'**
+  String get buttonSaveRecurring;
+
+  /// No description provided for @buttonDeleteRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recurring payment'**
+  String get buttonDeleteRecurring;
+
+  /// [DERIVED] S52 delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments already made stay in Activity. Upcoming dates are removed. This can\'t be undone.'**
+  String get deleteRecurringPaymentMessage;
 }
 
 class _AppLocalizationsDelegate

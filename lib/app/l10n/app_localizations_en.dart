@@ -1310,4 +1310,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nameTaken => 'A category with this name already exists.';
+
+  @override
+  String get screenRecurring => 'Recurring';
+
+  @override
+  String fixedBillsOverline(String month) {
+    return 'Fixed bills · $month';
+  }
+
+  @override
+  String upcomingAmount(String amount) {
+    return '$amount upcoming';
+  }
+
+  @override
+  String get cardUpcoming => 'Upcoming';
+
+  @override
+  String get cardPaid => 'Paid';
+
+  @override
+  String billsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills',
+      one: '1 bill',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recurringSub(String repeat, String date) {
+    return '$repeat · $date';
+  }
+
+  @override
+  String get statusPaid => 'Paid';
+
+  @override
+  String get statusSkipped => 'Skipped';
+
+  @override
+  String overdueDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addRecurring => 'Add recurring payment';
+
+  @override
+  String markAsPaidTitle(String name) {
+    return 'Mark $name as paid';
+  }
+
+  @override
+  String dueOn(String date, String repeat) {
+    return 'Due $date · $repeat';
+  }
+
+  @override
+  String get paidFrom => 'Paid from';
+
+  @override
+  String todayDate(String date) {
+    return 'Today, $date';
+  }
+
+  @override
+  String get markPaidNote =>
+      'If the amount changed, edit it. Nothing extra is counted against your budget.';
+
+  @override
+  String get editRecurringLink => 'Edit recurring payment';
+
+  @override
+  String get screenNewRecurring => 'New recurring';
+
+  @override
+  String get screenEditRecurring => 'Edit recurring';
+
+  @override
+  String get fieldAmount => 'Amount';
+
+  @override
+  String get fieldRepeats => 'Repeats';
+
+  @override
+  String get dayOfTheMonth => 'Day of the month';
+
+  @override
+  String get fieldWeekday => 'Day of the week';
+
+  @override
+  String get fieldMonthOfYear => 'Month';
+
+  @override
+  String get remindMe => 'Remind me';
+
+  @override
+  String get remindMeSub => 'The day before it is due';
+
+  @override
+  String get recurringNote =>
+      'It counts against your budget from the start of the month. When you pay it, we match it so nothing is counted twice.';
+
+  @override
+  String get buttonSaveRecurring => 'Save recurring payment';
+
+  @override
+  String get buttonDeleteRecurring => 'Delete recurring payment';
+
+  @override
+  String get deleteRecurringPaymentMessage =>
+      'Payments already made stay in Activity. Upcoming dates are removed. This can\'t be undone.';
 }

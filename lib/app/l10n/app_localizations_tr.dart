@@ -1255,4 +1255,113 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get nameTaken => 'Bu adda bir kategori zaten var.';
+
+  @override
+  String get screenRecurring => 'Düzenli ödemeler';
+
+  @override
+  String fixedBillsOverline(String month) {
+    return 'Sabit giderler · $month';
+  }
+
+  @override
+  String upcomingAmount(String amount) {
+    return '$amount yaklaşan';
+  }
+
+  @override
+  String get cardUpcoming => 'Yaklaşan';
+
+  @override
+  String get cardPaid => 'Ödenen';
+
+  @override
+  String billsCount(int count) {
+    return '$count fatura';
+  }
+
+  @override
+  String recurringSub(String repeat, String date) {
+    return '$repeat · $date';
+  }
+
+  @override
+  String get statusPaid => 'Ödendi';
+
+  @override
+  String get statusSkipped => 'Atlandı';
+
+  @override
+  String overdueDays(int days) {
+    return '$days gün gecikti';
+  }
+
+  @override
+  String get addRecurring => 'Düzenli ödeme ekle';
+
+  @override
+  String markAsPaidTitle(String name) {
+    return '$name ödendi olarak işaretle';
+  }
+
+  @override
+  String dueOn(String date, String repeat) {
+    return 'Son gün $date · $repeat';
+  }
+
+  @override
+  String get paidFrom => 'Ödeme hesabı';
+
+  @override
+  String todayDate(String date) {
+    return 'Bugün, $date';
+  }
+
+  @override
+  String get markPaidNote =>
+      'Tutar değiştiyse düzenle. Bütçenden fazladan bir şey düşülmez.';
+
+  @override
+  String get editRecurringLink => 'Düzenli ödemeyi düzenle';
+
+  @override
+  String get screenNewRecurring => 'Yeni düzenli ödeme';
+
+  @override
+  String get screenEditRecurring => 'Düzenli ödemeyi düzenle';
+
+  @override
+  String get fieldAmount => 'Tutar';
+
+  @override
+  String get fieldRepeats => 'Tekrar';
+
+  @override
+  String get dayOfTheMonth => 'Ayın günü';
+
+  @override
+  String get fieldWeekday => 'Haftanın günü';
+
+  @override
+  String get fieldMonthOfYear => 'Ay';
+
+  @override
+  String get remindMe => 'Bana hatırlat';
+
+  @override
+  String get remindMeSub => 'Son günden bir gün önce';
+
+  @override
+  String get recurringNote =>
+      'Ayın başından itibaren bütçenden düşülür. Ödediğinde eşleştiririz, böylece hiçbir şey iki kez sayılmaz.';
+
+  @override
+  String get buttonSaveRecurring => 'Düzenli ödemeyi kaydet';
+
+  @override
+  String get buttonDeleteRecurring => 'Düzenli ödemeyi sil';
+
+  @override
+  String get deleteRecurringPaymentMessage =>
+      'Yapılmış ödemeler Hareketler\'de kalır. Yaklaşan tarihler kaldırılır. Bu işlem geri alınamaz.';
 }

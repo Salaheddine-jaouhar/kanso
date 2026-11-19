@@ -23,6 +23,8 @@ import '../../features/onboarding/screens/setup_budget_screen.dart';
 import '../../features/onboarding/screens/splash_screen.dart';
 import '../../features/onboarding/screens/welcome_screen.dart';
 import '../../features/placeholder/placeholder_screen.dart';
+import '../../features/recurring/recurring_form_screen.dart';
+import '../../features/recurring/recurring_screen.dart';
 import '../../features/settings/settings_placeholder_screen.dart';
 import '../../features/transaction/transaction_detail_screen.dart';
 import 'app_routes.dart';
@@ -42,9 +44,6 @@ const List<(String, String)> _placeholderRoutes = [
   (AppRoutes.scanReading, 'S21'),
   (AppRoutes.scanReview, 'S23 / S24'),
   (AppRoutes.scanFailed, 'S22'),
-  (AppRoutes.recurring, 'S50'),
-  (AppRoutes.recurringNew, 'S51'),
-  ('/recurring/:id', 'S52'),
   (AppRoutes.goals, 'S54 / S55'),
   (AppRoutes.goalNew, 'S57'),
   ('/goals/:id', 'S56'),
@@ -209,6 +208,26 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => KansoPage(
           context: context,
           child: CategoryFormScreen(editId: state.pathParameters['id']),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.recurring,
+        pageBuilder: (context, state) =>
+            KansoPage(context: context, child: const RecurringScreen()),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.recurringNew,
+        pageBuilder: (context, state) =>
+            KansoPage(context: context, child: const RecurringFormScreen()),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/recurring/:id',
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: RecurringFormScreen(editId: state.pathParameters['id']),
         ),
       ),
       GoRoute(

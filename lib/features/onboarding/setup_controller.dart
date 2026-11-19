@@ -190,11 +190,11 @@ class SetupController extends Notifier<SetupDraft> {
   }
 
   /// S05 Finish setup: each selected bill becomes a monthly recurring
-  /// payment, paid from Main bank [DERIVED default], starting today, with
-  /// its due date in the current period.
+  /// payment, paid from Main bank [DERIVED default], counting from the
+  /// start of the current period ("It counts against your budget from the
+  /// start of the month", NewRecurring board).
   Future<void> saveBills() async {
     final db = ref.read(databaseProvider);
-    final today = dateOnly(ref.read(clockProvider).now());
     await db.transaction(() async {
       final repo = RecurringRepository(db);
       final period = (await PeriodsRepository(db).getAll()).last;
@@ -207,7 +207,7 @@ class SetupController extends Notifier<SetupDraft> {
           dayOfMonth: b.day,
           categoryId: b.categoryId,
           paidFromAccountId: Account.mainId,
-          startDate: today,
+          startDate: period.range.start,
         );
         await repo.add(r);
         await repo.addMissingOccurrences(

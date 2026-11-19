@@ -17,6 +17,8 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/kanso_buttons.dart';
 import '../../../core/widgets/list_row.dart';
 import '../../budget/widgets/limit_rows.dart';
+import '../../recurring/mark_paid_sheet.dart';
+import '../../shared/recurring_icon.dart';
 import '../../shared/transaction_row.dart';
 import '../dashboard_providers.dart';
 
@@ -29,9 +31,13 @@ class DashboardCard extends StatelessWidget {
     this.sub,
     this.link,
     this.onLink,
+    this.count,
   });
 
   final String title;
+
+  /// Muted text on the right of the title ("4 bills") [DESIGN: Recurring].
+  final String? count;
   final String? sub;
   final String? link;
   final VoidCallback? onLink;
@@ -58,6 +64,11 @@ class DashboardCard extends StatelessWidget {
                 ),
               ),
               if (link != null) KansoLink(label: link!, onPressed: onLink),
+              if (count != null)
+                Text(
+                  count!,
+                  style: KansoTypography.sub.copyWith(color: c.textSecondary),
+                ),
             ],
           ),
           if (sub != null) ...[
@@ -104,29 +115,16 @@ class ComingUpCard extends StatelessWidget {
             subtitle: date.format(item.occurrence.dueDate),
             showDivider: i > 0,
             leading: CategoryIcon(
-              icon: _recurringIcon(item),
+              icon: recurringIconOf(item.recurring, view.data),
               style: CategoryIconStyle.neutral,
             ),
             trailing: RowValue(_money(item.occurrence.plannedAmount, hidden)),
-            // S53 Mark as paid comes with Recurring in Milestone 7.
-            onTap: () => context.push(AppRoutes.recurring),
+            // INTERACTIONS §2: Coming up row → S53 Mark as paid.
+            onTap: () =>
+                showMarkPaidSheet(context, item.recurring, item.occurrence),
           ),
       ],
     );
-  }
-
-  /// A debt installment shows the debt's icon (bank); otherwise the
-  /// category's icon.
-  KansoIconData _recurringIcon(ComingUpItem item) {
-    final data = view.data;
-    final debtIcon = data.debts
-        .where((d) => d.id == item.recurring.debtId)
-        .firstOrNull
-        ?.icon;
-    final category =
-        data.categoriesById[data.mainCategoryOf(item.recurring.categoryId)];
-    return KansoIcons.byName[debtIcon ?? category?.icon ?? ''] ??
-        KansoIcons.receipt;
   }
 }
 

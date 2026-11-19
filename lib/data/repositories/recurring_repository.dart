@@ -33,6 +33,30 @@ class RecurringRepository {
       .into(_db.recurringPayments)
       .insert(recurringCompanion(recurring, _db.nowUtc()));
 
+  /// S52 save: name, amount, schedule, category, account, remind.
+  Future<void> update(Recurring r) =>
+      (_db.update(
+        _db.recurringPayments,
+      )..where((x) => x.id.equals(r.id))).write(
+        recurringCompanion(
+          r,
+          _db.nowUtc(),
+        ).copyWith(createdAt: const Value.absent()),
+      );
+
+  /// After an edit, the not-yet-paid dates are made again from the new
+  /// schedule (DATA_MODEL §2.8: "only upcoming ones are regenerated").
+  Future<void> replaceUpcoming(String recurringId, List<Occurrence> fresh) =>
+      _db.transaction(() async {
+        await (_db.delete(_db.recurringOccurrences)..where(
+              (o) =>
+                  o.recurringId.equals(recurringId) &
+                  o.status.equalsValue(OccurrenceStatus.upcoming),
+            ))
+            .go();
+        await addMissingOccurrences(fresh);
+      });
+
   /// Adds occurrences that do not exist yet. One already there (same
   /// payment, same day) is left exactly as it is — paid stays paid — so
   /// this can run at every app start without making copies.
