@@ -73,8 +73,10 @@ abstract final class MoneyInput {
   /// (₺99.999.999), then optionally "," or "." and up to 2 decimals.
   static bool isValidTyping(String text) => _typing.hasMatch(text);
 
-  /// What the amount card shows for [text]: "₺28.000", "₺642,8", "₺0".
+  /// What the amount card shows for [text]: "₺28.000", "₺642,8", and
+  /// "₺0,00" before anything is typed [DESIGN: AddTransaction].
   static String displayTyping(String text) {
+    if (text.isEmpty) return MoneyFormat.full(Money.zero);
     final parts = text.split(RegExp('[.,]'));
     final whole = parts.first.isEmpty ? 0 : int.parse(parts.first);
     final base = MoneyFormat.whole(Money.lira(whole));

@@ -136,7 +136,7 @@ void main() {
     });
 
     test('shows grouped Turkish money while typing', () {
-      expect(MoneyInput.displayTyping(''), '₺0');
+      expect(MoneyInput.displayTyping(''), '₺0,00');
       expect(MoneyInput.displayTyping('28000'), '₺28.000');
       expect(MoneyInput.displayTyping('642,8'), '₺642,8');
       expect(MoneyInput.displayTyping('642.'), '₺642,');
