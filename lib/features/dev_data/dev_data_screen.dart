@@ -210,7 +210,7 @@ class _DevDataScreenState extends ConsumerState<DevDataScreen> {
                   for (final (i, r) in list.indexed)
                     ListRow(
                       title: r.label,
-                      showDivider: i < list.length - 1,
+                      showDivider: i > 0,
                       trailing: RowValue(
                         '${r.actual} ${r.ok ? '✓' : '✗'}',
                         tone: r.ok

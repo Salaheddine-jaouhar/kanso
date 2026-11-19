@@ -95,7 +95,7 @@ class PlaceholderScreen extends StatelessWidget {
                         title: link.label ?? link.location,
                         subtitle: link.screenId,
                         chevron: true,
-                        showDivider: i < links.length - 1,
+                        showDivider: i > 0,
                         onTap: () => context.push(link.location),
                       ),
                   ],

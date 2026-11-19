@@ -98,7 +98,7 @@ class _SetupBillsScreenState extends ConsumerState<SetupBillsScreen> {
                           l10n.dayOrdinalOf(bill.day!),
                         )
                       : l10n.setAmount,
-                  showDivider: i < bills.length - 1,
+                  showDivider: i > 0,
                   trailing: _SelectCircle(
                     selected: bill.selected,
                     label: bill.selected

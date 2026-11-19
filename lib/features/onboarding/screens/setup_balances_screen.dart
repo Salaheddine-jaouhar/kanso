@@ -114,7 +114,7 @@ class _SetupBalancesScreenState extends ConsumerState<SetupBalancesScreen> {
                       style: CategoryIconStyle.neutral,
                     ),
                     title: account.name,
-                    showDivider: i < _accountIds.length - 1,
+                    showDivider: i > 0,
                     trailing: draft.balances[id] == null
                         ? RowValue(l10n.setAmount, tone: RowValueTone.muted)
                         : RowValue(MoneyFormat.full(draft.balances[id]!)),
