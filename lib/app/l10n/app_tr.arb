@@ -523,5 +523,6 @@
   "receiptExtra": "Fazla",
   "buttonAddMissingItem": "Eksik ürünü ekle",
   "buttonUseItemsTotal": "Ürün toplamını kullan",
-  "toastSavedItemsTotal": "Ürünlerin toplamı kaydedildi: {amount}"
+  "toastSavedItemsTotal": "Ürünlerin toplamı kaydedildi: {amount}",
+  "useDemoReceipt": "Demo fişini kullan"
 }

@@ -74,74 +74,87 @@ void main() {
   );
 
   Future<void> shutter(WidgetTester tester) async {
-    await tester.tap(find.bySemanticsLabel('Take photo'));
+    await tester.tap(find.text('Use demo receipt'));
     await TestApp.settle(tester, rounds: 60);
   }
 
-  testWidgets('demo: shutter → reading → designed review → save with a '
-      'remembered category', (tester) async {
-    final app = await openDemoScan(tester);
-    expect(find.byType(ScanCameraScreen), findsOneWidget);
-    expect(find.text('Fit the whole receipt inside the frame'), findsOneWidget);
-
-    await tester.tap(find.bySemanticsLabel('Take photo'));
-    await TestApp.settle(tester, rounds: 3);
-    expect(find.text('Reading your receipt'), findsOneWidget);
-    expect(find.text('Photo captured'), findsOneWidget);
-    await TestApp.settle(tester, rounds: 60);
-
-    expect(find.byType(ReviewReceiptScreen), findsOneWidget);
-    expect(inReview('Migros'), findsOneWidget);
-    expect(inReview('16 Nov 2026 · 18:42'), findsOneWidget);
-    expect(find.textContaining('5 found', findRichText: true), findsOneWidget);
-    expect(
-      inReview(
-        '1 item needs your eye. We couldn\'t read it clearly, so nothing '
-        'has been guessed for it.',
-      ),
-      findsOneWidget,
-    );
-    expect(inReview('“KRM 250”'), findsOneWidget);
-    expect(inReview('Please check'), findsOneWidget);
-    expect(inReview('Sure'), findsNWidgets(3));
-    expect(inReview('Totals match'), findsOneWidget);
-    expect(inReview('₺642,80'), findsOneWidget);
-
-    await TestApp.tap(tester, inReview('Choose a category'));
-    expect(find.text('Choose category'), findsOneWidget);
-    expect(find.text('“KRM 250” · ₺360,00'), findsOneWidget);
-    expect(
-      find.text('Use this category for “KRM 250” next time'),
-      findsOneWidget,
-    );
-    await TestApp.tap(tester, find.text('Personal care').last);
-    await TestApp.tap(tester, find.text('Apply'));
-    expect(inReview('Needs you'), findsNothing);
-
-    final before = await _remaining(app, tester);
-    await TestApp.tap(tester, find.text('Confirm & Save'));
-    expect(find.byType(ReviewReceiptScreen), findsNothing);
-    expect(find.byType(ScanCameraScreen), findsNothing);
-    expect(find.byType(DashboardScreen), findsOneWidget);
-
-    await tester.runAsync(() async {
-      final db = app.databases[AppMode.demo]!;
-      final data = await BudgetDataRepository(db).load();
-      final t = data.transactions.lastWhere(
-        (t) => t.title == 'Migros' && t.items.length == 5,
+  testWidgets(
+    'demo: Use demo receipt → reading → designed review → save with a '
+    'remembered category',
+    (tester) async {
+      final app = await openDemoScan(tester);
+      expect(find.byType(ScanCameraScreen), findsOneWidget);
+      expect(
+        find.text('Fit the whole receipt inside the frame'),
+        findsOneWidget,
       );
-      expect(t.amount, const Money(64280));
-      expect(t.kind, TxnKind.expense);
-      expect(t.fromAccountId, 'main');
-      expect(t.items.last.categoryId, 'personal_care');
-      final receipt = await TransactionsRepository(db).receiptOf(t.id);
-      expect(receipt!.printedTotal, const Money(64280));
-      expect(receipt.savedItemsTotal, isFalse);
-      expect(receipt.imagePath, isNull); // the demo receipt has no photo
-      expect((await RulesRepository(db).getAll())['krm 250'], 'personal_care');
-    });
-    expect(await _remaining(app, tester), before - const Money(64280));
-  });
+      expect(find.text('Use demo receipt'), findsOneWidget);
+
+      await tester.tap(find.text('Use demo receipt'));
+      await TestApp.settle(tester, rounds: 3);
+      expect(find.text('Reading your receipt'), findsOneWidget);
+      expect(find.text('Photo captured'), findsOneWidget);
+      await TestApp.settle(tester, rounds: 60);
+
+      expect(find.byType(ReviewReceiptScreen), findsOneWidget);
+      expect(inReview('Migros'), findsOneWidget);
+      expect(inReview('16 Nov 2026 · 18:42'), findsOneWidget);
+      expect(
+        find.textContaining('5 found', findRichText: true),
+        findsOneWidget,
+      );
+      expect(
+        inReview(
+          '1 item needs your eye. We couldn\'t read it clearly, so nothing '
+          'has been guessed for it.',
+        ),
+        findsOneWidget,
+      );
+      expect(inReview('“KRM 250”'), findsOneWidget);
+      expect(inReview('Please check'), findsOneWidget);
+      expect(inReview('Sure'), findsNWidgets(3));
+      expect(inReview('Totals match'), findsOneWidget);
+      expect(inReview('₺642,80'), findsOneWidget);
+
+      await TestApp.tap(tester, inReview('Choose a category'));
+      expect(find.text('Choose category'), findsOneWidget);
+      expect(find.text('“KRM 250” · ₺360,00'), findsOneWidget);
+      expect(
+        find.text('Use this category for “KRM 250” next time'),
+        findsOneWidget,
+      );
+      await TestApp.tap(tester, find.text('Personal care').last);
+      await TestApp.tap(tester, find.text('Apply'));
+      expect(inReview('Needs you'), findsNothing);
+
+      final before = await _remaining(app, tester);
+      await TestApp.tap(tester, find.text('Confirm & Save'));
+      expect(find.byType(ReviewReceiptScreen), findsNothing);
+      expect(find.byType(ScanCameraScreen), findsNothing);
+      expect(find.byType(DashboardScreen), findsOneWidget);
+
+      await tester.runAsync(() async {
+        final db = app.databases[AppMode.demo]!;
+        final data = await BudgetDataRepository(db).load();
+        final t = data.transactions.lastWhere(
+          (t) => t.title == 'Migros' && t.items.length == 5,
+        );
+        expect(t.amount, const Money(64280));
+        expect(t.kind, TxnKind.expense);
+        expect(t.fromAccountId, 'main');
+        expect(t.items.last.categoryId, 'personal_care');
+        final receipt = await TransactionsRepository(db).receiptOf(t.id);
+        expect(receipt!.printedTotal, const Money(64280));
+        expect(receipt.savedItemsTotal, isFalse);
+        expect(receipt.imagePath, isNull); // the demo receipt has no photo
+        expect(
+          (await RulesRepository(db).getAll())['krm 250'],
+          'personal_care',
+        );
+      });
+      expect(await _remaining(app, tester), before - const Money(64280));
+    },
+  );
 
   testWidgets('mismatch: delete a line → Missing; add it back → match; '
       'saving a mismatch saves the items total with a toast (DEC-F)', (
@@ -243,6 +256,8 @@ TOPLAM  *102,50
     expect(find.byType(ScanFailedScreen), findsOneWidget);
     expect(find.text('We couldn\'t read this one'), findsOneWidget);
     expect(find.text('For a better scan'), findsOneWidget);
+    // The user's photo is shown sharp (M8-SHARP).
+    expect(find.byType(ImageFiltered), findsNothing);
 
     await TestApp.tap(tester, find.text('Retake Photo'));
     expect(find.byType(ScanCameraScreen), findsOneWidget);
@@ -259,7 +274,7 @@ TOPLAM  *102,50
     tester,
   ) async {
     await openDemoScan(tester);
-    await tester.tap(find.bySemanticsLabel('Take photo'));
+    await tester.tap(find.text('Use demo receipt'));
     await TestApp.settle(tester, rounds: 3);
     await TestApp.tap(tester, find.text('Cancel'));
     await TestApp.settle(tester, rounds: 40);
@@ -334,7 +349,7 @@ TOPLAM  *102,50
     expect(find.text('Galeri'), findsOneWidget);
     expect(find.text('Elle gir'), findsOneWidget);
 
-    await tester.tap(find.bySemanticsLabel('Fotoğraf çek'));
+    await tester.tap(find.text('Demo fişini kullan'));
     await TestApp.settle(tester, rounds: 3);
     expect(find.text('Fişiniz okunuyor'), findsOneWidget);
     await TestApp.settle(tester, rounds: 60);

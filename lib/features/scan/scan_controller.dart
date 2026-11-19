@@ -377,7 +377,7 @@ final scanControllerProvider = NotifierProvider<ScanController, ScanState>(
   ScanController.new,
 );
 
-/// True in demo mode: the shutter uses the demo receipt (O-26).
+/// True in demo mode: the camera shows "Use demo receipt" (O-26).
 final scanUsesDemoReceiptProvider = Provider<bool>(
   (ref) => ref.watch(appModeProvider) == AppMode.demo,
 );

@@ -52,7 +52,7 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    if (!_demo) unawaited(_openCamera());
+    unawaited(_openCamera());
   }
 
   /// Reading, Not read and Review cover this page: the camera is released
@@ -67,7 +67,7 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
     _onTop = onTop;
     if (onTop) {
       _busy = false;
-      if (!_demo) unawaited(_openCamera());
+      unawaited(_openCamera());
     } else {
       // After this frame: closing calls setState.
       unawaited(Future<void>.microtask(_closeCamera));
@@ -85,7 +85,6 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
   /// opened again when it comes back (camera plugin guidance).
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (_demo) return;
     if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused) {
       unawaited(_closeCamera());
@@ -154,10 +153,6 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
   Future<void> _shutter() async {
     if (_busy) return;
     final scan = ref.read(scanControllerProvider.notifier);
-    if (_demo) {
-      scan.useDemoReceipt();
-      return _read();
-    }
     final c = _camera;
     if (c == null || !c.value.isInitialized) return;
     setState(() => _busy = true);
@@ -168,6 +163,14 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
       if (mounted) setState(() => _busy = false);
       return;
     }
+    await _read();
+  }
+
+  /// Demo only: "Use demo receipt" reads the designed receipt
+  /// (DATA_MODEL §4.6, O-26 changed 19 Nov 2026).
+  Future<void> _useDemoReceipt() async {
+    if (_busy) return;
+    ref.read(scanControllerProvider.notifier).useDemoReceipt();
     await _read();
   }
 
@@ -276,13 +279,26 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
                               aspectRatio:
                                   KansoScanSizes.frameWidth /
                                   KansoScanSizes.frameHeight,
-                              child: _Frame(color: s.bracket, showPaper: _demo),
+                              child: _Frame(
+                                color: s.bracket,
+                                // The drawn receipt only when the demo has
+                                // no live camera to show.
+                                showPaper: _demo && !live,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
                     _HintPill(text: l10n.scanHint, colors: ui),
+                    if (_demo) ...[
+                      const SizedBox(height: KansoSpacing.m),
+                      _DemoReceiptButton(
+                        label: l10n.useDemoReceipt,
+                        colors: ui,
+                        onTap: _useDemoReceipt,
+                      ),
+                    ],
                     const SizedBox(height: KansoSpacing.sectionGap),
                     _BottomBar(
                       colors: s,
@@ -294,7 +310,7 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
                       onManual: () => context.pushReplacement(
                         '${AppRoutes.add}?type=expense',
                       ),
-                      onShutter: _demo || live ? _shutter : null,
+                      onShutter: live ? _shutter : null,
                     ),
                     const SizedBox(height: KansoSpacing.xl),
                   ],
@@ -541,4 +557,49 @@ class _BottomBar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Demo only: the visible "Use demo receipt" button (O-26). Styled like
+/// the hint pill, with the receipt icon [DERIVED: no board].
+class _DemoReceiptButton extends StatelessWidget {
+  const _DemoReceiptButton({
+    required this.label,
+    required this.colors,
+    required this.onTap,
+  });
+
+  final String label;
+  final KansoColors colors;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: onTap,
+    semanticLabel: label,
+    child: Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: KansoSpacing.xxl,
+        vertical: KansoSpacing.m,
+      ),
+      decoration: BoxDecoration(
+        color: colors.primary,
+        borderRadius: BorderRadius.circular(KansoScanSizes.hintRadius),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          KansoIcon(
+            KansoIcons.receipt,
+            size: KansoSizes.iconSmall,
+            color: colors.onPrimary,
+          ),
+          const SizedBox(width: KansoSpacing.sm),
+          Text(
+            label,
+            style: KansoTypography.link.copyWith(color: colors.onPrimary),
+          ),
+        ],
+      ),
+    ),
+  );
 }

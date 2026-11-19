@@ -1697,5 +1697,9 @@
         "type": "String"
       }
     }
+  },
+  "useDemoReceipt": "Use demo receipt",
+  "@useDemoReceipt": {
+    "description": "[O-26 changed 19 Nov 2026] Demo-only button on the camera screen: reads the designed demo receipt."
   }
 }

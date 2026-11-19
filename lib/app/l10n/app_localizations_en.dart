@@ -1990,4 +1990,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String toastSavedItemsTotal(String amount) {
     return 'Saved $amount, the items total';
   }
+
+  @override
+  String get useDemoReceipt => 'Use demo receipt';
 }

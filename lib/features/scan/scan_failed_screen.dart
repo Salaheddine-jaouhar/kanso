@@ -30,6 +30,7 @@ class ScanFailedScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.kanso.colors;
     final scan = ref.watch(scanControllerProvider);
+    final photo = scan.demo ? null : scan.photoPath;
     final tips = [
       (KansoIcons.sun, l10n.tipLight, l10n.tipLightSub),
       (KansoIcons.flatLay, l10n.tipFlat, l10n.tipFlatSub),
@@ -86,22 +87,33 @@ class ScanFailedScreen extends ConsumerWidget {
                   Positioned(
                     left: badgeOverlap / 2,
                     top: badgeOverlap / 2,
-                    child: Opacity(
-                      opacity: KansoScanSizes.failedOpacity,
-                      child: ImageFiltered(
-                        imageFilter: ImageFilter.blur(
-                          sigmaX: KansoScanSizes.failedBlur,
-                          sigmaY: KansoScanSizes.failedBlur,
-                        ),
-                        child: ReceiptPhoto(
-                          path: scan.demo ? null : scan.photoPath,
-                          width: KansoScanSizes.failedPaperWidth,
-                          height: KansoScanSizes.failedPaperHeight,
-                          radius: KansoScanSizes.paperRadius,
-                          lines: 8,
-                        ),
-                      ),
-                    ),
+                    // The user's own photo is shown sharp, as taken: a blur
+                    // would look as if Kanso spoiled it (Salaheddine,
+                    // 19 Nov 2026, M8-SHARP). Only the drawn stand-in
+                    // keeps the board's blur.
+                    child: photo != null
+                        ? ReceiptPhoto(
+                            path: photo,
+                            width: KansoScanSizes.failedPaperWidth,
+                            height: KansoScanSizes.failedPaperHeight,
+                            radius: KansoScanSizes.paperRadius,
+                          )
+                        : Opacity(
+                            opacity: KansoScanSizes.failedOpacity,
+                            child: ImageFiltered(
+                              imageFilter: ImageFilter.blur(
+                                sigmaX: KansoScanSizes.failedBlur,
+                                sigmaY: KansoScanSizes.failedBlur,
+                              ),
+                              child: const ReceiptPhoto(
+                                path: null,
+                                width: KansoScanSizes.failedPaperWidth,
+                                height: KansoScanSizes.failedPaperHeight,
+                                radius: KansoScanSizes.paperRadius,
+                                lines: 8,
+                              ),
+                            ),
+                          ),
                   ),
                   Positioned(
                     right: 0,

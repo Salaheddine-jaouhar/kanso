@@ -3246,6 +3246,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved {amount}, the items total'**
   String toastSavedItemsTotal(String amount);
+
+  /// [O-26 changed 19 Nov 2026] Demo-only button on the camera screen: reads the designed demo receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Use demo receipt'**
+  String get useDemoReceipt;
 }
 
 class _AppLocalizationsDelegate

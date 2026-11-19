@@ -48,6 +48,7 @@
 | M8-COPY | Approved derived wording of M8: "Add item" sheet title, "Extra", screen-reader labels (Flash, Take photo, Scan again, Edit name), the category keyword list. Turkish checked for natural wording: "Mağaza adını düzenle", "Sizi bekliyor" (Needs you), "Elle gir" (Manual), "Ürünlerin toplamı kaydedildi: {amount}", receipt warning "N ürün kontrolünüzü bekliyor. Net okuyamadığımız için tahminde bulunmadık." The parser knows TOPLAM, TOPKDV, KDV, GENEL TOPLAM, ÖDENECEK/KDV DAHİL TUTAR, NAKİT, KREDİ KARTI. (19 Nov 2026) | app_en/app_tr.arb, receipt_parser.dart |
 | M8-NOTOTAL | When the receipt's printed total cannot be read, Review shows "Total amount" with the items total (no "Totals match" claimed). (19 Nov 2026) | totals_card.dart |
 | M8-CAMERA | While the live camera is on, the camera screen uses the dark controls in both themes (readable over any scene). Without a live camera (demo, no permission) it follows the theme. (19 Nov 2026) | scan_camera_screen.dart |
+| M8-SHARP | "We couldn't read this one" shows the user's photo sharp (no blur, full opacity); only the drawn stand-in keeps the Failed board's blur. (19 Nov 2026) | scan_failed_screen.dart |
 
 ## 2. Essential open questions (blocking)
 
@@ -86,7 +87,7 @@
 | O-20 | "Start here" card | each row gets a check when done; card hides when all three are done | hide after the first transaction | S08 |
 | O-21 | About screen | includes quiet line "Made by Salaheddine" | leave out | S75 |
 | O-22 | Demo clock | demo time frozen at 16 Nov 2026 20:15 so every designed number appears | demo follows the real date (numbers would differ from the boards) | DATA_MODEL §4.2 |
-| O-26 | Demo receipt trigger | in demo mode the shutter uses the demo receipt | a visible "Use demo receipt" button | DATA_MODEL §4.6 |
+| O-26 | Demo receipt trigger | ~~in demo mode the shutter uses the demo receipt~~ **CHANGED 19 Nov 2026: the alternative** | a visible "Use demo receipt" button (TR "Demo fişini kullan"); the demo opens the real camera too | DATA_MODEL §4.6 |
 | O-32 | Editing a transaction | type (Expense/Income/Transfer) locked | allow changing type | S33 |
 | O-35 | Exit demo | confirmation sheet, then Welcome (or Home if real setup done) | — | INTERACTIONS §11 |
 

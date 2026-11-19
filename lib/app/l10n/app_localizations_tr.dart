@@ -1886,4 +1886,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String toastSavedItemsTotal(String amount) {
     return 'Ürünlerin toplamı kaydedildi: $amount';
   }
+
+  @override
+  String get useDemoReceipt => 'Demo fişini kullan';
 }
