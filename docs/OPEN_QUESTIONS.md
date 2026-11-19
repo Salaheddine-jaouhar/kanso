@@ -39,6 +39,7 @@
 | M2-INPUT | Typed amounts: one "." followed by 1–2 digits is a decimal point ("642.80" → ₺642,80), for keyboards without a comma; "1.234" stays ₺1.234. (19 Nov 2026) | money_input.dart |
 | M2-WALLET | Lending or paying a debt **from a wallet** lowers that wallet's budget, like moving money out of it. (19 Nov 2026) | FINANCIAL_LOGIC §8, wallet_math.dart |
 | M3-NAMES | Built-in account names and default categories are created in the phone's language when a database is first created (Turkish phone → "Ana banka", "Yemek", "Maaş"; any other language → English). They are not renamed if the language changes later. TR names are a draft. The demo keeps its dataset's names. (19 Nov 2026) | DATA_MODEL §2.2, app_tr.arb |
+| M3-STARTDAY | After "Month starts on" changes, the next period starts where the current one ends and ends on the new start day (e.g. 1 → 15: one short period 1–15 Dec, then 15th to 15th). (19 Nov 2026) | O-8, app_start_service.dart |
 
 ## 2. Essential open questions (blocking)
 
