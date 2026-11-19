@@ -941,5 +941,59 @@
   "@moneyMovedOut": {
     "description": "[DERIVED] wallet / goal history row for money moved out."
   },
-  "remainingInWallet": "Remaining in wallet"
+  "remainingInWallet": "Remaining in wallet",
+  "subcategoryCount": "{count, plural, =1{1 subcategory} other{{count} subcategories}}",
+  "@subcategoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "limitAmount": "limit {amount}",
+  "@limitAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "addSubcategory": "Add subcategory",
+  "reorderHint": "Hold and drag ⋮⋮ to reorder",
+  "addCategory": "Add category",
+  "screenEditCategory": "Edit category",
+  "screenNewCategory": "New category",
+  "belongsTo": "Belongs to",
+  "noneMainCategory": "None · main category",
+  "fieldMonthlyLimit": "Monthly limit",
+  "categoryNamePlaceholder": "Category name",
+  "fieldColor": "Color",
+  "buttonDeleteCategory": "Delete category",
+  "deleteCategoryNote": "Its transactions move to “Uncategorized”.",
+  "buttonCreateCategory": "Create category",
+  "deleteCategoryTitle": "Delete {name}?",
+  "@deleteCategoryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCategoryMessage": "Its transactions move to “Uncategorized”. This can't be undone.",
+  "@deleteCategoryMessage": {
+    "description": "[DERIVED] O-12."
+  },
+  "deleteCategoryWithSubs": "{count, plural, =1{Its subcategory is deleted too} other{Its {count} subcategories are deleted too}}, and all their transactions move to “Uncategorized”. This can't be undone.",
+  "@deleteCategoryWithSubs": {
+    "description": "[DERIVED] O-12.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nameTaken": "A category with this name already exists.",
+  "@nameTaken": {
+    "description": "[DERIVED] S49 unique names."
+  }
 }

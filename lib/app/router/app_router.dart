@@ -11,6 +11,8 @@ import '../../features/activity/activity_screen.dart';
 import '../../features/add_transaction/add_transaction_screen.dart';
 import '../../features/budget/budget_screen.dart';
 import '../../features/budget/edit_limits_screen.dart';
+import '../../features/categories/categories_screen.dart';
+import '../../features/categories/category_form_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/dev_data/dev_data_screen.dart';
 import '../../features/dev_gallery/component_gallery_screen.dart';
@@ -40,9 +42,6 @@ const List<(String, String)> _placeholderRoutes = [
   (AppRoutes.scanReading, 'S21'),
   (AppRoutes.scanReview, 'S23 / S24'),
   (AppRoutes.scanFailed, 'S22'),
-  (AppRoutes.categories, 'S47'),
-  (AppRoutes.categoryNew, 'S49'),
-  ('/categories/:id', 'S48'),
   (AppRoutes.recurring, 'S50'),
   (AppRoutes.recurringNew, 'S51'),
   ('/recurring/:id', 'S52'),
@@ -185,6 +184,31 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => KansoPage(
           context: context,
           child: WalletFormScreen(editId: state.pathParameters['id']),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.categories,
+        pageBuilder: (context, state) =>
+            KansoPage(context: context, child: const CategoriesScreen()),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.categoryNew,
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: CategoryFormScreen(
+            type: state.uri.queryParameters['type'],
+            parentId: state.uri.queryParameters['parent'],
+          ),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/categories/:id',
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: CategoryFormScreen(editId: state.pathParameters['id']),
         ),
       ),
       GoRoute(

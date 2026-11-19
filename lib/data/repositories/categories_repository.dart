@@ -41,6 +41,16 @@ class CategoriesRepository {
         ),
       );
 
+  /// Saves a new order (drag to reorder on S47): [ids] in their new order.
+  Future<void> reorder(List<String> ids) => _db.transaction(() async {
+    final now = _db.nowUtc();
+    for (final (i, id) in ids.indexed) {
+      await (_db.update(_db.categories)..where((c) => c.id.equals(id))).write(
+        CategoriesCompanion(sortOrder: Value(i), updatedAt: Value(now)),
+      );
+    }
+  });
+
   /// Deletes a category the way O-12 says: its subcategories go too, and
   /// all their transactions and receipt lines move to "Uncategorized".
   /// The rows stay (soft delete) so nothing in history breaks.

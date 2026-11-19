@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/kanso_spacing.dart';
@@ -100,6 +101,7 @@ class KansoTextField extends StatelessWidget {
     this.maxLength,
     this.keyboardType,
     this.textInputAction,
+    this.inputFormatters,
   });
 
   final String? label;
@@ -114,6 +116,9 @@ class KansoTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
 
+  /// Refuses keystrokes that would make the text invalid (amounts).
+  final List<TextInputFormatter>? inputFormatters;
+
   @override
   Widget build(BuildContext context) {
     final c = context.kanso.colors;
@@ -125,6 +130,7 @@ class KansoTextField extends StatelessWidget {
         maxLength: maxLength,
         keyboardType: keyboardType,
         textInputAction: textInputAction,
+        inputFormatters: inputFormatters,
         // Close the keyboard when tapping outside (INTERACTIONS.md §0).
         onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
         style: KansoTypography.bodyRegular.copyWith(color: c.textPrimary),

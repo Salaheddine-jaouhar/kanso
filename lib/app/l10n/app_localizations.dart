@@ -2058,6 +2058,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remaining in wallet'**
   String get remainingInWallet;
+
+  /// No description provided for @subcategoryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subcategory} other{{count} subcategories}}'**
+  String subcategoryCount(int count);
+
+  /// No description provided for @limitAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'limit {amount}'**
+  String limitAmount(String amount);
+
+  /// No description provided for @addSubcategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add subcategory'**
+  String get addSubcategory;
+
+  /// No description provided for @reorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold and drag ⋮⋮ to reorder'**
+  String get reorderHint;
+
+  /// No description provided for @addCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get addCategory;
+
+  /// No description provided for @screenEditCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit category'**
+  String get screenEditCategory;
+
+  /// No description provided for @screenNewCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'New category'**
+  String get screenNewCategory;
+
+  /// No description provided for @belongsTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Belongs to'**
+  String get belongsTo;
+
+  /// No description provided for @noneMainCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'None · main category'**
+  String get noneMainCategory;
+
+  /// No description provided for @fieldMonthlyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit'**
+  String get fieldMonthlyLimit;
+
+  /// No description provided for @categoryNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name'**
+  String get categoryNamePlaceholder;
+
+  /// No description provided for @fieldColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get fieldColor;
+
+  /// No description provided for @buttonDeleteCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete category'**
+  String get buttonDeleteCategory;
+
+  /// No description provided for @deleteCategoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Its transactions move to “Uncategorized”.'**
+  String get deleteCategoryNote;
+
+  /// No description provided for @buttonCreateCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Create category'**
+  String get buttonCreateCategory;
+
+  /// No description provided for @deleteCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteCategoryTitle(String name);
+
+  /// [DERIVED] O-12.
+  ///
+  /// In en, this message translates to:
+  /// **'Its transactions move to “Uncategorized”. This can\'t be undone.'**
+  String get deleteCategoryMessage;
+
+  /// [DERIVED] O-12.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Its subcategory is deleted too} other{Its {count} subcategories are deleted too}}, and all their transactions move to “Uncategorized”. This can\'t be undone.'**
+  String deleteCategoryWithSubs(int count);
+
+  /// [DERIVED] S49 unique names.
+  ///
+  /// In en, this message translates to:
+  /// **'A category with this name already exists.'**
+  String get nameTaken;
 }
 
 class _AppLocalizationsDelegate

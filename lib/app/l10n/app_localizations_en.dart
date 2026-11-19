@@ -1232,4 +1232,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remainingInWallet => 'Remaining in wallet';
+
+  @override
+  String subcategoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subcategories',
+      one: '1 subcategory',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String limitAmount(String amount) {
+    return 'limit $amount';
+  }
+
+  @override
+  String get addSubcategory => 'Add subcategory';
+
+  @override
+  String get reorderHint => 'Hold and drag ⋮⋮ to reorder';
+
+  @override
+  String get addCategory => 'Add category';
+
+  @override
+  String get screenEditCategory => 'Edit category';
+
+  @override
+  String get screenNewCategory => 'New category';
+
+  @override
+  String get belongsTo => 'Belongs to';
+
+  @override
+  String get noneMainCategory => 'None · main category';
+
+  @override
+  String get fieldMonthlyLimit => 'Monthly limit';
+
+  @override
+  String get categoryNamePlaceholder => 'Category name';
+
+  @override
+  String get fieldColor => 'Color';
+
+  @override
+  String get buttonDeleteCategory => 'Delete category';
+
+  @override
+  String get deleteCategoryNote => 'Its transactions move to “Uncategorized”.';
+
+  @override
+  String get buttonCreateCategory => 'Create category';
+
+  @override
+  String deleteCategoryTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteCategoryMessage =>
+      'Its transactions move to “Uncategorized”. This can\'t be undone.';
+
+  @override
+  String deleteCategoryWithSubs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count subcategories are deleted too',
+      one: 'Its subcategory is deleted too',
+    );
+    return '$_temp0, and all their transactions move to “Uncategorized”. This can\'t be undone.';
+  }
+
+  @override
+  String get nameTaken => 'A category with this name already exists.';
 }

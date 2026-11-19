@@ -1189,4 +1189,70 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get remainingInWallet => 'Cüzdanda kalan';
+
+  @override
+  String subcategoryCount(int count) {
+    return '$count alt kategori';
+  }
+
+  @override
+  String limitAmount(String amount) {
+    return 'limit $amount';
+  }
+
+  @override
+  String get addSubcategory => 'Alt kategori ekle';
+
+  @override
+  String get reorderHint => 'Sıralamak için ⋮⋮ simgesini basılı tutup sürükle';
+
+  @override
+  String get addCategory => 'Kategori ekle';
+
+  @override
+  String get screenEditCategory => 'Kategoriyi düzenle';
+
+  @override
+  String get screenNewCategory => 'Yeni kategori';
+
+  @override
+  String get belongsTo => 'Bağlı olduğu';
+
+  @override
+  String get noneMainCategory => 'Yok · ana kategori';
+
+  @override
+  String get fieldMonthlyLimit => 'Aylık limit';
+
+  @override
+  String get categoryNamePlaceholder => 'Kategori adı';
+
+  @override
+  String get fieldColor => 'Renk';
+
+  @override
+  String get buttonDeleteCategory => 'Kategoriyi sil';
+
+  @override
+  String get deleteCategoryNote => 'İşlemleri “Kategorisiz”e taşınır.';
+
+  @override
+  String get buttonCreateCategory => 'Kategori oluştur';
+
+  @override
+  String deleteCategoryTitle(String name) {
+    return '$name silinsin mi?';
+  }
+
+  @override
+  String get deleteCategoryMessage =>
+      'İşlemleri “Kategorisiz”e taşınır. Bu işlem geri alınamaz.';
+
+  @override
+  String deleteCategoryWithSubs(int count) {
+    return '$count alt kategorisi de silinir ve tüm işlemleri “Kategorisiz”e taşınır. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String get nameTaken => 'Bu adda bir kategori zaten var.';
 }

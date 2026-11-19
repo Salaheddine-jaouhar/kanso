@@ -66,6 +66,9 @@ class TestApp {
 
   /// Scrolls [f] into view, taps it and waits.
   static Future<void> tap(WidgetTester tester, Finder f) async {
+    // Like a person closing the keyboard before tapping a button.
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pump();
     await tester.ensureVisible(f);
     await tester.pump();
     await tester.tap(f);
