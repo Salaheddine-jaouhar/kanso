@@ -81,32 +81,28 @@ class SegmentedPills<T> extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(_containerPadding),
         decoration: BoxDecoration(
-          color: glass ? c.glassFill : c.segmentBg,
+          color: glass ? c.glassFill : null,
+          // Sunken look (CSS inset shadow): darker along the inside top,
+          // part of the rounded background so it follows the corners.
+          gradient: glass
+              ? null
+              : LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color.alphaBlend(c.segmentInset, c.segmentBg),
+                    c.segmentBg,
+                  ],
+                  stops: [
+                    0,
+                    _insetDepth / (_itemHeight + 2 * _containerPadding),
+                  ],
+                ),
           borderRadius: BorderRadius.circular(outerRadius),
           border: Border.all(color: glass ? c.glassBorder : c.segmentInset),
         ),
         child: Stack(
           children: [
-            // Sunken look: soft shadow along the inside top (CSS inset).
-            if (!glass)
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                height: _insetDepth,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        c.segmentInset,
-                        c.segmentInset.withValues(alpha: 0),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
             // The sliding selected pill.
             if (index >= 0)
               Positioned.fill(
