@@ -90,14 +90,13 @@ class FadingTabs extends StatelessWidget {
               ignoring: i != index,
               child: ExcludeSemantics(
                 excluding: i != index,
-                child: TickerMode(
-                  enabled: i == index,
-                  child: AnimatedOpacity(
-                    opacity: i == index ? 1 : 0,
-                    duration: motion.medium,
-                    curve: KansoMotion.standard,
-                    child: child,
-                  ),
+                // The fade itself must keep ticking while a tab fades out;
+                // only the page inside is paused when it is not shown.
+                child: AnimatedOpacity(
+                  opacity: i == index ? 1 : 0,
+                  duration: motion.medium,
+                  curve: KansoMotion.standard,
+                  child: TickerMode(enabled: i == index, child: child),
                 ),
               ),
             ),
