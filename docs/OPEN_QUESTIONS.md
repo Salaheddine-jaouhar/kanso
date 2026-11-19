@@ -49,6 +49,7 @@
 | M8-NOTOTAL | When the receipt's printed total cannot be read, Review shows "Total amount" with the items total (no "Totals match" claimed). (19 Nov 2026) | totals_card.dart |
 | M8-CAMERA | While the live camera is on, the camera screen uses the dark controls in both themes (readable over any scene). Without a live camera (demo, no permission) it follows the theme. (19 Nov 2026) | scan_camera_screen.dart |
 | M8-SHARP | "We couldn't read this one" shows the user's photo sharp (no blur, full opacity); only the drawn stand-in keeps the Failed board's blur. (19 Nov 2026) | scan_failed_screen.dart |
+| M8-FOCUS | Camera photo quality: keep Kanso's own camera screen (not the phone's camera app). Photos at full resolution; before each photo the camera focuses and meters exposure on the receipt (max 1.5 s); tapping the live picture sets that spot. Xiaomi's own photo processing stays out of reach, so quality is below the phone's camera app. (19 Nov 2026) | scan_camera_screen.dart |
 
 ## 2. Essential open questions (blocking)
 

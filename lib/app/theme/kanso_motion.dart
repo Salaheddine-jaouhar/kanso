@@ -51,6 +51,10 @@ class KansoMotion {
   /// shortened by "Remove animations".
   Duration get scanStepMinimum => const Duration(milliseconds: 400);
 
+  /// The camera focuses on the receipt before each photo; it gives up
+  /// after this long and takes the photo anyway. A waiting time.
+  Duration get cameraFocusTimeout => const Duration(milliseconds: 1500);
+
   /// One reading step for the demo receipt (≈ 3 s in all, DATA_MODEL §4.6).
   Duration get demoScanStep => const Duration(milliseconds: 750);
 

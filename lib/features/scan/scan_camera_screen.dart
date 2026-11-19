@@ -48,6 +48,10 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
   /// A camera is being opened (avoids opening two at once).
   bool _opening = false;
 
+  /// Where to focus, 0–1 across the preview: the centre, or the last
+  /// spot the user tapped on the live picture.
+  Offset _focusPoint = const Offset(.5, .5);
+
   @override
   void initState() {
     super.initState();
@@ -140,6 +144,32 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
     await c.dispose();
   }
 
+  /// Focuses and meters exposure on [point] (0–1 across the preview).
+  /// Waits until the lens is done, at most [KansoMotion.cameraFocusTimeout];
+  /// phones that can't do it simply skip it.
+  Future<void> _focus(CameraController c, Offset point) async {
+    final limit = context.motion.cameraFocusTimeout;
+    try {
+      await Future.wait([
+        if (c.value.focusPointSupported) c.setFocusPoint(point),
+        if (c.value.exposurePointSupported) c.setExposurePoint(point),
+      ]).timeout(limit);
+    } on Object {
+      // Not supported or too slow: the photo is still taken.
+    }
+  }
+
+  /// Tap on the live picture: focus there (and before the next photo).
+  void _tapToFocus(Offset local, Size preview) {
+    final c = _camera;
+    if (c == null || preview.isEmpty) return;
+    _focusPoint = Offset(
+      (local.dx / preview.width).clamp(0, 1),
+      (local.dy / preview.height).clamp(0, 1),
+    );
+    unawaited(_focus(c, _focusPoint));
+  }
+
   Future<void> _toggleTorch() async {
     final c = _camera;
     if (c == null) return;
@@ -159,6 +189,9 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
     if (c == null || !c.value.isInitialized) return;
     setState(() => _busy = true);
     try {
+      // Sharp text needs focus on the receipt itself, not "somewhere":
+      // focus and measure the light there first, then take the photo.
+      await _focus(c, _focusPoint);
       final photo = await c.takePicture();
       scan.usePhoto(photo.path);
     } on Object {
@@ -219,11 +252,25 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
                 child: ClipRect(
                   child: FittedBox(
                     fit: BoxFit.cover,
-                    child: SizedBox(
-                      // The preview size is landscape; the phone is upright.
-                      width: camera.value.previewSize?.height ?? 1,
-                      height: camera.value.previewSize?.width ?? 1,
-                      child: CameraPreview(camera),
+                    child: Builder(
+                      builder: (context) {
+                        // The preview size is landscape; the phone is
+                        // upright.
+                        final size = Size(
+                          camera.value.previewSize?.height ?? 1,
+                          camera.value.previewSize?.width ?? 1,
+                        );
+                        // Inside the FittedBox, tap positions arrive in
+                        // the preview's own coordinates.
+                        return GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTapUp: (d) => _tapToFocus(d.localPosition, size),
+                          child: SizedBox.fromSize(
+                            size: size,
+                            child: CameraPreview(camera),
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ),
@@ -281,11 +328,15 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
                               aspectRatio:
                                   KansoScanSizes.frameWidth /
                                   KansoScanSizes.frameHeight,
-                              child: _Frame(
-                                color: s.bracket,
-                                // The drawn receipt only when the demo has
-                                // no live camera to show.
-                                showPaper: _demo && !live,
+                              // Taps go through the frame to the live
+                              // picture (tap to focus).
+                              child: IgnorePointer(
+                                child: _Frame(
+                                  color: s.bracket,
+                                  // The drawn receipt only when the demo has
+                                  // no live camera to show.
+                                  showPaper: _demo && !live,
+                                ),
                               ),
                             ),
                           ),
