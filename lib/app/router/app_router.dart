@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/activity/activity_screen.dart';
 import '../../features/add_transaction/add_transaction_screen.dart';
+import '../../features/budget/budget_screen.dart';
+import '../../features/budget/edit_limits_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/dev_data/dev_data_screen.dart';
 import '../../features/dev_gallery/component_gallery_screen.dart';
@@ -34,7 +36,6 @@ const List<(String, String)> _placeholderRoutes = [
   (AppRoutes.scanReading, 'S21'),
   (AppRoutes.scanReview, 'S23 / S24'),
   (AppRoutes.scanFailed, 'S22'),
-  (AppRoutes.budgetLimits, 'S39'),
   (AppRoutes.accounts, 'S41'),
   ('/accounts/:id', 'S42'),
   (AppRoutes.walletNew, 'S43'),
@@ -143,7 +144,15 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          _tab(AppRoutes.budget, 'S34–S37', (l10n) => l10n.navBudget),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.budget,
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage(child: BudgetScreen()),
+              ),
+            ],
+          ),
           _tab(
             AppRoutes.more,
             'S40',
@@ -167,6 +176,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           );
         },
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.budgetLimits,
+        pageBuilder: (context, state) =>
+            KansoPage(context: context, child: const EditLimitsScreen()),
       ),
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,

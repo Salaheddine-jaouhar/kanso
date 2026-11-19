@@ -75,6 +75,9 @@ abstract final class KansoTypography {
   /// Card numbers (percent, debt left).
   static final amountCard = frauncesStyle(22, FontWeight.w700);
 
+  /// Donut centre amount (Budget board: Fraunces 32).
+  static final amountDonut = frauncesStyle(32, FontWeight.w700);
+
   /// Values inside hero chips.
   static final amountChip = frauncesStyle(17, FontWeight.w600);
 

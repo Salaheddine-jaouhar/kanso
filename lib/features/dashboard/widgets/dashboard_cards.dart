@@ -15,10 +15,8 @@ import '../../../core/money/money_format.dart';
 import '../../../core/widgets/category_icon.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/kanso_buttons.dart';
-import '../../../core/widgets/kanso_notes.dart';
 import '../../../core/widgets/list_row.dart';
-import '../../../core/widgets/progress_bar.dart';
-import '../../../domain/budget/budget_engine.dart';
+import '../../budget/widgets/limit_rows.dart';
 import '../../shared/transaction_row.dart';
 import '../dashboard_providers.dart';
 
@@ -149,7 +147,6 @@ class BudgetByCategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final brightness = context.kanso.brightness;
     if (view.isWalletView) {
       return DashboardCard(
         title: l10n.cardBudgetByCategory,
@@ -180,65 +177,8 @@ class BudgetByCategoryCard extends StatelessWidget {
       onLink: () => context.push(AppRoutes.budgetLimits),
       children: [
         for (final (i, row) in rows.indexed)
-          _LimitRow(
-            row: row,
-            hidden: hidden,
-            first: i == 0,
-            brightness: brightness,
-          ),
+          LimitRow(row: row, hidden: hidden, first: i == 0),
       ],
-    );
-  }
-}
-
-class _LimitRow extends StatelessWidget {
-  const _LimitRow({
-    required this.row,
-    required this.hidden,
-    required this.first,
-    required this.brightness,
-  });
-
-  final CategoryLimitRow row;
-  final bool hidden;
-  final bool first;
-  final Brightness brightness;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colour = KansoPalette.byKey(row.category.colorKey);
-    final state = row.state;
-    return ListRow(
-      showDivider: !first,
-      title: row.category.name,
-      titleBadge: state == LimitState.nearLimit
-          ? KansoBadge(text: l10n.badgeNearLimit)
-          : null,
-      leading: CategoryIcon(
-        icon: KansoIcons.byName[row.category.icon] ?? KansoIcons.otherDots,
-        color: colour,
-        size: BudgetByCategoryCard._icon,
-      ),
-      titleTrailing: RowValue(
-        hidden
-            ? MoneyFormat.hidden
-            : '${MoneyFormat.whole(row.spent)} / '
-                  '${MoneyFormat.whole(row.limit)}',
-        tone: switch (state) {
-          LimitState.nearLimit => RowValueTone.accent,
-          LimitState.overLimit => RowValueTone.danger,
-          LimitState.normal => RowValueTone.normal,
-        },
-      ),
-      subtitleWidget: Padding(
-        padding: const EdgeInsets.only(top: KansoSpacing.s),
-        child: KansoProgressBar(
-          value: row.barValue,
-          color: colour.on(brightness),
-        ),
-      ),
-      onTap: () => context.push(AppRoutes.categoryReport(row.category.id)),
     );
   }
 }

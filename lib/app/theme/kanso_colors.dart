@@ -398,3 +398,22 @@ class KansoLogoColors {
     divider: Color(0xFFD4A272),
   );
 }
+
+/// Donut chart surfaces (DESIGN_SYSTEM dark mapping: "Donut track /
+/// inner disc").
+class KansoDonutColors {
+  const KansoDonutColors({required this.track, required this.disc});
+
+  final Color track;
+  final Color disc;
+
+  static const KansoDonutColors light = KansoDonutColors(
+    track: Color.fromRGBO(120, 110, 85, .12),
+    disc: Color.fromRGBO(255, 255, 255, .45),
+  );
+
+  static const KansoDonutColors dark = KansoDonutColors(
+    track: Color.fromRGBO(255, 255, 255, .06),
+    disc: Color.fromRGBO(255, 255, 255, .04),
+  );
+}

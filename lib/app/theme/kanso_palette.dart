@@ -143,6 +143,20 @@ abstract final class KansoPalette {
     Color(0xFFB5A595),
   );
 
+  /// "Fixed bills" and "Saved" as slices (donut, rows): the budget-part
+  /// colours of DEC-3 / O-34 (same values as KansoColors.budgetFixed /
+  /// budgetSaved).
+  static const fixedBills = PaletteColor(
+    'fixedBills',
+    Color(0xFF8FA38C),
+    Color(0xFFB9C8B4),
+  );
+  static const saved = PaletteColor(
+    'saved',
+    Color(0xFF6FAE7C),
+    Color(0xFF9FD0A6),
+  );
+
   /// "Sent out" and "Uncategorized" use stone grey; "Wallets" uses dusk blue.
   static const sentOut = stone;
   static const uncategorized = stone;
