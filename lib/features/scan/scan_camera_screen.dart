@@ -44,11 +44,33 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
   /// False while another scan screen is on top (camera released).
   bool _onTop = true;
 
+  /// A camera is being opened (avoids opening two at once).
+  bool _opening = false;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     if (!_demo) unawaited(_openCamera());
+  }
+
+  /// Reading, Not read and Review cover this page: the camera is released
+  /// while they are on top and opened again when this page is the top one
+  /// again (Cancel, Retake Photo, back from Review). `isCurrentOf` makes
+  /// this run each time that changes.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final onTop = ModalRoute.isCurrentOf(context) ?? true;
+    if (onTop == _onTop) return;
+    _onTop = onTop;
+    if (onTop) {
+      _busy = false;
+      if (!_demo) unawaited(_openCamera());
+    } else {
+      // After this frame: closing calls setState.
+      unawaited(Future<void>.microtask(_closeCamera));
+    }
   }
 
   @override
@@ -72,7 +94,8 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
   }
 
   Future<void> _openCamera() async {
-    if (_camera != null) return;
+    if (_camera != null || _opening) return;
+    _opening = true;
     try {
       final cameras = await availableCameras();
       if (cameras.isEmpty) return;
@@ -97,13 +120,21 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
       });
     } on Object {
       // No camera or permission refused: Gallery and Manual still work.
+    } finally {
+      _opening = false;
     }
   }
 
   Future<void> _closeCamera() async {
     final c = _camera;
     if (c == null) return;
-    if (mounted) setState(() => _camera = null);
+    // A closed camera has no torch: the flash button shows "off" again.
+    if (mounted) {
+      setState(() {
+        _camera = null;
+        _torch = false;
+      });
+    }
     await c.dispose();
   }
 
@@ -147,17 +178,12 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
     await _read();
   }
 
-  /// → S21. The camera is released meanwhile and opened again when the
-  /// user comes back (Cancel, Retake Photo, back from Review).
+  /// → S21 (the camera is released while it is covered, see
+  /// [didChangeDependencies]).
   Future<void> _read() async {
-    _onTop = false;
     await _closeCamera();
     if (!mounted) return;
-    await context.push(AppRoutes.scanReading);
-    _onTop = true;
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (!_demo) await _openCamera();
+    unawaited(context.push(AppRoutes.scanReading));
   }
 
   @override
@@ -169,7 +195,9 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
     final camera = _camera;
     final live = camera != null && camera.value.isInitialized;
 
-    return ColoredBox(
+    // Material gives the texts their base style (no Scaffold here: the
+    // camera screen draws its own full-bleed background).
+    return Material(
       color: s.cameraBg.last,
       child: Stack(
         children: [
@@ -230,11 +258,19 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
                         vertical: KansoSpacing.sectionGap,
                       ),
                       child: Center(
-                        child: AspectRatio(
-                          aspectRatio:
-                              KansoScanSizes.frameWidth /
-                              KansoScanSizes.frameHeight,
-                          child: _Frame(color: s.bracket, showPaper: _demo),
+                        // The board's 290 × 470 frame; smaller on short
+                        // screens, same shape.
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            maxWidth: KansoScanSizes.frameWidth,
+                            maxHeight: KansoScanSizes.frameHeight,
+                          ),
+                          child: AspectRatio(
+                            aspectRatio:
+                                KansoScanSizes.frameWidth /
+                                KansoScanSizes.frameHeight,
+                            child: _Frame(color: s.bracket, showPaper: _demo),
+                          ),
                         ),
                       ),
                     ),
