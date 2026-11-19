@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
 
 import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/kanso_palette.dart';
@@ -30,6 +31,7 @@ class TransactionRow extends StatelessWidget {
     this.showDivider = true,
     this.hidden = false,
     this.onTap,
+    this.withinAccount,
   });
 
   final Txn txn;
@@ -39,6 +41,11 @@ class TransactionRow extends StatelessWidget {
   /// "Hide amounts": show ₺•••• instead of the amount.
   final bool hidden;
   final VoidCallback? onTap;
+
+  /// Shown inside one account's page (Wallet / Account / Goal detail):
+  /// the date replaces that account's name, and transfers read "Money
+  /// added" / "Money moved out" [DESIGN: WalletDetail].
+  final String? withinAccount;
 
   @override
   Widget build(BuildContext context) {
@@ -90,16 +97,37 @@ class TransactionRow extends StatelessWidget {
       ),
     };
 
+    var (rowTitle, rowSub) = (title, sub);
+    final inside = withinAccount;
+    if (inside != null) {
+      final date = DateFormat(
+        'd MMM',
+        Localizations.localeOf(context).toString(),
+      ).format(t.date);
+      final transfer = t.kind == TxnKind.transfer || t.kind == TxnKind.monthEnd;
+      if (transfer && t.title == null) {
+        rowTitle = t.toAccountId == inside
+            ? l10n.moneyAdded
+            : l10n.moneyMovedOut;
+      }
+      rowSub = transfer
+          ? '$sub · $date'
+          : '${data.categoriesById[t.categoryId]?.name ?? _categoryLabel(l10n)}'
+                ' · $date';
+      if (t.kind == TxnKind.openingBalance) rowSub = date;
+    }
+
     // Spending from a wallet: "Parts · [Robot project]" with the wallet as
     // a copper badge [DESIGN: Activity].
     final wallet =
-        data.typeOf(t.fromAccountId) == AccountType.wallet &&
+        inside == null &&
+            data.typeOf(t.fromAccountId) == AccountType.wallet &&
             t.kind == TxnKind.expense
         ? data.accountsById[t.fromAccountId]
         : null;
     final c = context.kanso.colors;
     return ListRow(
-      title: title,
+      title: rowTitle,
       // A scanned receipt gets a small receipt mark after the name.
       titleBadge: t.items.isEmpty
           ? null
@@ -108,7 +136,7 @@ class TransactionRow extends StatelessWidget {
               color: c.textSecondary,
               size: KansoSizes.iconTiny,
             ),
-      subtitle: wallet == null ? sub : null,
+      subtitle: wallet == null ? rowSub : null,
       subtitleWidget: wallet == null
           ? null
           : Row(

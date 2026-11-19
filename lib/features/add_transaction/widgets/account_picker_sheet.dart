@@ -25,6 +25,10 @@ enum AccountPickerKind {
 
   /// S17: Accounts, Wallets, Goals and Other.
   transfer,
+
+  /// New wallet "Take the budget from": Accounts, Goals and Other
+  /// (FINANCIAL_LOGIC §8) — not another wallet.
+  walletSource,
 }
 
 /// The line under an account's name: "₺21.480", "₺4.220 left of
@@ -75,9 +79,11 @@ Future<String?> showAccountPicker({
         l10n.sectionAccounts,
         ofType({AccountType.main, AccountType.cash, AccountType.savings}),
       ),
-      if (kind != AccountPickerKind.income)
+      if (kind == AccountPickerKind.expense ||
+          kind == AccountPickerKind.transfer)
         (l10n.sectionWallets, ofType({AccountType.wallet})),
-      if (kind == AccountPickerKind.transfer) ...[
+      if (kind == AccountPickerKind.transfer ||
+          kind == AccountPickerKind.walletSource) ...[
         (l10n.sectionGoals, ofType({AccountType.goal})),
         (l10n.sectionOutside, ofType({AccountType.other})),
       ],

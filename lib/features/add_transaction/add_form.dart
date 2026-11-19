@@ -131,7 +131,13 @@ class AddFormController extends Notifier<AddForm> {
     }
     final t = TransactionType.values.where((v) => v.name == type).firstOrNull;
     var fromId = from ?? Account.mainId;
-    var toId = to ?? Account.savingsId;
+    // Only "from" given (Move money out of a wallet / goal / account):
+    // back into Main bank by default; from Main itself → Savings.
+    var toId =
+        to ??
+        (from != null && from != Account.mainId
+            ? Account.mainId
+            : Account.savingsId);
     // Only "to Main" given (money back into Main, §7.4): start from Savings.
     if (to != null && from == null && to == Account.mainId) {
       fromId = Account.savingsId;

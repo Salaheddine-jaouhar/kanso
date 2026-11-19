@@ -828,5 +828,118 @@
   "buttonSave": "Save",
   "screenEditLimits": "Edit limits",
   "noLimit": "No limit",
-  "buttonSaveLimits": "Save limits"
+  "buttonSaveLimits": "Save limits",
+  "screenAccounts": "Accounts & wallets",
+  "moreAccountsSub": "{accounts, plural, =1{1 account} other{{accounts} accounts}} · {wallets, plural, =0{no wallets} =1{1 wallet} other{{wallets} wallets}}",
+  "@moreAccountsSub": {
+    "placeholders": {
+      "accounts": {
+        "type": "int"
+      },
+      "wallets": {
+        "type": "int"
+      }
+    }
+  },
+  "moreReports": "Reports",
+  "moreReportsSub": "Charts and trends",
+  "moreGoals": "Savings goals",
+  "moreGoalsSub": "Targets and contributions",
+  "moreDebts": "Debts",
+  "moreDebtsSub": "Borrowed and lent",
+  "moreRecurring": "Recurring payments",
+  "moreRecurringSub": "Bills, rent and subscriptions",
+  "moreCategories": "Categories",
+  "moreCategoriesSub": "Icons, colors and order",
+  "moreSettingsSub": "Theme, backup and security",
+  "totalAcrossAccounts": "Total across accounts",
+  "walletsNotIncluded": "Wallets keep their own budget and are not included",
+  "sectionAccountsTitle": "Accounts",
+  "accountKindMain": "Bank account",
+  "accountKindCash": "Cash wallet",
+  "accountKindSavings": "General savings",
+  "goalsCardSub": "Money you've moved into goals. Counted in the total.",
+  "goalReached": "{percent} reached",
+  "@goalReached": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "goalNotStarted": "Not started",
+  "walletsCardSub": "Separate budgets, not part of your monthly budget",
+  "walletLeftIn": "{amount} left in this wallet",
+  "@walletLeftIn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newWalletSub": "Track a project with its own budget",
+  "heroBalance": "Balance",
+  "accountPartOfBudget": "Part of your monthly budget",
+  "@accountPartOfBudget": {
+    "description": "[DERIVED] S42."
+  },
+  "accountNotPartOfBudget": "Not part of your monthly budget",
+  "actionAddMoney": "Add money",
+  "actionMoveMoney": "Move money",
+  "actionMoveMoneyOut": "Move money out",
+  "actionEdit": "Edit",
+  "actionEditWallet": "Edit wallet",
+  "cardTransactions": "Transactions",
+  "editAccountTitle": "Edit {name}",
+  "@editAccountTitle": {
+    "description": "[DERIVED] S42 edit sheet title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "correctBalance": "Correct balance",
+  "correctBalanceNote": "This changes the starting balance, so every number stays traceable.",
+  "@correctBalanceNote": {
+    "description": "[DERIVED] O-11."
+  },
+  "screenNewWallet": "New Wallet",
+  "screenEditWallet": "Edit Wallet",
+  "fieldWalletBudget": "Wallet budget",
+  "fieldIcon": "Icon",
+  "takeBudgetFrom": "Take the budget from",
+  "buttonCreateWallet": "Create Wallet",
+  "cantEditHere": "Can't be edited here",
+  "walletBudgetNote": "To change the budget, use Add money or Move money out on the wallet page.",
+  "buttonDeleteWallet": "Delete wallet",
+  "deleteWalletTitle": "Delete {name}?",
+  "@deleteWalletTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteWalletUnspent": "{amount} of the budget is unspent. Move it somewhere first, or delete anyway and it won't be counted anywhere.",
+  "@deleteWalletUnspent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteWalletEmpty": "The wallet's past transactions stay in Activity. This can't be undone.",
+  "@deleteWalletEmpty": {
+    "description": "[DERIVED] wallet with nothing unspent."
+  },
+  "buttonMoveMoneyFirst": "Move the money first",
+  "buttonDeleteAnyway": "Delete anyway",
+  "buttonKeepWallet": "Keep wallet",
+  "moneyAdded": "Money added",
+  "moneyMovedOut": "Money moved out",
+  "@moneyMovedOut": {
+    "description": "[DERIVED] wallet / goal history row for money moved out."
+  },
+  "remainingInWallet": "Remaining in wallet"
 }

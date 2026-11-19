@@ -53,6 +53,13 @@ abstract final class MoneyFormat {
     return '$sign${abs ~/ 10},${abs % 10}%';
   }
 
+  /// "31%" — whole percent, rounded to the nearest, integers only
+  /// (goal and debt progress). Never above 100 % when [part] ≤ [whole].
+  static String wholePercent(Money part, Money whole) {
+    if (!whole.isPositive) return '0%';
+    return '${_roundedDiv(part.kurus * 100, whole.kurus)}%';
+  }
+
   /// 1250000 → "1.250.000".
   static String _groupThousands(int value) {
     final digits = value.toString();

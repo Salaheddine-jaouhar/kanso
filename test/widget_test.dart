@@ -10,7 +10,9 @@ import 'package:kanso/data/repositories/recurring_repository.dart';
 import 'package:kanso/data/repositories/settings_repository.dart';
 import 'package:kanso/data/repositories/transactions_repository.dart';
 import 'package:kanso/domain/models/transaction.dart';
+import 'package:kanso/features/budget/budget_screen.dart';
 import 'package:kanso/features/dashboard/dashboard_screen.dart';
+import 'package:kanso/features/more/more_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'helpers/pump_app.dart';
@@ -146,7 +148,7 @@ void main() {
     });
 
     await tapAndSettle(tester, tab('More'));
-    await tapAndSettle(tester, find.text('/settings'));
+    await tapAndSettle(tester, find.text('Settings'));
     await tapAndSettle(tester, find.text('Exit demo'));
     expect(find.text('Leave the demo?'), findsOneWidget);
     await tapAndSettle(tester, find.text('Exit demo').last);
@@ -176,11 +178,11 @@ void main() {
       flags: MemoryFlagsStore(activeMode: 'real', realSetupDone: true),
     ).pump(tester);
     await tapAndSettle(tester, tab('More'));
-    await tapAndSettle(tester, find.text('/accounts'));
+    await tapAndSettle(tester, find.text('Accounts & wallets'));
     expect(find.byType(KansoBottomBar), findsNothing); // full screen
     await tester.binding.handlePopRoute();
     await TestApp.settle(tester);
-    expect(find.text('S40'), findsOneWidget); // back on More
+    expect(find.byType(MoreScreen), findsOneWidget); // back on More
 
     await tester.binding.handlePopRoute();
     await TestApp.settle(tester);
@@ -188,17 +190,20 @@ void main() {
   });
 
   testWidgets('tabs keep their scroll position', (tester) async {
-    await TestApp(
-      flags: MemoryFlagsStore(activeMode: 'real', realSetupDone: true),
-    ).pump(tester);
-    await tapAndSettle(tester, tab('More'));
-    await tester.drag(find.text('S40'), const Offset(0, -400));
+    await TestApp().pump(tester);
+    await tapAndSettle(tester, find.text('Try the demo'));
+    await tapAndSettle(tester, tab('Budget'));
+    final everyday = find.descendant(
+      of: find.byType(BudgetScreen),
+      matching: find.text('Everyday spending'),
+    );
+    await tester.drag(find.byType(BudgetScreen), const Offset(0, -600));
     await TestApp.settle(tester);
-    final scrolled = tester.getTopLeft(find.text('/settings')).dy;
+    final scrolled = tester.getTopLeft(everyday).dy;
 
     await tapAndSettle(tester, tab('Activity'));
-    await tapAndSettle(tester, tab('More'));
-    expect(tester.getTopLeft(find.text('/settings')).dy, scrolled);
+    await tapAndSettle(tester, tab('Budget'));
+    expect(tester.getTopLeft(everyday).dy, scrolled);
   });
 
   test('keyboard type of the amount field allows decimals', () {

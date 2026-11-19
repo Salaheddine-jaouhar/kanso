@@ -1008,4 +1008,185 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get buttonSaveLimits => 'Limitleri kaydet';
+
+  @override
+  String get screenAccounts => 'Hesaplar ve cüzdanlar';
+
+  @override
+  String moreAccountsSub(int accounts, int wallets) {
+    return '$accounts hesap · $wallets cüzdan';
+  }
+
+  @override
+  String get moreReports => 'Raporlar';
+
+  @override
+  String get moreReportsSub => 'Grafikler ve eğilimler';
+
+  @override
+  String get moreGoals => 'Birikim hedefleri';
+
+  @override
+  String get moreGoalsSub => 'Hedefler ve katkılar';
+
+  @override
+  String get moreDebts => 'Borçlar';
+
+  @override
+  String get moreDebtsSub => 'Alınan ve verilen borçlar';
+
+  @override
+  String get moreRecurring => 'Düzenli ödemeler';
+
+  @override
+  String get moreRecurringSub => 'Faturalar, kira ve abonelikler';
+
+  @override
+  String get moreCategories => 'Kategoriler';
+
+  @override
+  String get moreCategoriesSub => 'Simgeler, renkler ve sıralama';
+
+  @override
+  String get moreSettingsSub => 'Tema, yedekleme ve güvenlik';
+
+  @override
+  String get totalAcrossAccounts => 'Tüm hesaplar toplamı';
+
+  @override
+  String get walletsNotIncluded =>
+      'Cüzdanların kendi bütçesi vardır ve toplama dahil değildir';
+
+  @override
+  String get sectionAccountsTitle => 'Hesaplar';
+
+  @override
+  String get accountKindMain => 'Banka hesabı';
+
+  @override
+  String get accountKindCash => 'Nakit cüzdan';
+
+  @override
+  String get accountKindSavings => 'Genel birikim';
+
+  @override
+  String get goalsCardSub => 'Hedeflere aktardığın para. Toplama dahildir.';
+
+  @override
+  String goalReached(String percent) {
+    return '$percent tamamlandı';
+  }
+
+  @override
+  String get goalNotStarted => 'Başlanmadı';
+
+  @override
+  String get walletsCardSub => 'Ayrı bütçeler, aylık bütçenin parçası değil';
+
+  @override
+  String walletLeftIn(String amount) {
+    return 'Bu cüzdanda $amount kaldı';
+  }
+
+  @override
+  String get newWalletSub => 'Bir projeyi kendi bütçesiyle takip et';
+
+  @override
+  String get heroBalance => 'Bakiye';
+
+  @override
+  String get accountPartOfBudget => 'Aylık bütçenin parçası';
+
+  @override
+  String get accountNotPartOfBudget => 'Aylık bütçenin parçası değil';
+
+  @override
+  String get actionAddMoney => 'Para ekle';
+
+  @override
+  String get actionMoveMoney => 'Para aktar';
+
+  @override
+  String get actionMoveMoneyOut => 'Para çıkar';
+
+  @override
+  String get actionEdit => 'Düzenle';
+
+  @override
+  String get actionEditWallet => 'Cüzdanı düzenle';
+
+  @override
+  String get cardTransactions => 'İşlemler';
+
+  @override
+  String editAccountTitle(String name) {
+    return '$name düzenle';
+  }
+
+  @override
+  String get correctBalance => 'Bakiyeyi düzelt';
+
+  @override
+  String get correctBalanceNote =>
+      'Bu, başlangıç bakiyesini değiştirir; böylece her rakam izlenebilir kalır.';
+
+  @override
+  String get screenNewWallet => 'Yeni cüzdan';
+
+  @override
+  String get screenEditWallet => 'Cüzdanı düzenle';
+
+  @override
+  String get fieldWalletBudget => 'Cüzdan bütçesi';
+
+  @override
+  String get fieldIcon => 'Simge';
+
+  @override
+  String get takeBudgetFrom => 'Bütçeyi şuradan al';
+
+  @override
+  String get buttonCreateWallet => 'Cüzdan oluştur';
+
+  @override
+  String get cantEditHere => 'Burada düzenlenemez';
+
+  @override
+  String get walletBudgetNote =>
+      'Bütçeyi değiştirmek için cüzdan sayfasındaki Para ekle veya Para çıkar\'ı kullan.';
+
+  @override
+  String get buttonDeleteWallet => 'Cüzdanı sil';
+
+  @override
+  String deleteWalletTitle(String name) {
+    return '$name silinsin mi?';
+  }
+
+  @override
+  String deleteWalletUnspent(String amount) {
+    return 'Bütçenin $amount kısmı harcanmadı. Önce bir yere aktar ya da yine de sil; hiçbir yerde sayılmaz.';
+  }
+
+  @override
+  String get deleteWalletEmpty =>
+      'Cüzdanın geçmiş işlemleri Hareketler\'de kalır. Bu işlem geri alınamaz.';
+
+  @override
+  String get buttonMoveMoneyFirst => 'Önce parayı aktar';
+
+  @override
+  String get buttonDeleteAnyway => 'Yine de sil';
+
+  @override
+  String get buttonKeepWallet => 'Cüzdanı tut';
+
+  @override
+  String get moneyAdded => 'Para eklendi';
+
+  @override
+  String get moneyMovedOut => 'Para çıkarıldı';
+
+  @override
+  String get remainingInWallet => 'Cüzdanda kalan';
 }

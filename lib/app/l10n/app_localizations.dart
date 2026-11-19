@@ -1728,6 +1728,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save limits'**
   String get buttonSaveLimits;
+
+  /// No description provided for @screenAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts & wallets'**
+  String get screenAccounts;
+
+  /// No description provided for @moreAccountsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{accounts, plural, =1{1 account} other{{accounts} accounts}} · {wallets, plural, =0{no wallets} =1{1 wallet} other{{wallets} wallets}}'**
+  String moreAccountsSub(int accounts, int wallets);
+
+  /// No description provided for @moreReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get moreReports;
+
+  /// No description provided for @moreReportsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts and trends'**
+  String get moreReportsSub;
+
+  /// No description provided for @moreGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get moreGoals;
+
+  /// No description provided for @moreGoalsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Targets and contributions'**
+  String get moreGoalsSub;
+
+  /// No description provided for @moreDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get moreDebts;
+
+  /// No description provided for @moreDebtsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed and lent'**
+  String get moreDebtsSub;
+
+  /// No description provided for @moreRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring payments'**
+  String get moreRecurring;
+
+  /// No description provided for @moreRecurringSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills, rent and subscriptions'**
+  String get moreRecurringSub;
+
+  /// No description provided for @moreCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get moreCategories;
+
+  /// No description provided for @moreCategoriesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Icons, colors and order'**
+  String get moreCategoriesSub;
+
+  /// No description provided for @moreSettingsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, backup and security'**
+  String get moreSettingsSub;
+
+  /// No description provided for @totalAcrossAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Total across accounts'**
+  String get totalAcrossAccounts;
+
+  /// No description provided for @walletsNotIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets keep their own budget and are not included'**
+  String get walletsNotIncluded;
+
+  /// No description provided for @sectionAccountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get sectionAccountsTitle;
+
+  /// No description provided for @accountKindMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get accountKindMain;
+
+  /// No description provided for @accountKindCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash wallet'**
+  String get accountKindCash;
+
+  /// No description provided for @accountKindSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'General savings'**
+  String get accountKindSavings;
+
+  /// No description provided for @goalsCardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you\'ve moved into goals. Counted in the total.'**
+  String get goalsCardSub;
+
+  /// No description provided for @goalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} reached'**
+  String goalReached(String percent);
+
+  /// No description provided for @goalNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get goalNotStarted;
+
+  /// No description provided for @walletsCardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate budgets, not part of your monthly budget'**
+  String get walletsCardSub;
+
+  /// No description provided for @walletLeftIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left in this wallet'**
+  String walletLeftIn(String amount);
+
+  /// No description provided for @newWalletSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Track a project with its own budget'**
+  String get newWalletSub;
+
+  /// No description provided for @heroBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get heroBalance;
+
+  /// [DERIVED] S42.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of your monthly budget'**
+  String get accountPartOfBudget;
+
+  /// No description provided for @accountNotPartOfBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Not part of your monthly budget'**
+  String get accountNotPartOfBudget;
+
+  /// No description provided for @actionAddMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money'**
+  String get actionAddMoney;
+
+  /// No description provided for @actionMoveMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Move money'**
+  String get actionMoveMoney;
+
+  /// No description provided for @actionMoveMoneyOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Move money out'**
+  String get actionMoveMoneyOut;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// No description provided for @actionEditWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit wallet'**
+  String get actionEditWallet;
+
+  /// No description provided for @cardTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get cardTransactions;
+
+  /// [DERIVED] S42 edit sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String editAccountTitle(String name);
+
+  /// No description provided for @correctBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct balance'**
+  String get correctBalance;
+
+  /// [DERIVED] O-11.
+  ///
+  /// In en, this message translates to:
+  /// **'This changes the starting balance, so every number stays traceable.'**
+  String get correctBalanceNote;
+
+  /// No description provided for @screenNewWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'New Wallet'**
+  String get screenNewWallet;
+
+  /// No description provided for @screenEditWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Wallet'**
+  String get screenEditWallet;
+
+  /// No description provided for @fieldWalletBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet budget'**
+  String get fieldWalletBudget;
+
+  /// No description provided for @fieldIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get fieldIcon;
+
+  /// No description provided for @takeBudgetFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the budget from'**
+  String get takeBudgetFrom;
+
+  /// No description provided for @buttonCreateWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Wallet'**
+  String get buttonCreateWallet;
+
+  /// No description provided for @cantEditHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be edited here'**
+  String get cantEditHere;
+
+  /// No description provided for @walletBudgetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'To change the budget, use Add money or Move money out on the wallet page.'**
+  String get walletBudgetNote;
+
+  /// No description provided for @buttonDeleteWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete wallet'**
+  String get buttonDeleteWallet;
+
+  /// No description provided for @deleteWalletTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteWalletTitle(String name);
+
+  /// No description provided for @deleteWalletUnspent.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of the budget is unspent. Move it somewhere first, or delete anyway and it won\'t be counted anywhere.'**
+  String deleteWalletUnspent(String amount);
+
+  /// [DERIVED] wallet with nothing unspent.
+  ///
+  /// In en, this message translates to:
+  /// **'The wallet\'s past transactions stay in Activity. This can\'t be undone.'**
+  String get deleteWalletEmpty;
+
+  /// No description provided for @buttonMoveMoneyFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the money first'**
+  String get buttonMoveMoneyFirst;
+
+  /// No description provided for @buttonDeleteAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete anyway'**
+  String get buttonDeleteAnyway;
+
+  /// No description provided for @buttonKeepWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep wallet'**
+  String get buttonKeepWallet;
+
+  /// No description provided for @moneyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Money added'**
+  String get moneyAdded;
+
+  /// [DERIVED] wallet / goal history row for money moved out.
+  ///
+  /// In en, this message translates to:
+  /// **'Money moved out'**
+  String get moneyMovedOut;
+
+  /// No description provided for @remainingInWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining in wallet'**
+  String get remainingInWallet;
 }
 
 class _AppLocalizationsDelegate

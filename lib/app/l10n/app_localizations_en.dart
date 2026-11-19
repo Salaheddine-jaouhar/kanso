@@ -1036,4 +1036,200 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get buttonSaveLimits => 'Save limits';
+
+  @override
+  String get screenAccounts => 'Accounts & wallets';
+
+  @override
+  String moreAccountsSub(int accounts, int wallets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      accounts,
+      locale: localeName,
+      other: '$accounts accounts',
+      one: '1 account',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      wallets,
+      locale: localeName,
+      other: '$wallets wallets',
+      one: '1 wallet',
+      zero: 'no wallets',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get moreReports => 'Reports';
+
+  @override
+  String get moreReportsSub => 'Charts and trends';
+
+  @override
+  String get moreGoals => 'Savings goals';
+
+  @override
+  String get moreGoalsSub => 'Targets and contributions';
+
+  @override
+  String get moreDebts => 'Debts';
+
+  @override
+  String get moreDebtsSub => 'Borrowed and lent';
+
+  @override
+  String get moreRecurring => 'Recurring payments';
+
+  @override
+  String get moreRecurringSub => 'Bills, rent and subscriptions';
+
+  @override
+  String get moreCategories => 'Categories';
+
+  @override
+  String get moreCategoriesSub => 'Icons, colors and order';
+
+  @override
+  String get moreSettingsSub => 'Theme, backup and security';
+
+  @override
+  String get totalAcrossAccounts => 'Total across accounts';
+
+  @override
+  String get walletsNotIncluded =>
+      'Wallets keep their own budget and are not included';
+
+  @override
+  String get sectionAccountsTitle => 'Accounts';
+
+  @override
+  String get accountKindMain => 'Bank account';
+
+  @override
+  String get accountKindCash => 'Cash wallet';
+
+  @override
+  String get accountKindSavings => 'General savings';
+
+  @override
+  String get goalsCardSub =>
+      'Money you\'ve moved into goals. Counted in the total.';
+
+  @override
+  String goalReached(String percent) {
+    return '$percent reached';
+  }
+
+  @override
+  String get goalNotStarted => 'Not started';
+
+  @override
+  String get walletsCardSub =>
+      'Separate budgets, not part of your monthly budget';
+
+  @override
+  String walletLeftIn(String amount) {
+    return '$amount left in this wallet';
+  }
+
+  @override
+  String get newWalletSub => 'Track a project with its own budget';
+
+  @override
+  String get heroBalance => 'Balance';
+
+  @override
+  String get accountPartOfBudget => 'Part of your monthly budget';
+
+  @override
+  String get accountNotPartOfBudget => 'Not part of your monthly budget';
+
+  @override
+  String get actionAddMoney => 'Add money';
+
+  @override
+  String get actionMoveMoney => 'Move money';
+
+  @override
+  String get actionMoveMoneyOut => 'Move money out';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get actionEditWallet => 'Edit wallet';
+
+  @override
+  String get cardTransactions => 'Transactions';
+
+  @override
+  String editAccountTitle(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String get correctBalance => 'Correct balance';
+
+  @override
+  String get correctBalanceNote =>
+      'This changes the starting balance, so every number stays traceable.';
+
+  @override
+  String get screenNewWallet => 'New Wallet';
+
+  @override
+  String get screenEditWallet => 'Edit Wallet';
+
+  @override
+  String get fieldWalletBudget => 'Wallet budget';
+
+  @override
+  String get fieldIcon => 'Icon';
+
+  @override
+  String get takeBudgetFrom => 'Take the budget from';
+
+  @override
+  String get buttonCreateWallet => 'Create Wallet';
+
+  @override
+  String get cantEditHere => 'Can\'t be edited here';
+
+  @override
+  String get walletBudgetNote =>
+      'To change the budget, use Add money or Move money out on the wallet page.';
+
+  @override
+  String get buttonDeleteWallet => 'Delete wallet';
+
+  @override
+  String deleteWalletTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String deleteWalletUnspent(String amount) {
+    return '$amount of the budget is unspent. Move it somewhere first, or delete anyway and it won\'t be counted anywhere.';
+  }
+
+  @override
+  String get deleteWalletEmpty =>
+      'The wallet\'s past transactions stay in Activity. This can\'t be undone.';
+
+  @override
+  String get buttonMoveMoneyFirst => 'Move the money first';
+
+  @override
+  String get buttonDeleteAnyway => 'Delete anyway';
+
+  @override
+  String get buttonKeepWallet => 'Keep wallet';
+
+  @override
+  String get moneyAdded => 'Money added';
+
+  @override
+  String get moneyMovedOut => 'Money moved out';
+
+  @override
+  String get remainingInWallet => 'Remaining in wallet';
 }
