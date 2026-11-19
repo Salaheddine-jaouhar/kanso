@@ -106,6 +106,13 @@ abstract final class KansoTypography {
   /// Smaller card titles (20 on some cards).
   static final titleCardSmall = frauncesStyle(20, FontWeight.w600);
 
+  /// Scan screens: "Reading your receipt" (28), tips card title (19).
+  static final titleScan = frauncesStyle(28, FontWeight.w600, height: 1.15);
+  static final titleTips = frauncesStyle(19, FontWeight.w600);
+
+  /// "Missing ₺57,20" on the totals warning card.
+  static final amountMissing = frauncesStyle(20, FontWeight.w700);
+
   /// Empty-state titles.
   static final titleEmpty = frauncesStyle(26, FontWeight.w600, height: 1.2);
 
@@ -180,6 +187,12 @@ abstract final class KansoTypography {
 
   /// "Near limit", "Recurring", "Wallet".
   static final badge = interStyle(11, FontWeight.w600);
+
+  /// Receipt confidence chips "Sure / Please check / Needs you".
+  static final confidence = interStyle(12.5, FontWeight.w600);
+
+  /// The current reading step (16/700).
+  static final stepCurrent = interStyle(16, FontWeight.w700);
 
   /// Hero chip label ("Spent") and sub line ("₺4.000 paid").
   static final heroChipLabel = interStyle(11.5, FontWeight.w400);

@@ -46,6 +46,14 @@ class KansoMotion {
   Duration get scanSweep => const Duration(milliseconds: 1600);
   Duration get spinnerTurn => const Duration(milliseconds: 1100);
 
+  /// Each reading step stays at least this long so it can be read
+  /// (INTERACTIONS §4: minimum 400 ms per step). A waiting time, so not
+  /// shortened by "Remove animations".
+  Duration get scanStepMinimum => const Duration(milliseconds: 400);
+
+  /// One reading step for the demo receipt (≈ 3 s in all, DATA_MODEL §4.6).
+  Duration get demoScanStep => const Duration(milliseconds: 750);
+
   /// The splash logo stays at least this long while the database opens
   /// (INTERACTIONS §1: ≥ 600 ms). Not shortened by "Remove animations":
   /// it is a waiting time, not a movement.

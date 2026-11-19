@@ -1,0 +1,494 @@
+import 'dart:async';
+
+import 'package:camera/camera.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/l10n/app_localizations.dart';
+import '../../app/router/app_routes.dart';
+import '../../app/theme/kanso_colors.dart';
+import '../../app/theme/kanso_spacing.dart';
+import '../../app/theme/kanso_theme.dart';
+import '../../app/theme/kanso_typography.dart';
+import '../../core/icons/kanso_icon.dart';
+import '../../core/icons/kanso_icon_data.dart';
+import '../../core/widgets/pressable.dart';
+import '../../core/widgets/round_icon_button.dart';
+import 'scan_controller.dart';
+import 'scan_navigation.dart';
+import 'scan_services.dart';
+import 'widgets/receipt_paper.dart';
+
+/// S20 Scan Receipt — camera [DESIGN: Capture (dark), CaptureLight].
+///
+/// The live camera fills the screen behind the frame. In demo mode there
+/// is no camera: the drawn receipt sits in the frame and the shutter uses
+/// the demo receipt (DATA_MODEL §4.6, O-26). Without a camera (permission
+/// refused, no device camera) the shutter does nothing and Gallery /
+/// Manual still work [DERIVED].
+class ScanCameraScreen extends ConsumerStatefulWidget {
+  const ScanCameraScreen({super.key});
+
+  @override
+  ConsumerState<ScanCameraScreen> createState() => _ScanCameraScreenState();
+}
+
+class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
+    with WidgetsBindingObserver {
+  late final bool _demo = ref.read(scanUsesDemoReceiptProvider);
+  CameraController? _camera;
+  bool _torch = false;
+  bool _busy = false;
+
+  /// False while another scan screen is on top (camera released).
+  bool _onTop = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    if (!_demo) unawaited(_openCamera());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_camera?.dispose());
+    super.dispose();
+  }
+
+  /// The camera is released when the app goes to the background and
+  /// opened again when it comes back (camera plugin guidance).
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (_demo) return;
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused) {
+      unawaited(_closeCamera());
+    } else if (state == AppLifecycleState.resumed && _onTop) {
+      unawaited(_openCamera());
+    }
+  }
+
+  Future<void> _openCamera() async {
+    if (_camera != null) return;
+    try {
+      final cameras = await availableCameras();
+      if (cameras.isEmpty) return;
+      final back = cameras.firstWhere(
+        (c) => c.lensDirection == CameraLensDirection.back,
+        orElse: () => cameras.first,
+      );
+      final controller = CameraController(
+        back,
+        ResolutionPreset.high,
+        enableAudio: false,
+      );
+      await controller.initialize();
+      await controller.setFlashMode(FlashMode.off);
+      if (!mounted || !_onTop) {
+        await controller.dispose();
+        return;
+      }
+      setState(() {
+        _camera = controller;
+        _torch = false;
+      });
+    } on Object {
+      // No camera or permission refused: Gallery and Manual still work.
+    }
+  }
+
+  Future<void> _closeCamera() async {
+    final c = _camera;
+    if (c == null) return;
+    if (mounted) setState(() => _camera = null);
+    await c.dispose();
+  }
+
+  Future<void> _toggleTorch() async {
+    final c = _camera;
+    if (c == null) return;
+    final on = !_torch;
+    try {
+      await c.setFlashMode(on ? FlashMode.torch : FlashMode.off);
+      if (mounted) setState(() => _torch = on);
+    } on Object {
+      // Some phones have no torch; the button simply stays off.
+    }
+  }
+
+  Future<void> _shutter() async {
+    if (_busy) return;
+    final scan = ref.read(scanControllerProvider.notifier);
+    if (_demo) {
+      scan.useDemoReceipt();
+      return _read();
+    }
+    final c = _camera;
+    if (c == null || !c.value.isInitialized) return;
+    setState(() => _busy = true);
+    try {
+      final photo = await c.takePicture();
+      scan.usePhoto(photo.path);
+    } on Object {
+      if (mounted) setState(() => _busy = false);
+      return;
+    }
+    await _read();
+  }
+
+  Future<void> _gallery() async {
+    if (_busy) return;
+    final path = await ref.read(galleryPickerProvider).pick();
+    if (path == null || !mounted) return;
+    ref.read(scanControllerProvider.notifier).usePhoto(path);
+    await _read();
+  }
+
+  /// → S21. The camera is released meanwhile and opened again when the
+  /// user comes back (Cancel, Retake Photo, back from Review).
+  Future<void> _read() async {
+    _onTop = false;
+    await _closeCamera();
+    if (!mounted) return;
+    await context.push(AppRoutes.scanReading);
+    _onTop = true;
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!_demo) await _openCamera();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final k = context.kanso;
+    final c = k.colors;
+    final s = KansoScanColors.of(k.brightness);
+    final camera = _camera;
+    final live = camera != null && camera.value.isInitialized;
+
+    return ColoredBox(
+      color: s.cameraBg.last,
+      child: Stack(
+        children: [
+          Positioned.fill(child: _Background(colors: s)),
+          if (live)
+            Positioned.fill(
+              child: ClipRect(
+                child: FittedBox(
+                  fit: BoxFit.cover,
+                  child: SizedBox(
+                    // The preview size is landscape; the phone is upright.
+                    width: camera.value.previewSize?.height ?? 1,
+                    height: camera.value.previewSize?.width ?? 1,
+                    child: CameraPreview(camera),
+                  ),
+                ),
+              ),
+            ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: KansoSpacing.pageHorizontal,
+              ),
+              child: Column(
+                children: [
+                  const SizedBox(height: KansoSpacing.xl),
+                  Row(
+                    children: [
+                      RoundIconButton(
+                        icon: KansoIcons.close,
+                        semanticLabel: l10n.a11yClose,
+                        onDark: k.isDark,
+                        onTap: () => exitScanFlow(context),
+                      ),
+                      Expanded(
+                        child: Text(
+                          l10n.screenScanReceipt,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: KansoTypography.titleSheet.copyWith(
+                            color: c.textPrimary,
+                          ),
+                        ),
+                      ),
+                      RoundIconButton(
+                        icon: KansoIcons.flash,
+                        semanticLabel: l10n.a11yFlash,
+                        onDark: k.isDark,
+                        selected: _torch,
+                        onTap: live ? _toggleTorch : null,
+                      ),
+                    ],
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: KansoSpacing.sectionGap,
+                      ),
+                      child: Center(
+                        child: AspectRatio(
+                          aspectRatio:
+                              KansoScanSizes.frameWidth /
+                              KansoScanSizes.frameHeight,
+                          child: _Frame(color: s.bracket, showPaper: _demo),
+                        ),
+                      ),
+                    ),
+                  ),
+                  _HintPill(text: l10n.scanHint),
+                  const SizedBox(height: KansoSpacing.sectionGap),
+                  _BottomBar(
+                    colors: s,
+                    galleryLabel: l10n.scanGallery,
+                    manualLabel: l10n.scanManual,
+                    shutterLabel: l10n.a11yTakePhoto,
+                    onGallery: _gallery,
+                    onManual: () => context.pushReplacement(
+                      '${AppRoutes.add}?type=expense',
+                    ),
+                    onShutter: _demo || live ? _shutter : null,
+                  ),
+                  const SizedBox(height: KansoSpacing.xl),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Background extends StatelessWidget {
+  const _Background({required this.colors});
+
+  final KansoScanColors colors;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      gradient: context.kanso.isDark
+          ? RadialGradient(colors: colors.cameraBg, stops: const [0, .7])
+          : LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: colors.cameraBg,
+            ),
+    ),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: RadialGradient(
+          center: Alignment.centerLeft,
+          radius: 1,
+          colors: [colors.cameraGlow, colors.cameraGlow.withValues(alpha: 0)],
+        ),
+      ),
+    ),
+  );
+}
+
+/// The frame with four corner brackets; the drawn receipt inside in demo.
+class _Frame extends StatelessWidget {
+  const _Frame({required this.color, required this.showPaper});
+
+  final Color color;
+  final bool showPaper;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => Stack(
+      children: [
+        if (showPaper)
+          Positioned.fill(
+            child: ReceiptPaper(
+              width: box.maxWidth,
+              height: box.maxHeight,
+              radius: KansoScanSizes.bracketRadius,
+              lines: 18,
+            ),
+          ),
+        Positioned.fill(child: CustomPaint(painter: _BracketsPainter(color))),
+      ],
+    ),
+  );
+}
+
+class _BracketsPainter extends CustomPainter {
+  _BracketsPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = KansoScanSizes.bracketStroke;
+    const l = KansoScanSizes.bracket;
+    const r = KansoScanSizes.bracketRadius;
+    final w = size.width;
+    final h = size.height;
+    // One rounded corner per bracket: an L with the frame's radius.
+    void corner(double x, double y, double dx, double dy) {
+      final path = Path()
+        ..moveTo(x, y + dy * l)
+        ..lineTo(x, y + dy * r)
+        ..arcToPoint(
+          Offset(x + dx * r, y),
+          radius: const Radius.circular(r),
+          clockwise: dx * dy > 0,
+        )
+        ..lineTo(x + dx * l, y);
+      canvas.drawPath(path, paint);
+    }
+
+    corner(0, 0, 1, 1);
+    corner(w, 0, -1, 1);
+    corner(0, h, 1, -1);
+    corner(w, h, -1, -1);
+  }
+
+  @override
+  bool shouldRepaint(_BracketsPainter old) => old.color != color;
+}
+
+class _HintPill extends StatelessWidget {
+  const _HintPill({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.kanso.colors;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: KansoSpacing.xxxl,
+        vertical: KansoSpacing.m,
+      ),
+      decoration: BoxDecoration(
+        color: c.glassFill,
+        borderRadius: BorderRadius.circular(KansoScanSizes.hintRadius),
+        border: Border.all(color: c.glassBorder),
+      ),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: KansoTypography.chip.copyWith(color: c.textPrimary),
+      ),
+    );
+  }
+}
+
+class _BottomBar extends StatelessWidget {
+  const _BottomBar({
+    required this.colors,
+    required this.galleryLabel,
+    required this.manualLabel,
+    required this.shutterLabel,
+    required this.onGallery,
+    required this.onManual,
+    required this.onShutter,
+  });
+
+  final KansoScanColors colors;
+  final String galleryLabel;
+  final String manualLabel;
+  final String shutterLabel;
+  final VoidCallback onGallery;
+  final VoidCallback onManual;
+  final VoidCallback? onShutter;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.kanso.colors;
+    Widget tile(KansoIconData icon, String label, VoidCallback onTap) =>
+        Pressable(
+          onTap: onTap,
+          semanticLabel: label,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: KansoScanSizes.galleryTile,
+                height: KansoScanSizes.galleryTile,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: colors.galleryTile,
+                  borderRadius: BorderRadius.circular(
+                    KansoScanSizes.galleryTileRadius,
+                  ),
+                ),
+                child: KansoIcon(
+                  icon,
+                  size: KansoSizes.icon,
+                  color: colors.galleryIcon,
+                ),
+              ),
+              const SizedBox(height: KansoSpacing.s),
+              Text(
+                label,
+                style: KansoTypography.gridLabel.copyWith(color: c.textPrimary),
+              ),
+            ],
+          ),
+        );
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: KansoScanSizes.barPaddingH,
+        vertical: KansoScanSizes.barPaddingV,
+      ),
+      decoration: BoxDecoration(
+        color: c.glassFill,
+        borderRadius: BorderRadius.circular(KansoScanSizes.barRadius),
+        border: Border.all(color: c.glassBorder),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          tile(KansoIcons.gallery, galleryLabel, onGallery),
+          Pressable(
+            onTap: onShutter,
+            semanticLabel: shutterLabel,
+            child: Container(
+              width: KansoScanSizes.shutter,
+              height: KansoScanSizes.shutter,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: colors.shutterRing,
+                  width: KansoScanSizes.shutterRing,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: colors.shutterGlow,
+                    blurRadius: KansoScanSizes.shutterGlowBlur,
+                  ),
+                ],
+              ),
+              child: Container(
+                width: KansoScanSizes.shutterInner,
+                height: KansoScanSizes.shutterInner,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: colors.shutterDisc,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          tile(KansoIcons.pencil, manualLabel, onManual),
+        ],
+      ),
+    );
+  }
+}

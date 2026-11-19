@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import '../db/app_database.dart';
 import '../startup/app_start_service.dart';
 import 'demo_dataset.dart';
+import 'demo_receipt.dart';
 import 'demo_seeder.dart';
 
 /// Where the demo file is bundled (pubspec.yaml → assets).
@@ -23,4 +24,10 @@ Future<StartResult> loadDemo(AppDatabase db, DateTime demoNow) async {
   final json = utf8.decode(bytes.buffer.asUint8List());
   await DemoSeeder(db).seed(DemoDataset.parse(json));
   return AppStartService(db).run(demoNow);
+}
+
+/// The demo receipt the shutter uses in demo mode (DATA_MODEL §4.6).
+Future<DemoReceipt> loadDemoReceipt() async {
+  final bytes = await rootBundle.load(demoAssetPath);
+  return DemoReceipt.parse(utf8.decode(bytes.buffer.asUint8List()));
 }

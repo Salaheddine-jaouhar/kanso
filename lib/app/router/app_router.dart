@@ -31,6 +31,11 @@ import '../../features/onboarding/screens/welcome_screen.dart';
 import '../../features/placeholder/placeholder_screen.dart';
 import '../../features/recurring/recurring_form_screen.dart';
 import '../../features/recurring/recurring_screen.dart';
+import '../../features/scan/review_receipt_screen.dart';
+import '../../features/scan/scan_camera_screen.dart';
+import '../../features/scan/scan_failed_screen.dart';
+import '../../features/scan/scan_navigation.dart';
+import '../../features/scan/scan_reading_screen.dart';
 import '../../features/settings/settings_placeholder_screen.dart';
 import '../../features/transaction/transaction_detail_screen.dart';
 import 'app_routes.dart';
@@ -46,10 +51,6 @@ final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
 /// Full-screen routes that are still placeholders: path → screen ID.
 /// Order matters: "/wallets/new" must come before "/wallets/:id".
 const List<(String, String)> _placeholderRoutes = [
-  (AppRoutes.scan, 'S20'),
-  (AppRoutes.scanReading, 'S21'),
-  (AppRoutes.scanReview, 'S23 / S24'),
-  (AppRoutes.scanFailed, 'S22'),
   (AppRoutes.reports, 'S67'),
   ('/reports/category/:id', 'S68'),
   (AppRoutes.settingsBackup, 'S72 / S73'),
@@ -146,6 +147,44 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           );
         },
+      ),
+      // S20–S26 receipt scan. Every page is named [scanPageName] so the
+      // flow can be left in one step (scan_navigation.dart).
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.scan,
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          name: scanPageName,
+          child: const ScanCameraScreen(),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.scanReading,
+        pageBuilder: (context, state) => FadePage(
+          context: context,
+          name: scanPageName,
+          child: const ScanReadingScreen(),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.scanReview,
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          name: scanPageName,
+          child: ReviewReceiptScreen(editId: state.uri.queryParameters['edit']),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.scanFailed,
+        pageBuilder: (context, state) => FadePage(
+          context: context,
+          name: scanPageName,
+          child: const ScanFailedScreen(),
+        ),
       ),
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,

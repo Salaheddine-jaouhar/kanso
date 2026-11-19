@@ -146,7 +146,8 @@ class _CategoryFormState extends ConsumerState<CategoryFormScreen> {
     } else {
       await repo.add(category);
     }
-    if (mounted) context.pop();
+    // The new id goes back to the opener (S25 "+ New" selects it).
+    if (mounted) context.pop(category.id);
   }
 
   Future<void> _delete() async {

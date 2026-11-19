@@ -21,6 +21,7 @@ class RoundIconButton extends StatelessWidget {
     this.size = KansoSizes.roundButton,
     this.iconSize = KansoSizes.roundButtonIcon,
     this.onDark = false,
+    this.selected,
   });
 
   final KansoIconData icon;
@@ -32,12 +33,18 @@ class RoundIconButton extends StatelessWidget {
   /// Variant for dark backgrounds (camera screen): see-through white.
   final bool onDark;
 
+  /// For on/off buttons (the camera flash): filled forest while on
+  /// [DERIVED: INTERACTIONS §4 "icon shows state"]. Null = not a toggle.
+  final bool? selected;
+
   @override
   Widget build(BuildContext context) {
     final k = context.kanso;
+    final on = selected ?? false;
     return Pressable(
       onTap: onTap,
       semanticLabel: semanticLabel,
+      selected: selected,
       child: GlassShadow(
         shadows: onDark ? null : k.shadows.roundButton,
         circle: true,
@@ -47,7 +54,9 @@ class RoundIconButton extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: onDark ? KansoOnDarkColors.fill : k.colors.glassFill,
+            color: on
+                ? k.colors.primary
+                : (onDark ? KansoOnDarkColors.fill : k.colors.glassFill),
             border: Border.all(
               color: onDark ? KansoOnDarkColors.border : k.colors.glassBorder,
             ),
@@ -55,7 +64,9 @@ class RoundIconButton extends StatelessWidget {
           child: KansoIcon(
             icon,
             size: iconSize,
-            color: onDark ? KansoOnDarkColors.icon : k.colors.iconNeutralFg,
+            color: on
+                ? k.colors.onPrimary
+                : (onDark ? KansoOnDarkColors.icon : k.colors.iconNeutralFg),
           ),
         ),
       ),

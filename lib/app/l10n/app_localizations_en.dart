@@ -1805,4 +1805,189 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toGetBackTitle => 'To get back';
+
+  @override
+  String get screenScanReceipt => 'Scan Receipt';
+
+  @override
+  String get scanHint => 'Fit the whole receipt inside the frame';
+
+  @override
+  String get scanGallery => 'Gallery';
+
+  @override
+  String get scanManual => 'Manual';
+
+  @override
+  String get a11yFlash => 'Flash';
+
+  @override
+  String get a11yTakePhoto => 'Take photo';
+
+  @override
+  String get a11yRescan => 'Scan again';
+
+  @override
+  String get a11yEditMerchant => 'Edit name';
+
+  @override
+  String get readingTitle => 'Reading your receipt';
+
+  @override
+  String get readingSub =>
+      'This usually takes a few seconds. Nothing is saved yet.';
+
+  @override
+  String get readingStepPhoto => 'Photo captured';
+
+  @override
+  String get readingStepMerchant => 'Found merchant and date';
+
+  @override
+  String get readingStepItems => 'Reading items';
+
+  @override
+  String get readingStepCategories => 'Suggesting categories';
+
+  @override
+  String get buttonCancel => 'Cancel';
+
+  @override
+  String get screenScanResult => 'Scan Result';
+
+  @override
+  String get failedTitle => 'We couldn\'t read this one';
+
+  @override
+  String get failedSub =>
+      'The photo may be blurry or too dark. Nothing was saved.';
+
+  @override
+  String get failedTipsTitle => 'For a better scan';
+
+  @override
+  String get tipLight => 'Use good light';
+
+  @override
+  String get tipLightSub => 'Avoid shadows over the text';
+
+  @override
+  String get tipFlat => 'Lay it flat';
+
+  @override
+  String get tipFlatSub => 'Smooth out folds and creases';
+
+  @override
+  String get tipEdges => 'Fit all four edges';
+
+  @override
+  String get tipEdgesSub => 'Merchant at the top, total at the bottom';
+
+  @override
+  String get buttonRetakePhoto => 'Retake Photo';
+
+  @override
+  String get buttonEnterManually => 'Enter manually instead';
+
+  @override
+  String get screenReviewReceipt => 'Review Receipt';
+
+  @override
+  String get receiptItemsTitle => 'Items';
+
+  @override
+  String receiptItemsFound(int count) {
+    return '$count found';
+  }
+
+  @override
+  String get receiptAddItem => 'Add item';
+
+  @override
+  String get confidenceCheck => 'Please check';
+
+  @override
+  String get confidenceNeedsYou => 'Needs you';
+
+  @override
+  String get chooseACategory => 'Choose a category';
+
+  @override
+  String quotedName(String name) {
+    return '“$name”';
+  }
+
+  @override
+  String get totalsMatch => 'Totals match';
+
+  @override
+  String get totalsMatchSub => 'Items add up to the receipt total';
+
+  @override
+  String get receiptNothingSaved => 'Nothing is saved until you confirm.';
+
+  @override
+  String get buttonConfirmSave => 'Confirm & Save';
+
+  @override
+  String get chooseCategoryTitle => 'Choose category';
+
+  @override
+  String itemNameAmount(String name, String amount) {
+    return '“$name” · $amount';
+  }
+
+  @override
+  String get categoryNewShort => 'New';
+
+  @override
+  String get rememberThis => 'Remember this';
+
+  @override
+  String rememberThisSub(String name) {
+    return 'Use this category for “$name” next time';
+  }
+
+  @override
+  String get buttonApply => 'Apply';
+
+  @override
+  String get editItemTitle => 'Edit item';
+
+  @override
+  String get addItemTitle => 'Add item';
+
+  @override
+  String get fieldPrice => 'Price';
+
+  @override
+  String get buttonDeleteItem => 'Delete item';
+
+  @override
+  String get buttonSaveItem => 'Save item';
+
+  @override
+  String get totalsMismatch => 'Totals don\'t match';
+
+  @override
+  String totalsMismatchSub(String items, String printed) {
+    return 'Items add up to $items · receipt says $printed';
+  }
+
+  @override
+  String get receiptMissing => 'Missing';
+
+  @override
+  String get receiptExtra => 'Extra';
+
+  @override
+  String get buttonAddMissingItem => 'Add missing item';
+
+  @override
+  String get buttonUseItemsTotal => 'Use items total';
+
+  @override
+  String toastSavedItemsTotal(String amount) {
+    return 'Saved $amount, the items total';
+  }
 }

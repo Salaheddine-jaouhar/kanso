@@ -142,3 +142,64 @@ abstract final class KansoSizes {
   static const double caretWidth = 3;
   static const double clearButton = 40;
 }
+
+/// Sizes on the receipt scan screens (Capture, Reading, Failed, Receipt,
+/// ReceiptCategory boards).
+abstract final class KansoScanSizes {
+  // Camera (S20).
+  static const double frameWidth = 290;
+  static const double frameHeight = 470;
+  static const double bracket = 44;
+  static const double bracketStroke = 4;
+  static const double bracketRadius = 22;
+  static const double shutter = 82;
+  static const double shutterInner = 62;
+  static const double shutterRing = 4;
+  static const double shutterGlowBlur = 24;
+  static const double galleryTile = 52;
+  static const double galleryTileRadius = 18;
+  static const double barRadius = 34;
+  static const double barPaddingV = 14;
+  static const double barPaddingH = 18;
+  static const double hintRadius = 20;
+
+  // Drawn receipt paper.
+  static const double readingPaperWidth = 220;
+  static const double readingPaperHeight = 290;
+  static const double failedPaperWidth = 190;
+  static const double failedPaperHeight = 230;
+  static const double thumbWidth = 92;
+  static const double thumbHeight = 122;
+  static const double paperRadius = 14;
+  static const double thumbRadius = 10;
+  static const double paperLine = 4;
+  static const double paperTitleLine = 7;
+  static const double failedBlur = 1.5;
+  static const double failedOpacity = .55;
+  static const double failedBadge = 40;
+
+  // Scan line (A3) and reading steps (A4).
+  static const double scanBand = 70;
+  static const double scanLine = 3;
+  static const double scanGlowBlur = 14;
+  static const double scanGlowSpread = 2;
+  static const double stepIcon = 40;
+  static const double stepIconGlyph = 20;
+  static const double stepConnectorWidth = 3;
+  static const double stepConnectorHeight = 20;
+  static const double stepSpinner = 52;
+  static const double stepSpinnerStroke = 2.5;
+  static const double stepGlowRing = 4;
+
+  // Review (S23–S26).
+  static const double itemIcon = 44;
+  static const double confidenceDot = 6;
+  static const double needsRowRadius = 18;
+  static const double totalsRadius = 22;
+  static const double totalsIcon = 40;
+  static const double tipIcon = 44;
+  static const double merchantPencil = 16;
+  static const double pillButtonRadius = 18;
+  static const int categoryColumns = 4;
+  static const double categoryCircle = 56;
+}

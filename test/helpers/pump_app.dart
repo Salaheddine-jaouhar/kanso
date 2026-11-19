@@ -6,6 +6,8 @@ import 'package:kanso/app/kanso_app.dart';
 import 'package:kanso/core/clock.dart';
 import 'package:kanso/data/db/app_database.dart';
 import 'package:kanso/data/db/database_provider.dart';
+import 'package:kanso/domain/receipts/ocr_line.dart';
+import 'package:kanso/features/scan/scan_services.dart';
 
 import 'pump_kanso.dart';
 import 'test_database.dart';
@@ -13,9 +15,21 @@ import 'test_database.dart';
 /// The whole app, as on the phone, but with in-memory databases (one per
 /// mode), in-memory app flags and fixed clocks.
 class TestApp {
-  TestApp({MemoryFlagsStore? flags}) : flags = flags ?? MemoryFlagsStore();
+  TestApp({MemoryFlagsStore? flags, this.ocrText, this.galleryPhoto})
+    : flags = flags ?? MemoryFlagsStore();
 
   final MemoryFlagsStore flags;
+
+  /// What the fake OCR "reads" from any photo, one row per line
+  /// (ML Kit does not run in widget tests). Null reads nothing.
+  String? ocrText;
+
+  /// The path the fake gallery returns; null = the user cancelled.
+  String? galleryPhoto;
+
+  /// Photos the fake photo store was asked to keep / remove.
+  final List<String> keptPhotos = [];
+  final List<String> removedPhotos = [];
   final Map<AppMode, AppDatabase> databases = {};
 
   /// "Today" in real mode.
@@ -47,6 +61,9 @@ class TestApp {
               nowUtc: () => clock.now().toUtc(),
             );
           }),
+          textReaderProvider.overrideWithValue(_FakeReader(this)),
+          galleryPickerProvider.overrideWithValue(_FakeGallery(this)),
+          receiptPhotosProvider.overrideWithValue(_FakePhotos(this)),
         ],
         child: const KansoApp(),
       ),
@@ -73,5 +90,51 @@ class TestApp {
     await tester.pump();
     await tester.tap(f);
     await settle(tester);
+  }
+}
+
+/// One OCR line per text row, stacked 20 px apart.
+class _FakeReader implements TextReader {
+  _FakeReader(this.app);
+
+  final TestApp app;
+
+  @override
+  Future<List<OcrLine>> read(String imagePath) async => [
+    for (final (i, line) in (app.ocrText ?? '').split('\n').indexed)
+      if (line.trim().isNotEmpty)
+        OcrLine(
+          text: line,
+          left: 0,
+          top: i * 20.0,
+          right: 300,
+          bottom: i * 20.0 + 16,
+        ),
+  ];
+}
+
+class _FakeGallery implements GalleryPicker {
+  _FakeGallery(this.app);
+
+  final TestApp app;
+
+  @override
+  Future<String?> pick() async => app.galleryPhoto;
+}
+
+class _FakePhotos implements ReceiptPhotos {
+  _FakePhotos(this.app);
+
+  final TestApp app;
+
+  @override
+  Future<String?> keep(String tempPath, String id) async {
+    app.keptPhotos.add(tempPath);
+    return '/kept/$id.jpg';
+  }
+
+  @override
+  Future<void> remove(String? path) async {
+    if (path != null) app.removedPhotos.add(path);
   }
 }

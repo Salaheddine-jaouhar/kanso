@@ -97,10 +97,21 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
 
   /// NAVIGATION_MAP §3: leaving with changes asks first.
   Future<void> _leave() async {
-    if (!ref.read(_formProvider).dirty) {
-      context.pop();
-      return;
+    if (await _mayDiscard() && mounted) context.pop();
+  }
+
+  /// Scan Receipt (INTERACTIONS §3): the receipt flow saves its own
+  /// expense, so the half-filled form is discarded (after asking when it
+  /// has edits) and the camera takes this screen's place.
+  Future<void> _openScan() async {
+    if (await _mayDiscard() && mounted) {
+      context.pushReplacement(AppRoutes.scan);
     }
+  }
+
+  /// True when the form may be thrown away: no edits, or "Discard".
+  Future<bool> _mayDiscard() async {
+    if (!ref.read(_formProvider).dirty) return true;
     final discard = await showKansoSheet<bool>(
       context: context,
       builder: (sheet) {
@@ -122,7 +133,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         );
       },
     );
-    if (discard == true && mounted) context.pop();
+    return discard == true;
   }
 
   @override
@@ -138,7 +149,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         ? RoundIconButton(
             icon: KansoIcons.scan,
             semanticLabel: l10n.a11yScanReceipt,
-            onTap: () => context.push(AppRoutes.scan),
+            onTap: _openScan,
           )
         : null;
 
@@ -204,7 +215,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                   _dateAndNote(l10n, form, view),
                   if (type == TransactionType.expense && !form.isEdit) ...[
                     const SizedBox(height: KansoSpacing.blockGap),
-                    _ScanReceiptRow(onTap: () => context.push(AppRoutes.scan)),
+                    _ScanReceiptRow(onTap: _openScan),
                   ],
                 ],
               ),

@@ -2904,6 +2904,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To get back'**
   String get toGetBackTitle;
+
+  /// [DESIGN: Capture, Reading]
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Receipt'**
+  String get screenScanReceipt;
+
+  /// [DESIGN: Capture]
+  ///
+  /// In en, this message translates to:
+  /// **'Fit the whole receipt inside the frame'**
+  String get scanHint;
+
+  /// [DESIGN: Capture]
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get scanGallery;
+
+  /// [DESIGN: Capture]
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get scanManual;
+
+  /// [DERIVED] screen-reader label of the flash button.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get a11yFlash;
+
+  /// [DERIVED] screen-reader label of the shutter.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get a11yTakePhoto;
+
+  /// [DERIVED] screen-reader label of the rescan button on Review Receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get a11yRescan;
+
+  /// [DERIVED] screen-reader label of the pencil next to the merchant.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name'**
+  String get a11yEditMerchant;
+
+  /// [DESIGN: Reading]
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your receipt'**
+  String get readingTitle;
+
+  /// [DESIGN: Reading]
+  ///
+  /// In en, this message translates to:
+  /// **'This usually takes a few seconds. Nothing is saved yet.'**
+  String get readingSub;
+
+  /// [DESIGN: Reading]
+  ///
+  /// In en, this message translates to:
+  /// **'Photo captured'**
+  String get readingStepPhoto;
+
+  /// [DESIGN: Reading]
+  ///
+  /// In en, this message translates to:
+  /// **'Found merchant and date'**
+  String get readingStepMerchant;
+
+  /// [DESIGN: Reading]
+  ///
+  /// In en, this message translates to:
+  /// **'Reading items'**
+  String get readingStepItems;
+
+  /// [DESIGN: Reading]
+  ///
+  /// In en, this message translates to:
+  /// **'Suggesting categories'**
+  String get readingStepCategories;
+
+  /// [DESIGN: Reading]
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get buttonCancel;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Result'**
+  String get screenScanResult;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read this one'**
+  String get failedTitle;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'The photo may be blurry or too dark. Nothing was saved.'**
+  String get failedSub;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'For a better scan'**
+  String get failedTipsTitle;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'Use good light'**
+  String get tipLight;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid shadows over the text'**
+  String get tipLightSub;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'Lay it flat'**
+  String get tipFlat;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth out folds and creases'**
+  String get tipFlatSub;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'Fit all four edges'**
+  String get tipEdges;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant at the top, total at the bottom'**
+  String get tipEdgesSub;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'Retake Photo'**
+  String get buttonRetakePhoto;
+
+  /// [DESIGN: Failed]
+  ///
+  /// In en, this message translates to:
+  /// **'Enter manually instead'**
+  String get buttonEnterManually;
+
+  /// [DESIGN: Receipt]
+  ///
+  /// In en, this message translates to:
+  /// **'Review Receipt'**
+  String get screenReviewReceipt;
+
+  /// [DESIGN: Receipt]
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get receiptItemsTitle;
+
+  /// [DESIGN: Receipt]
+  ///
+  /// In en, this message translates to:
+  /// **'{count} found'**
+  String receiptItemsFound(int count);
+
+  /// [DESIGN: Receipt] Shown with a + icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get receiptAddItem;
+
+  /// [DESIGN: Receipt]
+  ///
+  /// In en, this message translates to:
+  /// **'Please check'**
+  String get confidenceCheck;
+
+  /// [DESIGN: Receipt]
+  ///
+  /// In en, this message translates to:
+  /// **'Needs you'**
+  String get confidenceNeedsYou;
+
+  /// [DESIGN: Receipt, ReceiptEditItem]
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get chooseACategory;
+
+  /// [DESIGN: Receipt] An item name the app could not read clearly.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}”'**
+  String quotedName(String name);
+
+  /// [DESIGN: Receipt]
+  ///
+  /// In en, this message translates to:
+  /// **'Totals match'**
+  String get totalsMatch;
+
+  /// [DESIGN: Receipt]
+  ///
+  /// In en, this message translates to:
+  /// **'Items add up to the receipt total'**
+  String get totalsMatchSub;
+
+  /// [DESIGN: Receipt]
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is saved until you confirm.'**
+  String get receiptNothingSaved;
+
+  /// [DESIGN: Receipt]
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm & Save'**
+  String get buttonConfirmSave;
+
+  /// [DESIGN: ReceiptCategory]
+  ///
+  /// In en, this message translates to:
+  /// **'Choose category'**
+  String get chooseCategoryTitle;
+
+  /// [DESIGN: ReceiptCategory]
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” · {amount}'**
+  String itemNameAmount(String name, String amount);
+
+  /// [DESIGN: ReceiptCategory]
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get categoryNewShort;
+
+  /// [DESIGN: ReceiptCategory]
+  ///
+  /// In en, this message translates to:
+  /// **'Remember this'**
+  String get rememberThis;
+
+  /// [DESIGN: ReceiptCategory]
+  ///
+  /// In en, this message translates to:
+  /// **'Use this category for “{name}” next time'**
+  String rememberThisSub(String name);
+
+  /// [DESIGN: ReceiptCategory]
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get buttonApply;
+
+  /// [DESIGN: ReceiptEditItem]
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get editItemTitle;
+
+  /// [DERIVED] Edit item sheet opened empty from "Add item".
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get addItemTitle;
+
+  /// [DESIGN: ReceiptEditItem]
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get fieldPrice;
+
+  /// [DESIGN: ReceiptEditItem]
+  ///
+  /// In en, this message translates to:
+  /// **'Delete item'**
+  String get buttonDeleteItem;
+
+  /// [DESIGN: ReceiptEditItem]
+  ///
+  /// In en, this message translates to:
+  /// **'Save item'**
+  String get buttonSaveItem;
+
+  /// [DESIGN: ReceiptMismatch]
+  ///
+  /// In en, this message translates to:
+  /// **'Totals don\'t match'**
+  String get totalsMismatch;
+
+  /// [DESIGN: ReceiptMismatch]
+  ///
+  /// In en, this message translates to:
+  /// **'Items add up to {items} · receipt says {printed}'**
+  String totalsMismatchSub(String items, String printed);
+
+  /// [DESIGN: ReceiptMismatch]
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get receiptMissing;
+
+  /// [DERIVED] Items add up to more than the receipt total.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra'**
+  String get receiptExtra;
+
+  /// [DESIGN: ReceiptMismatch]
+  ///
+  /// In en, this message translates to:
+  /// **'Add missing item'**
+  String get buttonAddMissingItem;
+
+  /// [DESIGN: ReceiptMismatch]
+  ///
+  /// In en, this message translates to:
+  /// **'Use items total'**
+  String get buttonUseItemsTotal;
+
+  /// [DEC-F] toast after saving with totals that don't match.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {amount}, the items total'**
+  String toastSavedItemsTotal(String amount);
 }
 
 class _AppLocalizationsDelegate

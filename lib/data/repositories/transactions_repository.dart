@@ -81,9 +81,10 @@ class TransactionsRepository {
     }
   });
 
-  /// Saves changes to an existing transaction (its items are replaced).
-  /// The month-end leftover cannot be edited (FINANCIAL_LOGIC §13).
-  Future<void> update(Txn txn) => _db.transaction(() async {
+  /// Saves changes to an existing transaction (its items are replaced, and
+  /// its [receipt] row too when one is given — Review receipt in edit
+  /// mode). The month-end leftover cannot be edited (FINANCIAL_LOGIC §13).
+  Future<void> update(Txn txn, {Receipt? receipt}) => _db.transaction(() async {
     await _refuseSystem(txn.id);
     final now = _db.nowUtc();
     final row = transactionCompanion(txn, now);
@@ -93,13 +94,31 @@ class TransactionsRepository {
       _db.transactionItems,
     )..where((i) => i.transactionId.equals(txn.id))).go();
     await _insertItems(txn, now);
+    if (receipt != null) {
+      final updated =
+          await (_db.update(
+            _db.receipts,
+          )..where((r) => r.transactionId.equals(txn.id))).write(
+            receiptCompanion(receipt, now).copyWith(
+              id: const Value.absent(),
+              createdAt: const Value.absent(),
+            ),
+          );
+      if (updated == 0) {
+        await _db.into(_db.receipts).insert(receiptCompanion(receipt, now));
+      }
+    }
   });
 
   /// Deletes a transaction for good (FINANCIAL_LOGIC §13): its items and
   /// receipt go with it; a recurring payment's occurrence becomes
   /// upcoming again. The month-end leftover cannot be deleted.
-  Future<void> delete(String id) => _db.transaction(() async {
+  ///
+  /// Returns the receipt photo's path, if there was one, so the caller can
+  /// remove the file (DATA_MODEL §2.6: "deleted with the transaction").
+  Future<String?> delete(String id) => _db.transaction(() async {
     final row = await _refuseSystem(id);
+    final photo = (await receiptOf(id))?.imagePath;
     if (row.occurrenceId != null) {
       await _setOccurrence(
         row.occurrenceId!,
@@ -109,6 +128,7 @@ class TransactionsRepository {
       );
     }
     await (_db.delete(_db.transactions)..where((t) => t.id.equals(id))).go();
+    return photo;
   });
 
   /// Removes a transaction if it exists (setup replaces its "Starting

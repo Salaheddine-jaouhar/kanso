@@ -7,13 +7,17 @@ import '../theme/kanso_motion.dart';
 /// in 8 % from the right while fading in; the page underneath fades to
 /// 90 %. Back plays it in reverse. Calmer than the Material zoom.
 class KansoPage<T> extends CustomTransitionPage<T> {
-  KansoPage({required BuildContext context, required super.child, super.key})
-    : super(
-        transitionDuration: KansoMotion.of(context).slow,
-        reverseTransitionDuration:
-            KansoMotion.of(context).slow * KansoMotion.exitFactor,
-        transitionsBuilder: _build,
-      );
+  KansoPage({
+    required BuildContext context,
+    required super.child,
+    super.key,
+    super.name,
+  }) : super(
+         transitionDuration: KansoMotion.of(context).slow,
+         reverseTransitionDuration:
+             KansoMotion.of(context).slow * KansoMotion.exitFactor,
+         transitionsBuilder: _build,
+       );
 
   static const double _slideFrom = 0.08;
   static const double _underneathOpacity = 0.9;
@@ -52,17 +56,21 @@ class KansoPage<T> extends CustomTransitionPage<T> {
 /// Splash → first screen and tab roots: a plain cross-fade
 /// (ANIMATIONS.md P17 second half, `medium`).
 class FadePage<T> extends CustomTransitionPage<T> {
-  FadePage({required BuildContext context, required super.child, super.key})
-    : super(
-        transitionDuration: KansoMotion.of(context).medium,
-        reverseTransitionDuration: KansoMotion.of(context).medium,
-        transitionsBuilder: (context, animation, secondary, child) =>
-            FadeTransition(
-              opacity: CurvedAnimation(
-                parent: animation,
-                curve: KansoMotion.standard,
-              ),
-              child: child,
-            ),
-      );
+  FadePage({
+    required BuildContext context,
+    required super.child,
+    super.key,
+    super.name,
+  }) : super(
+         transitionDuration: KansoMotion.of(context).medium,
+         reverseTransitionDuration: KansoMotion.of(context).medium,
+         transitionsBuilder: (context, animation, secondary, child) =>
+             FadeTransition(
+               opacity: CurvedAnimation(
+                 parent: animation,
+                 curve: KansoMotion.standard,
+               ),
+               child: child,
+             ),
+       );
 }

@@ -29,6 +29,7 @@ import '../../domain/models/account.dart';
 import '../../domain/models/category.dart';
 import '../../domain/models/transaction.dart';
 import '../dashboard/dashboard_providers.dart';
+import '../scan/scan_services.dart';
 
 /// S31 Transaction detail and S32 Delete [DESIGN: TransactionDetail,
 /// DeleteTransaction].
@@ -240,7 +241,10 @@ class TransactionDetailScreen extends ConsumerWidget {
       },
     );
     if (ok != true) return;
-    await TransactionsRepository(ref.read(databaseProvider)).delete(t.id);
+    final photos = ref.read(receiptPhotosProvider);
+    final photo = await TransactionsRepository(ref.read(databaseProvider))
+        .delete(t.id);
+    await photos.remove(photo);
     if (context.mounted) context.pop();
   }
 }

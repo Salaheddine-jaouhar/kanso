@@ -1701,4 +1701,189 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get toGetBackTitle => 'Geri alınacak';
+
+  @override
+  String get screenScanReceipt => 'Fiş Tara';
+
+  @override
+  String get scanHint => 'Fişin tamamını çerçeveye sığdırın';
+
+  @override
+  String get scanGallery => 'Galeri';
+
+  @override
+  String get scanManual => 'Elle';
+
+  @override
+  String get a11yFlash => 'Flaş';
+
+  @override
+  String get a11yTakePhoto => 'Fotoğraf çek';
+
+  @override
+  String get a11yRescan => 'Yeniden tara';
+
+  @override
+  String get a11yEditMerchant => 'Adı düzenle';
+
+  @override
+  String get readingTitle => 'Fişiniz okunuyor';
+
+  @override
+  String get readingSub =>
+      'Bu genellikle birkaç saniye sürer. Henüz hiçbir şey kaydedilmedi.';
+
+  @override
+  String get readingStepPhoto => 'Fotoğraf çekildi';
+
+  @override
+  String get readingStepMerchant => 'Mağaza ve tarih bulundu';
+
+  @override
+  String get readingStepItems => 'Ürünler okunuyor';
+
+  @override
+  String get readingStepCategories => 'Kategoriler öneriliyor';
+
+  @override
+  String get buttonCancel => 'Vazgeç';
+
+  @override
+  String get screenScanResult => 'Tarama Sonucu';
+
+  @override
+  String get failedTitle => 'Bu fişi okuyamadık';
+
+  @override
+  String get failedSub =>
+      'Fotoğraf bulanık ya da çok karanlık olabilir. Hiçbir şey kaydedilmedi.';
+
+  @override
+  String get failedTipsTitle => 'Daha iyi bir tarama için';
+
+  @override
+  String get tipLight => 'İyi ışık kullanın';
+
+  @override
+  String get tipLightSub => 'Yazının üstüne gölge düşmesin';
+
+  @override
+  String get tipFlat => 'Düz bir yere koyun';
+
+  @override
+  String get tipFlatSub => 'Katlanmış ve buruşmuş yerleri düzeltin';
+
+  @override
+  String get tipEdges => 'Dört kenar da görünsün';
+
+  @override
+  String get tipEdgesSub => 'Mağaza adı üstte, toplam altta';
+
+  @override
+  String get buttonRetakePhoto => 'Yeniden Çek';
+
+  @override
+  String get buttonEnterManually => 'Bunun yerine elle gir';
+
+  @override
+  String get screenReviewReceipt => 'Fişi Kontrol Et';
+
+  @override
+  String get receiptItemsTitle => 'Ürünler';
+
+  @override
+  String receiptItemsFound(int count) {
+    return '$count bulundu';
+  }
+
+  @override
+  String get receiptAddItem => 'Ürün ekle';
+
+  @override
+  String get confidenceCheck => 'Kontrol edin';
+
+  @override
+  String get confidenceNeedsYou => 'Size bağlı';
+
+  @override
+  String get chooseACategory => 'Bir kategori seçin';
+
+  @override
+  String quotedName(String name) {
+    return '“$name”';
+  }
+
+  @override
+  String get totalsMatch => 'Toplamlar tutuyor';
+
+  @override
+  String get totalsMatchSub => 'Ürünlerin toplamı fiş toplamına eşit';
+
+  @override
+  String get receiptNothingSaved => 'Onaylayana kadar hiçbir şey kaydedilmez.';
+
+  @override
+  String get buttonConfirmSave => 'Onayla ve Kaydet';
+
+  @override
+  String get chooseCategoryTitle => 'Kategori seçin';
+
+  @override
+  String itemNameAmount(String name, String amount) {
+    return '“$name” · $amount';
+  }
+
+  @override
+  String get categoryNewShort => 'Yeni';
+
+  @override
+  String get rememberThis => 'Bunu hatırla';
+
+  @override
+  String rememberThisSub(String name) {
+    return 'Bir dahaki sefere “$name” için bu kategoriyi kullan';
+  }
+
+  @override
+  String get buttonApply => 'Uygula';
+
+  @override
+  String get editItemTitle => 'Ürünü düzenle';
+
+  @override
+  String get addItemTitle => 'Ürün ekle';
+
+  @override
+  String get fieldPrice => 'Fiyat';
+
+  @override
+  String get buttonDeleteItem => 'Ürünü sil';
+
+  @override
+  String get buttonSaveItem => 'Ürünü kaydet';
+
+  @override
+  String get totalsMismatch => 'Toplamlar tutmuyor';
+
+  @override
+  String totalsMismatchSub(String items, String printed) {
+    return 'Ürünlerin toplamı $items · fişte $printed yazıyor';
+  }
+
+  @override
+  String get receiptMissing => 'Eksik';
+
+  @override
+  String get receiptExtra => 'Fazla';
+
+  @override
+  String get buttonAddMissingItem => 'Eksik ürünü ekle';
+
+  @override
+  String get buttonUseItemsTotal => 'Ürün toplamını kullan';
+
+  @override
+  String toastSavedItemsTotal(String amount) {
+    return '$amount kaydedildi, ürünlerin toplamı';
+  }
 }

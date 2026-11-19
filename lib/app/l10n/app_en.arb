@@ -1433,5 +1433,269 @@
   "toGetBackTitle": "To get back",
   "@toGetBackTitle": {
     "description": "[DERIVED] Debt detail summary label for Owed to me."
+  },
+  "screenScanReceipt": "Scan Receipt",
+  "@screenScanReceipt": {
+    "description": "[DESIGN: Capture, Reading]"
+  },
+  "scanHint": "Fit the whole receipt inside the frame",
+  "@scanHint": {
+    "description": "[DESIGN: Capture]"
+  },
+  "scanGallery": "Gallery",
+  "@scanGallery": {
+    "description": "[DESIGN: Capture]"
+  },
+  "scanManual": "Manual",
+  "@scanManual": {
+    "description": "[DESIGN: Capture]"
+  },
+  "a11yFlash": "Flash",
+  "@a11yFlash": {
+    "description": "[DERIVED] screen-reader label of the flash button."
+  },
+  "a11yTakePhoto": "Take photo",
+  "@a11yTakePhoto": {
+    "description": "[DERIVED] screen-reader label of the shutter."
+  },
+  "a11yRescan": "Scan again",
+  "@a11yRescan": {
+    "description": "[DERIVED] screen-reader label of the rescan button on Review Receipt."
+  },
+  "a11yEditMerchant": "Edit name",
+  "@a11yEditMerchant": {
+    "description": "[DERIVED] screen-reader label of the pencil next to the merchant."
+  },
+  "readingTitle": "Reading your receipt",
+  "@readingTitle": {
+    "description": "[DESIGN: Reading]"
+  },
+  "readingSub": "This usually takes a few seconds. Nothing is saved yet.",
+  "@readingSub": {
+    "description": "[DESIGN: Reading]"
+  },
+  "readingStepPhoto": "Photo captured",
+  "@readingStepPhoto": {
+    "description": "[DESIGN: Reading]"
+  },
+  "readingStepMerchant": "Found merchant and date",
+  "@readingStepMerchant": {
+    "description": "[DESIGN: Reading]"
+  },
+  "readingStepItems": "Reading items",
+  "@readingStepItems": {
+    "description": "[DESIGN: Reading]"
+  },
+  "readingStepCategories": "Suggesting categories",
+  "@readingStepCategories": {
+    "description": "[DESIGN: Reading]"
+  },
+  "buttonCancel": "Cancel",
+  "@buttonCancel": {
+    "description": "[DESIGN: Reading]"
+  },
+  "screenScanResult": "Scan Result",
+  "@screenScanResult": {
+    "description": "[DESIGN: Failed]"
+  },
+  "failedTitle": "We couldn't read this one",
+  "@failedTitle": {
+    "description": "[DESIGN: Failed]"
+  },
+  "failedSub": "The photo may be blurry or too dark. Nothing was saved.",
+  "@failedSub": {
+    "description": "[DESIGN: Failed]"
+  },
+  "failedTipsTitle": "For a better scan",
+  "@failedTipsTitle": {
+    "description": "[DESIGN: Failed]"
+  },
+  "tipLight": "Use good light",
+  "@tipLight": {
+    "description": "[DESIGN: Failed]"
+  },
+  "tipLightSub": "Avoid shadows over the text",
+  "@tipLightSub": {
+    "description": "[DESIGN: Failed]"
+  },
+  "tipFlat": "Lay it flat",
+  "@tipFlat": {
+    "description": "[DESIGN: Failed]"
+  },
+  "tipFlatSub": "Smooth out folds and creases",
+  "@tipFlatSub": {
+    "description": "[DESIGN: Failed]"
+  },
+  "tipEdges": "Fit all four edges",
+  "@tipEdges": {
+    "description": "[DESIGN: Failed]"
+  },
+  "tipEdgesSub": "Merchant at the top, total at the bottom",
+  "@tipEdgesSub": {
+    "description": "[DESIGN: Failed]"
+  },
+  "buttonRetakePhoto": "Retake Photo",
+  "@buttonRetakePhoto": {
+    "description": "[DESIGN: Failed]"
+  },
+  "buttonEnterManually": "Enter manually instead",
+  "@buttonEnterManually": {
+    "description": "[DESIGN: Failed]"
+  },
+  "screenReviewReceipt": "Review Receipt",
+  "@screenReviewReceipt": {
+    "description": "[DESIGN: Receipt]"
+  },
+  "receiptItemsTitle": "Items",
+  "@receiptItemsTitle": {
+    "description": "[DESIGN: Receipt]"
+  },
+  "receiptItemsFound": "{count} found",
+  "@receiptItemsFound": {
+    "description": "[DESIGN: Receipt]",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "receiptAddItem": "Add item",
+  "@receiptAddItem": {
+    "description": "[DESIGN: Receipt] Shown with a + icon."
+  },
+  "confidenceCheck": "Please check",
+  "@confidenceCheck": {
+    "description": "[DESIGN: Receipt]"
+  },
+  "confidenceNeedsYou": "Needs you",
+  "@confidenceNeedsYou": {
+    "description": "[DESIGN: Receipt]"
+  },
+  "chooseACategory": "Choose a category",
+  "@chooseACategory": {
+    "description": "[DESIGN: Receipt, ReceiptEditItem]"
+  },
+  "quotedName": "“{name}”",
+  "@quotedName": {
+    "description": "[DESIGN: Receipt] An item name the app could not read clearly.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "totalsMatch": "Totals match",
+  "@totalsMatch": {
+    "description": "[DESIGN: Receipt]"
+  },
+  "totalsMatchSub": "Items add up to the receipt total",
+  "@totalsMatchSub": {
+    "description": "[DESIGN: Receipt]"
+  },
+  "receiptNothingSaved": "Nothing is saved until you confirm.",
+  "@receiptNothingSaved": {
+    "description": "[DESIGN: Receipt]"
+  },
+  "buttonConfirmSave": "Confirm & Save",
+  "@buttonConfirmSave": {
+    "description": "[DESIGN: Receipt]"
+  },
+  "chooseCategoryTitle": "Choose category",
+  "@chooseCategoryTitle": {
+    "description": "[DESIGN: ReceiptCategory]"
+  },
+  "itemNameAmount": "“{name}” · {amount}",
+  "@itemNameAmount": {
+    "description": "[DESIGN: ReceiptCategory]",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryNewShort": "New",
+  "@categoryNewShort": {
+    "description": "[DESIGN: ReceiptCategory]"
+  },
+  "rememberThis": "Remember this",
+  "@rememberThis": {
+    "description": "[DESIGN: ReceiptCategory]"
+  },
+  "rememberThisSub": "Use this category for “{name}” next time",
+  "@rememberThisSub": {
+    "description": "[DESIGN: ReceiptCategory]",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buttonApply": "Apply",
+  "@buttonApply": {
+    "description": "[DESIGN: ReceiptCategory]"
+  },
+  "editItemTitle": "Edit item",
+  "@editItemTitle": {
+    "description": "[DESIGN: ReceiptEditItem]"
+  },
+  "addItemTitle": "Add item",
+  "@addItemTitle": {
+    "description": "[DERIVED] Edit item sheet opened empty from \"Add item\"."
+  },
+  "fieldPrice": "Price",
+  "@fieldPrice": {
+    "description": "[DESIGN: ReceiptEditItem]"
+  },
+  "buttonDeleteItem": "Delete item",
+  "@buttonDeleteItem": {
+    "description": "[DESIGN: ReceiptEditItem]"
+  },
+  "buttonSaveItem": "Save item",
+  "@buttonSaveItem": {
+    "description": "[DESIGN: ReceiptEditItem]"
+  },
+  "totalsMismatch": "Totals don't match",
+  "@totalsMismatch": {
+    "description": "[DESIGN: ReceiptMismatch]"
+  },
+  "totalsMismatchSub": "Items add up to {items} · receipt says {printed}",
+  "@totalsMismatchSub": {
+    "description": "[DESIGN: ReceiptMismatch]",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "printed": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptMissing": "Missing",
+  "@receiptMissing": {
+    "description": "[DESIGN: ReceiptMismatch]"
+  },
+  "receiptExtra": "Extra",
+  "@receiptExtra": {
+    "description": "[DERIVED] Items add up to more than the receipt total."
+  },
+  "buttonAddMissingItem": "Add missing item",
+  "@buttonAddMissingItem": {
+    "description": "[DESIGN: ReceiptMismatch]"
+  },
+  "buttonUseItemsTotal": "Use items total",
+  "@buttonUseItemsTotal": {
+    "description": "[DESIGN: ReceiptMismatch]"
+  },
+  "toastSavedItemsTotal": "Saved {amount}, the items total",
+  "@toastSavedItemsTotal": {
+    "description": "[DEC-F] toast after saving with totals that don't match.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

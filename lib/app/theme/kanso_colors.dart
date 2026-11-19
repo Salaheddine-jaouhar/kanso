@@ -1,4 +1,5 @@
 import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart' show Brightness;
 
 /// Kanso colour tokens, one set for light and one for dark
 /// (DESIGN_SYSTEM.md §2.1, §2.2, §2.4).
@@ -416,4 +417,137 @@ class KansoDonutColors {
     track: Color.fromRGBO(255, 255, 255, .06),
     disc: Color.fromRGBO(255, 255, 255, .04),
   );
+}
+
+/// Colours of the receipt scan screens (Capture, CaptureLight, Reading,
+/// Failed, Receipt boards). Dark values are read from the dark boards;
+/// where a board shows no dark variant they are [DERIVED].
+class KansoScanColors {
+  const KansoScanColors({
+    required this.cameraBg,
+    required this.cameraGlow,
+    required this.bracket,
+    required this.shutterRing,
+    required this.shutterDisc,
+    required this.shutterGlow,
+    required this.galleryTile,
+    required this.galleryIcon,
+    required this.stepDoneLabel,
+    required this.stepCurrentBg,
+    required this.stepCurrentRing,
+    required this.stepUpcomingBg,
+    required this.stepConnectorIdle,
+    required this.sureBg,
+    required this.sureText,
+    required this.checkBg,
+    required this.checkText,
+    required this.needsBg,
+    required this.needsText,
+  });
+
+  static KansoScanColors of(Brightness b) =>
+      b == Brightness.dark ? dark : light;
+
+  /// Camera screen background, top → bottom (light) / centre → edge (dark).
+  final List<Color> cameraBg;
+
+  /// Soft sage glow on the light camera screen (transparent in dark).
+  final Color cameraGlow;
+
+  /// Frame corner brackets.
+  final Color bracket;
+  final Color shutterRing;
+
+  /// Inner disc of the shutter (gradient).
+  final List<Color> shutterDisc;
+  final Color shutterGlow;
+  final Color galleryTile;
+  final Color galleryIcon;
+
+  // Reading steps (A4). Done circles use [KansoScanPaper.stepDone].
+  final Color stepDoneLabel;
+  final Color stepCurrentBg;
+  final Color stepCurrentRing;
+  final Color stepUpcomingBg;
+  final Color stepConnectorIdle;
+
+  // Confidence chips (Receipt board). Dots use [KansoScanPaper].
+  final Color sureBg;
+  final Color sureText;
+  final Color checkBg;
+  final Color checkText;
+  final Color needsBg;
+  final Color needsText;
+
+  static const KansoScanColors light = KansoScanColors(
+    cameraBg: [Color(0xFFE9E4D6), Color(0xFFDCD5C2)],
+    cameraGlow: Color.fromRGBO(159, 180, 150, .45),
+    bracket: Color(0xFF214536),
+    shutterRing: Color(0xFF214536),
+    shutterDisc: [Color(0xFF2D5441), Color(0xFF183428)],
+    shutterGlow: Color.fromRGBO(24, 52, 40, .25),
+    galleryTile: Color.fromRGBO(220, 214, 195, .7),
+    galleryIcon: Color(0xFF214536),
+    stepDoneLabel: Color(0xFF3F6B3A),
+    stepCurrentBg: Color.fromRGBO(148, 89, 47, .14),
+    stepCurrentRing: Color.fromRGBO(148, 89, 47, .12),
+    stepUpcomingBg: Color.fromRGBO(106, 111, 99, .14),
+    stepConnectorIdle: Color.fromRGBO(106, 111, 99, .35),
+    sureBg: Color.fromRGBO(111, 138, 106, .18),
+    sureText: Color(0xFF3F6B3A),
+    checkBg: Color.fromRGBO(201, 154, 107, .22),
+    checkText: Color(0xFF7A4A26),
+    needsBg: Color.fromRGBO(148, 89, 47, .14),
+    needsText: Color(0xFF94592F),
+  );
+
+  static const KansoScanColors dark = KansoScanColors(
+    cameraBg: [Color(0xFF1E2B24), Color(0xFF0E1210)],
+    cameraGlow: Color.fromRGBO(30, 43, 36, 0),
+    bracket: Color(0xFFE8CFAE),
+    shutterRing: Color(0xFFF3EFE6),
+    shutterDisc: [Color(0xFFF3EFE6), Color(0xFFF3EFE6)],
+    shutterGlow: Color.fromRGBO(232, 207, 174, .5),
+    galleryTile: Color(0xFF2B332E),
+    galleryIcon: Color(0xFFB9C8B4),
+    stepDoneLabel: Color(0xFF9FD0A6),
+    stepCurrentBg: Color.fromRGBO(201, 154, 107, .18),
+    stepCurrentRing: Color.fromRGBO(201, 154, 107, .12),
+    stepUpcomingBg: Color.fromRGBO(255, 255, 255, .08),
+    stepConnectorIdle: Color.fromRGBO(255, 255, 255, .18),
+    sureBg: Color.fromRGBO(159, 208, 166, .14),
+    sureText: Color(0xFF9FD0A6),
+    checkBg: Color.fromRGBO(201, 154, 107, .22),
+    checkText: Color(0xFFE3B98F),
+    needsBg: Color.fromRGBO(211, 154, 106, .16),
+    needsText: Color(0xFFD39A6A),
+  );
+}
+
+/// Colours that are the same in both themes on the scan screens.
+abstract final class KansoScanPaper {
+  /// The receipt paper (stays light in dark mode, as on the boards).
+  static const Color paper = Color(0xFFFFFDF8);
+  static const Color paperLine = Color(0xFFD6CCB8);
+  static const Color paperTotal = Color(0xFF9CAB94);
+  static const Color paperBorder = Color.fromRGBO(33, 69, 54, .10);
+
+  /// Scan line and its band (A3).
+  static const Color scanLine = Color(0xFFC99A6B);
+  static const Color scanBand = Color.fromRGBO(201, 154, 107, .45);
+  static const Color scanBandFade = Color.fromRGBO(201, 154, 107, 0);
+  static const Color scanGlow = Color.fromRGBO(201, 154, 107, .9);
+
+  /// Finished reading step circle and connector.
+  static const Color stepDone = Color(0xFF4F7D61);
+  static const Color stepCurrent = Color(0xFF94592F);
+
+  /// "!" badge on S22.
+  static const Color failedBadge = Color(0xFF94592F);
+  static const Color onBadge = Color(0xFFFFFFFF);
+
+  // Confidence dots.
+  static const Color sureDot = Color(0xFF6F8A6A);
+  static const Color checkDot = Color(0xFFC99A6B);
+  static const Color needsDot = Color(0xFF94592F);
 }
