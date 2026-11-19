@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 
 import '../db/app_database.dart';
@@ -14,7 +16,11 @@ const String demoAssetPath = 'assets/demo/demo_dataset.json';
 ///
 /// [db] must be the demo database (`kanso_demo.sqlite`).
 Future<StartResult> loadDemo(AppDatabase db, DateTime demoNow) async {
-  final json = await rootBundle.loadString(demoAssetPath);
+  // Read the bytes and decode here: `loadString` would hand a file this
+  // size to a background isolate, which is slower to start and does not
+  // run inside widget tests.
+  final bytes = await rootBundle.load(demoAssetPath);
+  final json = utf8.decode(bytes.buffer.asUint8List());
   await DemoSeeder(db).seed(DemoDataset.parse(json));
   return AppStartService(db).run(demoNow);
 }

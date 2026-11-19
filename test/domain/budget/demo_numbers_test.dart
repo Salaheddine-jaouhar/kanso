@@ -23,6 +23,13 @@ void main() {
     demoNumberTests(DemoFixture.load);
   });
 
+  group('Wallet view (O-15)', () {
+    test('Robot project spending by category: Shopping 780', () {
+      final split = walletSpendByCategory(demo.data, 'w_robot');
+      expect(split, [('shopping', const Money.lira(780))]);
+    });
+  });
+
   group('Edge cases', () {
     test('last day of the period: "Last day", no per-day amount', () {
       final f = engine.periodFigures(

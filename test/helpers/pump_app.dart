@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kanso/app/app_mode.dart';
@@ -24,6 +25,8 @@ class TestApp {
     tester.view.physicalSize = phoneSize * tester.view.devicePixelRatio;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(() async {
+      // Remove the app first, so nothing listens to a closed database.
+      await tester.pumpWidget(const SizedBox.shrink());
       for (final db in databases.values) {
         await tester.runAsync(db.close);
       }
@@ -59,5 +62,13 @@ class TestApp {
       );
       await tester.pump(const Duration(milliseconds: 100));
     }
+  }
+
+  /// Scrolls [f] into view, taps it and waits.
+  static Future<void> tap(WidgetTester tester, Finder f) async {
+    await tester.ensureVisible(f);
+    await tester.pump();
+    await tester.tap(f);
+    await settle(tester);
   }
 }

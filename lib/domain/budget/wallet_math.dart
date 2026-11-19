@@ -43,3 +43,27 @@ WalletFigures computeWalletFigures(BudgetData data, String walletId) {
 /// budget can never go below what is already spent (§8, T25).
 bool canMoveOutOfWallet(WalletFigures wallet, Money amount) =>
     amount.isPositive && amount <= wallet.remaining;
+
+/// What a wallet's money was spent on, by **main** category, largest
+/// first (dashboard wallet view, O-15). Receipt lines count by their own
+/// categories, like everywhere else.
+List<(String, Money)> walletSpendByCategory(BudgetData data, String walletId) {
+  final byCategory = <String, Money>{};
+  void add(String categoryId, Money m) {
+    final main = data.mainCategoryOf(categoryId);
+    byCategory[main] = (byCategory[main] ?? Money.zero) + m;
+  }
+
+  for (final t in data.transactions) {
+    if (t.kind != TxnKind.expense || t.fromAccountId != walletId) continue;
+    if (t.items.isEmpty) {
+      add(t.categoryId ?? data.uncategorizedId, t.amount);
+    } else {
+      for (final item in t.items) {
+        add(item.categoryId, item.amount);
+      }
+    }
+  }
+  return [for (final e in byCategory.entries) (e.key, e.value)]
+    ..sort((a, b) => b.$2.compareTo(a.$2));
+}

@@ -30,6 +30,7 @@ export 'period_figures.dart' show DayLine, PeriodFigures;
 export 'reports.dart' show DonutData, PeriodReport, SliceAmount;
 export 'slices.dart';
 export 'wallet_math.dart' show WalletFigures, canMoveOutOfWallet;
+export 'wallet_math.dart' show walletSpendByCategory;
 
 class BudgetEngine {
   BudgetEngine(this.data);

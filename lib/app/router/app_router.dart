@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/dev_data/dev_data_screen.dart';
 import '../../features/dev_gallery/component_gallery_screen.dart';
 import '../../features/onboarding/screens/setup_balances_screen.dart';
@@ -82,7 +83,7 @@ const List<PlaceholderLink> _moreLinks = [
   PlaceholderLink('S39', AppRoutes.budgetLimits),
 ];
 
-/// Debug builds: the developer tools are reachable from Home.
+/// Debug builds: the developer tools are reachable from More.
 const List<PlaceholderLink> _devLinks = [
   PlaceholderLink('dev', AppRoutes.devData),
   PlaceholderLink('dev', AppRoutes.devGallery),
@@ -124,11 +125,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         navigatorContainerBuilder: (context, shell, children) =>
             ShellScaffold(shell: shell, children: children),
         branches: [
-          _tab(
-            AppRoutes.home,
-            'S06–S08',
-            (l10n) => l10n.navHome,
-            links: kDebugMode ? _devLinks : const [],
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.home,
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage(child: DashboardScreen()),
+              ),
+            ],
           ),
           _tab(AppRoutes.activity, 'S27–S29', (l10n) => l10n.navActivity),
           _tab(AppRoutes.budget, 'S34–S37', (l10n) => l10n.navBudget),
@@ -136,7 +140,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             AppRoutes.more,
             'S40',
             (l10n) => l10n.navMore,
-            links: _moreLinks,
+            links: [..._moreLinks, if (kDebugMode) ..._devLinks],
           ),
         ],
       ),

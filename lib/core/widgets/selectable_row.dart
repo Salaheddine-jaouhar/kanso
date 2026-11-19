@@ -21,6 +21,7 @@ class SelectableRow extends StatelessWidget {
     this.leading,
     this.subtitle,
     this.titleBadge,
+    this.showRadio = true,
   });
 
   final String title;
@@ -29,6 +30,9 @@ class SelectableRow extends StatelessWidget {
   final Widget? leading;
   final String? subtitle;
   final Widget? titleBadge;
+
+  /// False for action rows such as "+ New wallet" (no radio circle).
+  final bool showRadio;
 
   static const double _check = 26;
   static const double _checkIcon = 16;
@@ -103,27 +107,29 @@ class SelectableRow extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: KansoSpacing.ml),
-            AnimatedContainer(
-              duration: context.motion.fast,
-              width: _check,
-              height: _check,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: selected ? c.primary : null,
-                border: selected
-                    ? null
-                    : Border.all(color: c.textSecondary, width: _ringWidth),
+            if (showRadio) ...[
+              const SizedBox(width: KansoSpacing.ml),
+              AnimatedContainer(
+                duration: context.motion.fast,
+                width: _check,
+                height: _check,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: selected ? c.primary : null,
+                  border: selected
+                      ? null
+                      : Border.all(color: c.textSecondary, width: _ringWidth),
+                ),
+                child: selected
+                    ? KansoIcon(
+                        KansoIcons.check,
+                        color: c.onPrimary,
+                        size: _checkIcon,
+                      )
+                    : null,
               ),
-              child: selected
-                  ? KansoIcon(
-                      KansoIcons.check,
-                      color: c.onPrimary,
-                      size: _checkIcon,
-                    )
-                  : null,
-            ),
+            ],
           ],
         ),
       ),

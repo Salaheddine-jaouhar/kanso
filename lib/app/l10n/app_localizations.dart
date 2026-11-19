@@ -991,6 +991,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stay in the demo'**
   String get buttonStayInDemo;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String greetingMorning(String name);
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String greetingAfternoon(String name);
+
+  /// Greeting when no name was given (DEC-D). Morning 05–12, afternoon 12–18, evening 18–05 [DERIVED].
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greetingMorningNoName;
+
+  /// No description provided for @greetingAfternoonNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greetingAfternoonNoName;
+
+  /// No description provided for @greetingEveningNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greetingEveningNoName;
+
+  /// No description provided for @heroRemainingInWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining in wallet'**
+  String get heroRemainingInWallet;
+
+  /// No description provided for @heroWalletBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} wallet budget'**
+  String heroWalletBudget(String amount);
+
+  /// Empty dashboard (S08): "₺28.000 budget".
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} budget'**
+  String heroBudget(String amount);
+
+  /// No description provided for @comingUpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} still to pay this month · counted in your budget'**
+  String comingUpSub(String amount);
+
+  /// No description provided for @budgetByCategorySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your {amount} of everyday spending went'**
+  String budgetByCategorySub(String amount);
+
+  /// Derived: Budget by category card in the wallet view of the dashboard (O-15).
+  ///
+  /// In en, this message translates to:
+  /// **'Where your {amount} of wallet spending went'**
+  String walletByCategorySub(String amount);
+
+  /// No description provided for @startHereTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get startHereTitle;
+
+  /// No description provided for @startHereSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first week with Kanso'**
+  String get startHereSub;
+
+  /// No description provided for @startFirstExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first expense'**
+  String get startFirstExpense;
+
+  /// No description provided for @startFirstExpenseSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes about five seconds'**
+  String get startFirstExpenseSub;
+
+  /// No description provided for @startScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a receipt'**
+  String get startScan;
+
+  /// No description provided for @startScanSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanso reads the items for you'**
+  String get startScanSub;
+
+  /// No description provided for @startRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a recurring payment'**
+  String get startRecurring;
+
+  /// No description provided for @startRecurringSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent, loan, subscriptions'**
+  String get startRecurringSub;
+
+  /// No description provided for @switchMainSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly · {left} left of {total}'**
+  String switchMainSub(String left, String total);
+
+  /// No description provided for @switchWalletSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet · {left} left of {total}'**
+  String switchWalletSub(String left, String total);
+
+  /// No description provided for @newWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'New wallet'**
+  String get newWallet;
+
+  /// No description provided for @txnStartingBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting balance'**
+  String get txnStartingBalance;
+
+  /// No description provided for @txnMonthEndLeftover.
+  ///
+  /// In en, this message translates to:
+  /// **'Month-end leftover'**
+  String get txnMonthEndLeftover;
+
+  /// No description provided for @txnSplitCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} + {second}'**
+  String txnSplitCategories(String first, String second);
+
+  /// No description provided for @newMonthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New month, fresh start'**
+  String get newMonthTitle;
+
+  /// No description provided for @newMonthLeftover.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left over from {month} moved to Savings.'**
+  String newMonthLeftover(String amount, String month);
+
+  /// No description provided for @newMonthOverspent.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} ended {amount} over budget. Nothing was taken from Savings.'**
+  String newMonthOverspent(String month, String amount);
+
+  /// No description provided for @newMonthFixedBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed bills this month: {amount}'**
+  String newMonthFixedBills(String amount);
+
+  /// No description provided for @buttonStartMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the month'**
+  String get buttonStartMonth;
+
+  /// No description provided for @a11yHiddenAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts hidden. Tap to show.'**
+  String get a11yHiddenAmounts;
+
+  /// Hero day line on the period's last day (FINANCIAL_LOGIC §5.2: "Last day" + the full remaining amount). Derived wording.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day · {amount} left'**
+  String heroLastDay(String amount);
 }
 
 class _AppLocalizationsDelegate

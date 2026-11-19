@@ -25,6 +25,8 @@ Future<T?> showKansoSheet<T>({
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
+    // Above everything, including the floating bottom bar of the tabs.
+    useRootNavigator: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
     elevation: 0,

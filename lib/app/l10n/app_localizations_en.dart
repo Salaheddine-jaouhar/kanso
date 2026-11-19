@@ -558,4 +558,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get buttonStayInDemo => 'Stay in the demo';
+
+  @override
+  String greetingMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String greetingAfternoon(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String get greetingMorningNoName => 'Good morning';
+
+  @override
+  String get greetingAfternoonNoName => 'Good afternoon';
+
+  @override
+  String get greetingEveningNoName => 'Good evening';
+
+  @override
+  String get heroRemainingInWallet => 'Remaining in wallet';
+
+  @override
+  String heroWalletBudget(String amount) {
+    return '$amount wallet budget';
+  }
+
+  @override
+  String heroBudget(String amount) {
+    return '$amount budget';
+  }
+
+  @override
+  String comingUpSub(String amount) {
+    return '$amount still to pay this month · counted in your budget';
+  }
+
+  @override
+  String budgetByCategorySub(String amount) {
+    return 'Where your $amount of everyday spending went';
+  }
+
+  @override
+  String walletByCategorySub(String amount) {
+    return 'Where your $amount of wallet spending went';
+  }
+
+  @override
+  String get startHereTitle => 'Start here';
+
+  @override
+  String get startHereSub => 'Your first week with Kanso';
+
+  @override
+  String get startFirstExpense => 'Add your first expense';
+
+  @override
+  String get startFirstExpenseSub => 'Takes about five seconds';
+
+  @override
+  String get startScan => 'Scan a receipt';
+
+  @override
+  String get startScanSub => 'Kanso reads the items for you';
+
+  @override
+  String get startRecurring => 'Add a recurring payment';
+
+  @override
+  String get startRecurringSub => 'Rent, loan, subscriptions';
+
+  @override
+  String switchMainSub(String left, String total) {
+    return 'Monthly · $left left of $total';
+  }
+
+  @override
+  String switchWalletSub(String left, String total) {
+    return 'Wallet · $left left of $total';
+  }
+
+  @override
+  String get newWallet => 'New wallet';
+
+  @override
+  String get txnStartingBalance => 'Starting balance';
+
+  @override
+  String get txnMonthEndLeftover => 'Month-end leftover';
+
+  @override
+  String txnSplitCategories(String first, String second) {
+    return '$first + $second';
+  }
+
+  @override
+  String get newMonthTitle => 'New month, fresh start';
+
+  @override
+  String newMonthLeftover(String amount, String month) {
+    return '$amount left over from $month moved to Savings.';
+  }
+
+  @override
+  String newMonthOverspent(String month, String amount) {
+    return '$month ended $amount over budget. Nothing was taken from Savings.';
+  }
+
+  @override
+  String newMonthFixedBills(String amount) {
+    return 'Fixed bills this month: $amount';
+  }
+
+  @override
+  String get buttonStartMonth => 'Start the month';
+
+  @override
+  String get a11yHiddenAmounts => 'Amounts hidden. Tap to show.';
+
+  @override
+  String heroLastDay(String amount) {
+    return 'Last day · $amount left';
+  }
 }

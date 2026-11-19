@@ -321,5 +321,156 @@
   "buttonStayInDemo": "Stay in the demo",
   "@buttonStayInDemo": {
     "description": "Derived copy: second button of the Exit demo sheet."
+  },
+  "greetingMorning": "Good morning, {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "Good afternoon, {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingMorningNoName": "Good morning",
+  "@greetingMorningNoName": {
+    "description": "Greeting when no name was given (DEC-D). Morning 05–12, afternoon 12–18, evening 18–05 [DERIVED]."
+  },
+  "greetingAfternoonNoName": "Good afternoon",
+  "greetingEveningNoName": "Good evening",
+  "heroRemainingInWallet": "Remaining in wallet",
+  "heroWalletBudget": "{amount} wallet budget",
+  "@heroWalletBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "heroBudget": "{amount} budget",
+  "@heroBudget": {
+    "description": "Empty dashboard (S08): \"₺28.000 budget\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "comingUpSub": "{amount} still to pay this month · counted in your budget",
+  "@comingUpSub": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetByCategorySub": "Where your {amount} of everyday spending went",
+  "@budgetByCategorySub": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletByCategorySub": "Where your {amount} of wallet spending went",
+  "@walletByCategorySub": {
+    "description": "Derived: Budget by category card in the wallet view of the dashboard (O-15).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "startHereTitle": "Start here",
+  "startHereSub": "Your first week with Kanso",
+  "startFirstExpense": "Add your first expense",
+  "startFirstExpenseSub": "Takes about five seconds",
+  "startScan": "Scan a receipt",
+  "startScanSub": "Kanso reads the items for you",
+  "startRecurring": "Add a recurring payment",
+  "startRecurringSub": "Rent, loan, subscriptions",
+  "switchMainSub": "Monthly · {left} left of {total}",
+  "@switchMainSub": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "switchWalletSub": "Wallet · {left} left of {total}",
+  "@switchWalletSub": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "newWallet": "New wallet",
+  "txnStartingBalance": "Starting balance",
+  "txnMonthEndLeftover": "Month-end leftover",
+  "txnSplitCategories": "{first} + {second}",
+  "@txnSplitCategories": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "newMonthTitle": "New month, fresh start",
+  "newMonthLeftover": "{amount} left over from {month} moved to Savings.",
+  "@newMonthLeftover": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "newMonthOverspent": "{month} ended {amount} over budget. Nothing was taken from Savings.",
+  "@newMonthOverspent": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newMonthFixedBills": "Fixed bills this month: {amount}",
+  "@newMonthFixedBills": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "buttonStartMonth": "Start the month",
+  "a11yHiddenAmounts": "Amounts hidden. Tap to show.",
+  "heroLastDay": "Last day · {amount} left",
+  "@heroLastDay": {
+    "description": "Hero day line on the period's last day (FINANCIAL_LOGIC §5.2: \"Last day\" + the full remaining amount). Derived wording.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

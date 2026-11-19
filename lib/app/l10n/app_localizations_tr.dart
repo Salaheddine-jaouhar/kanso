@@ -547,4 +547,128 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get buttonStayInDemo => 'Demoda kal';
+
+  @override
+  String greetingMorning(String name) {
+    return 'Günaydın, $name';
+  }
+
+  @override
+  String greetingAfternoon(String name) {
+    return 'İyi günler, $name';
+  }
+
+  @override
+  String get greetingMorningNoName => 'Günaydın';
+
+  @override
+  String get greetingAfternoonNoName => 'İyi günler';
+
+  @override
+  String get greetingEveningNoName => 'İyi akşamlar';
+
+  @override
+  String get heroRemainingInWallet => 'Cüzdanda kalan';
+
+  @override
+  String heroWalletBudget(String amount) {
+    return '$amount cüzdan bütçesi';
+  }
+
+  @override
+  String heroBudget(String amount) {
+    return '$amount bütçe';
+  }
+
+  @override
+  String comingUpSub(String amount) {
+    return 'Bu ay ödenecek $amount · bütçende sayıldı';
+  }
+
+  @override
+  String budgetByCategorySub(String amount) {
+    return 'Günlük harcamandaki $amount nereye gitti';
+  }
+
+  @override
+  String walletByCategorySub(String amount) {
+    return 'Cüzdandan harcanan $amount nereye gitti';
+  }
+
+  @override
+  String get startHereTitle => 'Buradan başla';
+
+  @override
+  String get startHereSub => 'Kanso ile ilk haftan';
+
+  @override
+  String get startFirstExpense => 'İlk harcamanı ekle';
+
+  @override
+  String get startFirstExpenseSub => 'Yaklaşık beş saniye sürer';
+
+  @override
+  String get startScan => 'Fiş tara';
+
+  @override
+  String get startScanSub => 'Kanso ürünleri senin için okur';
+
+  @override
+  String get startRecurring => 'Düzenli ödeme ekle';
+
+  @override
+  String get startRecurringSub => 'Kira, kredi, abonelikler';
+
+  @override
+  String switchMainSub(String left, String total) {
+    return 'Aylık · $total içinden $left kaldı';
+  }
+
+  @override
+  String switchWalletSub(String left, String total) {
+    return 'Cüzdan · $total içinden $left kaldı';
+  }
+
+  @override
+  String get newWallet => 'Yeni cüzdan';
+
+  @override
+  String get txnStartingBalance => 'Başlangıç bakiyesi';
+
+  @override
+  String get txnMonthEndLeftover => 'Ay sonu artanı';
+
+  @override
+  String txnSplitCategories(String first, String second) {
+    return '$first + $second';
+  }
+
+  @override
+  String get newMonthTitle => 'Yeni ay, yeni başlangıç';
+
+  @override
+  String newMonthLeftover(String amount, String month) {
+    return '$month ayından kalan $amount Birikim\'e aktarıldı.';
+  }
+
+  @override
+  String newMonthOverspent(String month, String amount) {
+    return '$month bütçeyi $amount aşarak bitti. Birikim\'den bir şey alınmadı.';
+  }
+
+  @override
+  String newMonthFixedBills(String amount) {
+    return 'Bu ayın sabit giderleri: $amount';
+  }
+
+  @override
+  String get buttonStartMonth => 'Aya başla';
+
+  @override
+  String get a11yHiddenAmounts => 'Tutarlar gizli. Göstermek için dokun.';
+
+  @override
+  String heroLastDay(String amount) {
+    return 'Son gün · $amount kaldı';
+  }
 }

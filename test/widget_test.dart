@@ -10,6 +10,7 @@ import 'package:kanso/data/repositories/recurring_repository.dart';
 import 'package:kanso/data/repositories/settings_repository.dart';
 import 'package:kanso/data/repositories/transactions_repository.dart';
 import 'package:kanso/domain/models/transaction.dart';
+import 'package:kanso/features/dashboard/dashboard_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'helpers/pump_app.dart';
@@ -183,7 +184,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await TestApp.settle(tester);
-    expect(find.text('S06–S08'), findsOneWidget); // Home
+    expect(find.byType(DashboardScreen), findsOneWidget); // Home
   });
 
   testWidgets('tabs keep their scroll position', (tester) async {

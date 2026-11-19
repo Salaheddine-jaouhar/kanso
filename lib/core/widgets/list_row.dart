@@ -44,6 +44,7 @@ class ListRow extends StatelessWidget {
   /// Right-hand content, usually a [RowValue].
   final Widget? trailing;
   final bool chevron;
+
   /// Draws the line **above** this row. False for the first row in a card
   /// (in a loop: `showDivider: i > 0`).
   final bool showDivider;
