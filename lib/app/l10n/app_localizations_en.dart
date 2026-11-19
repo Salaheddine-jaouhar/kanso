@@ -1555,4 +1555,254 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noTargetDate => 'No target date';
+
+  @override
+  String get youOwe => 'You owe';
+
+  @override
+  String get owedToYou => 'Owed to you';
+
+  @override
+  String debtsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count debts',
+      one: '1 debt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nextPayment(String amount, String date) {
+    return 'Next payment $amount · $date';
+  }
+
+  @override
+  String expectedBack(String amount, String date) {
+    return 'Expected back $amount · $date';
+  }
+
+  @override
+  String paymentsLeftMonthly(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments left',
+      one: '1 payment left',
+    );
+    return '$_temp0 · $amount a month';
+  }
+
+  @override
+  String get noDueDate => 'no due date';
+
+  @override
+  String dueDateLabel(String date) {
+    return 'due $date';
+  }
+
+  @override
+  String lentOn(String date) {
+    return 'Lent $date';
+  }
+
+  @override
+  String backBy(String date) {
+    return 'back by $date';
+  }
+
+  @override
+  String get debtLeft => 'left';
+
+  @override
+  String get toGetBack => 'to get back';
+
+  @override
+  String percentPaid(String percent) {
+    return '$percent paid';
+  }
+
+  @override
+  String percentReceived(String percent) {
+    return '$percent received';
+  }
+
+  @override
+  String amountTotal(String amount) {
+    return '$amount total';
+  }
+
+  @override
+  String get debtPaidOff => 'Paid off';
+
+  @override
+  String get owedNote =>
+      'When someone pays you back, you choose whether to add it to this month\'s budget. If you do, your budget and remaining both go up.';
+
+  @override
+  String get addDebt => 'Add debt';
+
+  @override
+  String get addMoneyLent => 'Add money I lent';
+
+  @override
+  String get emptyOweTitle => 'You owe nothing';
+
+  @override
+  String get emptyOweText =>
+      'Loans and money you borrowed will show up here. Repayments count against your monthly budget.';
+
+  @override
+  String get emptyOwedTitle => 'No one owes you';
+
+  @override
+  String get emptyOwedText => 'Money you lend will show up here.';
+
+  @override
+  String get stillToPay => 'Still to pay';
+
+  @override
+  String paidOfTotal(String paid) {
+    return '$paid paid';
+  }
+
+  @override
+  String receivedOfTotal(String received) {
+    return '$received received';
+  }
+
+  @override
+  String paymentsLeftLast(int count, String month) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments left',
+      one: '1 payment left',
+    );
+    return '$_temp0 · last one $month';
+  }
+
+  @override
+  String linkedRecurringNote(String name) {
+    return 'Linked to your $name recurring payment. Paying it there also updates this debt.';
+  }
+
+  @override
+  String get buttonRecordPayment => 'Record payment';
+
+  @override
+  String get actionEditDebt => 'Edit debt';
+
+  @override
+  String get cardPayments => 'Payments';
+
+  @override
+  String get installmentPaid => 'Installment paid';
+
+  @override
+  String get paidBack => 'Paid back';
+
+  @override
+  String get moneyReceived => 'Money received';
+
+  @override
+  String get moneyLent => 'Money lent';
+
+  @override
+  String payBackTitle(String name) {
+    return 'Pay back $name';
+  }
+
+  @override
+  String receiveTitle(String name) {
+    return 'Money back from $name';
+  }
+
+  @override
+  String amountLeftShort(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get receivedIn2 => 'Received in';
+
+  @override
+  String debtPayBudgetNote(String from, String to) {
+    return 'Counts against this month\'s budget: your remaining goes from $from to $to.';
+  }
+
+  @override
+  String get debtPayOutsideNote =>
+      'Only reduces the debt. Your budget doesn\'t change.';
+
+  @override
+  String get debtPayTooMuch => 'That\'s more than what is left.';
+
+  @override
+  String get screenNewDebt => 'New debt';
+
+  @override
+  String get screenEditDebt => 'Edit debt';
+
+  @override
+  String get fieldWho => 'Who';
+
+  @override
+  String get fieldTotalAmount => 'Total amount';
+
+  @override
+  String get fieldAmountLent => 'Amount lent';
+
+  @override
+  String get fieldDueDate => 'Due date';
+
+  @override
+  String get noDueDateField => 'No due date';
+
+  @override
+  String get monthlyInstallments => 'Monthly installments';
+
+  @override
+  String get monthlyInstallmentsSub =>
+      'Turn on for loans. Adds a recurring payment.';
+
+  @override
+  String get fieldInstallmentAmount => 'Each installment';
+
+  @override
+  String get notePlaceholderDebt => 'For the laptop repair';
+
+  @override
+  String get lentFrom => 'Lent from';
+
+  @override
+  String get dateLent => 'Date lent';
+
+  @override
+  String get buttonSaveDebt => 'Save debt';
+
+  @override
+  String get buttonDeleteDebt => 'Delete debt';
+
+  @override
+  String get deleteDebtMessage =>
+      'Payments stay in Activity. A linked recurring payment is stopped too. This can\'t be undone.';
+
+  @override
+  String get debtLoanCategory => 'Loan';
+
+  @override
+  String get toGetBackTitle => 'To get back';
 }

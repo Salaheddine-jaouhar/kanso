@@ -1476,4 +1476,229 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noTargetDate => 'Hedef tarih yok';
+
+  @override
+  String get youOwe => 'Borcun';
+
+  @override
+  String get owedToYou => 'Sana borçlu olunan';
+
+  @override
+  String debtsCount(int count) {
+    return '$count borç';
+  }
+
+  @override
+  String peopleCount(int count) {
+    return '$count kişi';
+  }
+
+  @override
+  String nextPayment(String amount, String date) {
+    return 'Sonraki ödeme $amount · $date';
+  }
+
+  @override
+  String expectedBack(String amount, String date) {
+    return 'Beklenen geri ödeme $amount · $date';
+  }
+
+  @override
+  String paymentsLeftMonthly(int count, String amount) {
+    return '$count ödeme kaldı · ayda $amount';
+  }
+
+  @override
+  String get noDueDate => 'son tarih yok';
+
+  @override
+  String dueDateLabel(String date) {
+    return 'son tarih $date';
+  }
+
+  @override
+  String lentOn(String date) {
+    return '$date tarihinde verildi';
+  }
+
+  @override
+  String backBy(String date) {
+    return '$date tarihine kadar geri';
+  }
+
+  @override
+  String get debtLeft => 'kaldı';
+
+  @override
+  String get toGetBack => 'geri alınacak';
+
+  @override
+  String percentPaid(String percent) {
+    return '$percent ödendi';
+  }
+
+  @override
+  String percentReceived(String percent) {
+    return '$percent alındı';
+  }
+
+  @override
+  String amountTotal(String amount) {
+    return '$amount toplam';
+  }
+
+  @override
+  String get debtPaidOff => 'Ödendi';
+
+  @override
+  String get owedNote =>
+      'Biri sana geri ödediğinde, bunu bu ayın bütçesine ekleyip eklemeyeceğini sen seçersin. Eklersen bütçen ve kalan tutarın birlikte artar.';
+
+  @override
+  String get addDebt => 'Borç ekle';
+
+  @override
+  String get addMoneyLent => 'Verdiğim parayı ekle';
+
+  @override
+  String get emptyOweTitle => 'Hiç borcun yok';
+
+  @override
+  String get emptyOweText =>
+      'Krediler ve borç aldığın para burada görünür. Geri ödemeler aylık bütçenden düşülür.';
+
+  @override
+  String get emptyOwedTitle => 'Kimse sana borçlu değil';
+
+  @override
+  String get emptyOwedText => 'Borç verdiğin para burada görünür.';
+
+  @override
+  String get stillToPay => 'Ödenecek';
+
+  @override
+  String paidOfTotal(String paid) {
+    return '$paid ödendi';
+  }
+
+  @override
+  String receivedOfTotal(String received) {
+    return '$received alındı';
+  }
+
+  @override
+  String paymentsLeftLast(int count, String month) {
+    return '$count ödeme kaldı · sonuncusu $month';
+  }
+
+  @override
+  String linkedRecurringNote(String name) {
+    return '$name düzenli ödemene bağlı. Orada ödemek bu borcu da günceller.';
+  }
+
+  @override
+  String get buttonRecordPayment => 'Ödeme kaydet';
+
+  @override
+  String get actionEditDebt => 'Borcu düzenle';
+
+  @override
+  String get cardPayments => 'Ödemeler';
+
+  @override
+  String get installmentPaid => 'Taksit ödendi';
+
+  @override
+  String get paidBack => 'Geri ödendi';
+
+  @override
+  String get moneyReceived => 'Para alındı';
+
+  @override
+  String get moneyLent => 'Borç verildi';
+
+  @override
+  String payBackTitle(String name) {
+    return '$name borcunu öde';
+  }
+
+  @override
+  String receiveTitle(String name) {
+    return '$name kişisinden geri ödeme';
+  }
+
+  @override
+  String amountLeftShort(String amount) {
+    return '$amount kaldı';
+  }
+
+  @override
+  String get receivedIn2 => 'Geldiği hesap';
+
+  @override
+  String debtPayBudgetNote(String from, String to) {
+    return 'Bu ayın bütçesinden düşülür: kalan tutarın $from değerinden $to değerine iner.';
+  }
+
+  @override
+  String get debtPayOutsideNote => 'Yalnızca borcu azaltır. Bütçen değişmez.';
+
+  @override
+  String get debtPayTooMuch => 'Bu, kalan tutardan fazla.';
+
+  @override
+  String get screenNewDebt => 'Yeni borç';
+
+  @override
+  String get screenEditDebt => 'Borcu düzenle';
+
+  @override
+  String get fieldWho => 'Kim';
+
+  @override
+  String get fieldTotalAmount => 'Toplam tutar';
+
+  @override
+  String get fieldAmountLent => 'Verilen tutar';
+
+  @override
+  String get fieldDueDate => 'Son tarih';
+
+  @override
+  String get noDueDateField => 'Son tarih yok';
+
+  @override
+  String get monthlyInstallments => 'Aylık taksitler';
+
+  @override
+  String get monthlyInstallmentsSub =>
+      'Krediler için aç. Düzenli bir ödeme ekler.';
+
+  @override
+  String get fieldInstallmentAmount => 'Taksit tutarı';
+
+  @override
+  String get notePlaceholderDebt => 'Dizüstü tamiri için';
+
+  @override
+  String get lentFrom => 'Hangi hesaptan';
+
+  @override
+  String get dateLent => 'Verildiği tarih';
+
+  @override
+  String get buttonSaveDebt => 'Borcu kaydet';
+
+  @override
+  String get buttonDeleteDebt => 'Borcu sil';
+
+  @override
+  String get deleteDebtMessage =>
+      'Ödemeler Hareketler\'de kalır. Bağlı düzenli ödeme de durdurulur. Bu işlem geri alınamaz.';
+
+  @override
+  String get debtLoanCategory => 'Kredi';
+
+  @override
+  String get toGetBackTitle => 'Geri alınacak';
 }

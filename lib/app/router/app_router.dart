@@ -14,6 +14,9 @@ import '../../features/budget/edit_limits_screen.dart';
 import '../../features/categories/categories_screen.dart';
 import '../../features/categories/category_form_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
+import '../../features/debts/debt_detail_screen.dart';
+import '../../features/debts/debt_form_screen.dart';
+import '../../features/debts/debts_screen.dart';
 import '../../features/dev_data/dev_data_screen.dart';
 import '../../features/dev_gallery/component_gallery_screen.dart';
 import '../../features/goals/goal_detail_screen.dart';
@@ -47,10 +50,6 @@ const List<(String, String)> _placeholderRoutes = [
   (AppRoutes.scanReading, 'S21'),
   (AppRoutes.scanReview, 'S23 / S24'),
   (AppRoutes.scanFailed, 'S22'),
-  (AppRoutes.debts, 'S59–S62'),
-  (AppRoutes.debtNew, 'S65'),
-  ('/debts/:id', 'S63'),
-  ('/debts/:id/edit', 'S66'),
   (AppRoutes.reports, 'S67'),
   ('/reports/category/:id', 'S68'),
   (AppRoutes.settingsBackup, 'S72 / S73'),
@@ -260,6 +259,38 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => KansoPage(
           context: context,
           child: GoalFormScreen(editId: state.pathParameters['id']),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.debts,
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: DebtsScreen(tab: state.uri.queryParameters['tab']),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.debtNew,
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: DebtFormScreen(kind: state.uri.queryParameters['kind']),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/debts/:id',
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: DebtDetailScreen(id: state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/debts/:id/edit',
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: DebtFormScreen(editId: state.pathParameters['id']),
         ),
       ),
       GoRoute(

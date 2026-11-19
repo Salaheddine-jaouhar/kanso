@@ -1199,5 +1199,239 @@
     "description": "[DERIVED]"
   },
   "buttonKeepGoal": "Keep goal",
-  "noTargetDate": "No target date"
+  "noTargetDate": "No target date",
+  "youOwe": "You owe",
+  "owedToYou": "Owed to you",
+  "debtsCount": "{count, plural, =1{1 debt} other{{count} debts}}",
+  "@debtsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "peopleCount": "{count, plural, =1{1 person} other{{count} people}}",
+  "@peopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nextPayment": "Next payment {amount} · {date}",
+  "@nextPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "expectedBack": "Expected back {amount} · {date}",
+  "@expectedBack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentsLeftMonthly": "{count, plural, =1{1 payment left} other{{count} payments left}} · {amount} a month",
+  "@paymentsLeftMonthly": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noDueDate": "no due date",
+  "dueDateLabel": "due {date}",
+  "@dueDateLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lentOn": "Lent {date}",
+  "@lentOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backBy": "back by {date}",
+  "@backBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debtLeft": "left",
+  "toGetBack": "to get back",
+  "percentPaid": "{percent} paid",
+  "@percentPaid": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "percentReceived": "{percent} received",
+  "@percentReceived": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "amountTotal": "{amount} total",
+  "@amountTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtPaidOff": "Paid off",
+  "@debtPaidOff": {
+    "description": "[DERIVED] debt with nothing left (closedAt set)."
+  },
+  "owedNote": "When someone pays you back, you choose whether to add it to this month's budget. If you do, your budget and remaining both go up.",
+  "addDebt": "Add debt",
+  "addMoneyLent": "Add money I lent",
+  "emptyOweTitle": "You owe nothing",
+  "emptyOweText": "Loans and money you borrowed will show up here. Repayments count against your monthly budget.",
+  "emptyOwedTitle": "No one owes you",
+  "emptyOwedText": "Money you lend will show up here.",
+  "stillToPay": "Still to pay",
+  "paidOfTotal": "{paid} paid",
+  "@paidOfTotal": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "receivedOfTotal": "{received} received",
+  "@receivedOfTotal": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentsLeftLast": "{count, plural, =1{1 payment left} other{{count} payments left}} · last one {month}",
+  "@paymentsLeftLast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedRecurringNote": "Linked to your {name} recurring payment. Paying it there also updates this debt.",
+  "@linkedRecurringNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buttonRecordPayment": "Record payment",
+  "actionEditDebt": "Edit debt",
+  "cardPayments": "Payments",
+  "installmentPaid": "Installment paid",
+  "paidBack": "Paid back",
+  "@paidBack": {
+    "description": "[DERIVED] debt history rows."
+  },
+  "moneyReceived": "Money received",
+  "moneyLent": "Money lent",
+  "payBackTitle": "Pay back {name}",
+  "@payBackTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "receiveTitle": "Money back from {name}",
+  "@receiveTitle": {
+    "description": "[DERIVED] S64 for Owed to me.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "amountLeftShort": "{amount} left",
+  "@amountLeftShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "receivedIn2": "Received in",
+  "debtPayBudgetNote": "Counts against this month's budget: your remaining goes from {from} to {to}.",
+  "@debtPayBudgetNote": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "debtPayOutsideNote": "Only reduces the debt. Your budget doesn't change.",
+  "debtPayTooMuch": "That's more than what is left.",
+  "@debtPayTooMuch": {
+    "description": "[DERIVED] S64 validation."
+  },
+  "screenNewDebt": "New debt",
+  "screenEditDebt": "Edit debt",
+  "fieldWho": "Who",
+  "fieldTotalAmount": "Total amount",
+  "fieldAmountLent": "Amount lent",
+  "@fieldAmountLent": {
+    "description": "[DERIVED] Owed to me variant."
+  },
+  "fieldDueDate": "Due date",
+  "noDueDateField": "No due date",
+  "monthlyInstallments": "Monthly installments",
+  "monthlyInstallmentsSub": "Turn on for loans. Adds a recurring payment.",
+  "fieldInstallmentAmount": "Each installment",
+  "@fieldInstallmentAmount": {
+    "description": "[DERIVED] installments fields."
+  },
+  "notePlaceholderDebt": "For the laptop repair",
+  "lentFrom": "Lent from",
+  "@lentFrom": {
+    "description": "[DERIVED] Owed to me variant (DEC-B)."
+  },
+  "dateLent": "Date lent",
+  "buttonSaveDebt": "Save debt",
+  "buttonDeleteDebt": "Delete debt",
+  "deleteDebtMessage": "Payments stay in Activity. A linked recurring payment is stopped too. This can't be undone.",
+  "@deleteDebtMessage": {
+    "description": "[DERIVED] S66."
+  },
+  "debtLoanCategory": "Loan",
+  "toGetBackTitle": "To get back",
+  "@toGetBackTitle": {
+    "description": "[DERIVED] Debt detail summary label for Owed to me."
+  }
 }

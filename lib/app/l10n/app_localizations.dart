@@ -2538,6 +2538,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No target date'**
   String get noTargetDate;
+
+  /// No description provided for @youOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get youOwe;
+
+  /// No description provided for @owedToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get owedToYou;
+
+  /// No description provided for @debtsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 debt} other{{count} debts}}'**
+  String debtsCount(int count);
+
+  /// No description provided for @peopleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String peopleCount(int count);
+
+  /// No description provided for @nextPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Next payment {amount} · {date}'**
+  String nextPayment(String amount, String date);
+
+  /// No description provided for @expectedBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected back {amount} · {date}'**
+  String expectedBack(String amount, String date);
+
+  /// No description provided for @paymentsLeftMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment left} other{{count} payments left}} · {amount} a month'**
+  String paymentsLeftMonthly(int count, String amount);
+
+  /// No description provided for @noDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'no due date'**
+  String get noDueDate;
+
+  /// No description provided for @dueDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'due {date}'**
+  String dueDateLabel(String date);
+
+  /// No description provided for @lentOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent {date}'**
+  String lentOn(String date);
+
+  /// No description provided for @backBy.
+  ///
+  /// In en, this message translates to:
+  /// **'back by {date}'**
+  String backBy(String date);
+
+  /// No description provided for @debtLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'left'**
+  String get debtLeft;
+
+  /// No description provided for @toGetBack.
+  ///
+  /// In en, this message translates to:
+  /// **'to get back'**
+  String get toGetBack;
+
+  /// No description provided for @percentPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} paid'**
+  String percentPaid(String percent);
+
+  /// No description provided for @percentReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} received'**
+  String percentReceived(String percent);
+
+  /// No description provided for @amountTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} total'**
+  String amountTotal(String amount);
+
+  /// [DERIVED] debt with nothing left (closedAt set).
+  ///
+  /// In en, this message translates to:
+  /// **'Paid off'**
+  String get debtPaidOff;
+
+  /// No description provided for @owedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone pays you back, you choose whether to add it to this month\'s budget. If you do, your budget and remaining both go up.'**
+  String get owedNote;
+
+  /// No description provided for @addDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add debt'**
+  String get addDebt;
+
+  /// No description provided for @addMoneyLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money I lent'**
+  String get addMoneyLent;
+
+  /// No description provided for @emptyOweTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe nothing'**
+  String get emptyOweTitle;
+
+  /// No description provided for @emptyOweText.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans and money you borrowed will show up here. Repayments count against your monthly budget.'**
+  String get emptyOweText;
+
+  /// No description provided for @emptyOwedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No one owes you'**
+  String get emptyOwedTitle;
+
+  /// No description provided for @emptyOwedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Money you lend will show up here.'**
+  String get emptyOwedText;
+
+  /// No description provided for @stillToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay'**
+  String get stillToPay;
+
+  /// No description provided for @paidOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid'**
+  String paidOfTotal(String paid);
+
+  /// No description provided for @receivedOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{received} received'**
+  String receivedOfTotal(String received);
+
+  /// No description provided for @paymentsLeftLast.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment left} other{{count} payments left}} · last one {month}'**
+  String paymentsLeftLast(int count, String month);
+
+  /// No description provided for @linkedRecurringNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to your {name} recurring payment. Paying it there also updates this debt.'**
+  String linkedRecurringNote(String name);
+
+  /// No description provided for @buttonRecordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get buttonRecordPayment;
+
+  /// No description provided for @actionEditDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit debt'**
+  String get actionEditDebt;
+
+  /// No description provided for @cardPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get cardPayments;
+
+  /// No description provided for @installmentPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment paid'**
+  String get installmentPaid;
+
+  /// [DERIVED] debt history rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back'**
+  String get paidBack;
+
+  /// No description provided for @moneyReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Money received'**
+  String get moneyReceived;
+
+  /// No description provided for @moneyLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Money lent'**
+  String get moneyLent;
+
+  /// No description provided for @payBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay back {name}'**
+  String payBackTitle(String name);
+
+  /// [DERIVED] S64 for Owed to me.
+  ///
+  /// In en, this message translates to:
+  /// **'Money back from {name}'**
+  String receiveTitle(String name);
+
+  /// No description provided for @amountLeftShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String amountLeftShort(String amount);
+
+  /// No description provided for @receivedIn2.
+  ///
+  /// In en, this message translates to:
+  /// **'Received in'**
+  String get receivedIn2;
+
+  /// No description provided for @debtPayBudgetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts against this month\'s budget: your remaining goes from {from} to {to}.'**
+  String debtPayBudgetNote(String from, String to);
+
+  /// No description provided for @debtPayOutsideNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only reduces the debt. Your budget doesn\'t change.'**
+  String get debtPayOutsideNote;
+
+  /// [DERIVED] S64 validation.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s more than what is left.'**
+  String get debtPayTooMuch;
+
+  /// No description provided for @screenNewDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'New debt'**
+  String get screenNewDebt;
+
+  /// No description provided for @screenEditDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit debt'**
+  String get screenEditDebt;
+
+  /// No description provided for @fieldWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get fieldWho;
+
+  /// No description provided for @fieldTotalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount'**
+  String get fieldTotalAmount;
+
+  /// [DERIVED] Owed to me variant.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount lent'**
+  String get fieldAmountLent;
+
+  /// No description provided for @fieldDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get fieldDueDate;
+
+  /// No description provided for @noDueDateField.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get noDueDateField;
+
+  /// No description provided for @monthlyInstallments.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly installments'**
+  String get monthlyInstallments;
+
+  /// No description provided for @monthlyInstallmentsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on for loans. Adds a recurring payment.'**
+  String get monthlyInstallmentsSub;
+
+  /// [DERIVED] installments fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Each installment'**
+  String get fieldInstallmentAmount;
+
+  /// No description provided for @notePlaceholderDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'For the laptop repair'**
+  String get notePlaceholderDebt;
+
+  /// [DERIVED] Owed to me variant (DEC-B).
+  ///
+  /// In en, this message translates to:
+  /// **'Lent from'**
+  String get lentFrom;
+
+  /// No description provided for @dateLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Date lent'**
+  String get dateLent;
+
+  /// No description provided for @buttonSaveDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Save debt'**
+  String get buttonSaveDebt;
+
+  /// No description provided for @buttonDeleteDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete debt'**
+  String get buttonDeleteDebt;
+
+  /// [DERIVED] S66.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments stay in Activity. A linked recurring payment is stopped too. This can\'t be undone.'**
+  String get deleteDebtMessage;
+
+  /// No description provided for @debtLoanCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan'**
+  String get debtLoanCategory;
+
+  /// [DERIVED] Debt detail summary label for Owed to me.
+  ///
+  /// In en, this message translates to:
+  /// **'To get back'**
+  String get toGetBackTitle;
 }
 
 class _AppLocalizationsDelegate
