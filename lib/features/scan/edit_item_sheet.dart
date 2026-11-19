@@ -166,6 +166,7 @@ class _EditItemSheetState extends ConsumerState<_EditItemSheet> {
     final saveButton = PrimaryButton(
       label: l10n.buttonSaveItem,
       size: KansoButtonSize.sheet,
+      interLabel: true, // Inter, like "Delete item" (ReceiptEditItem)
       onPressed: _valid ? save : null,
     );
 

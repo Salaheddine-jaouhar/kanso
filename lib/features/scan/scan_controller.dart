@@ -5,6 +5,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../app/app_mode.dart';
 import '../../core/clock.dart';
+import '../../core/logging.dart';
 import '../../core/money/money.dart';
 import '../../data/db/database_provider.dart';
 import '../../data/db/default_data.dart';
@@ -118,11 +119,17 @@ class ScanController extends Notifier<ScanState> {
     List<OcrLine> lines;
     try {
       lines = await _atLeast(ref.read(textReaderProvider).read(path), minStep);
-    } on Object {
+    } on Object catch (e, st) {
+      log.error('OCR failed', e, st);
       lines = const [];
     }
     if (!alive()) return null;
     final parsed = ReceiptParser.parse(buildRows(lines));
+    // Counts only: receipt contents stay out of the log.
+    log.info(
+      'OCR: ${lines.length} lines, ${parsed.items.length} items, '
+      'total ${parsed.total == null ? 'not read' : 'read'}',
+    );
     state = state.copyWith(step: 2);
     if (parsed.isUnreadable) {
       await Future<void>.delayed(minStep);

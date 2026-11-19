@@ -123,10 +123,15 @@ class _ToastViewState extends State<_ToastView> {
                   border: Border.all(color: c.glassBorder),
                   boxShadow: k.shadows.card,
                 ),
-                child: Text(
-                  widget.message,
-                  textAlign: TextAlign.center,
-                  style: KansoTypography.toast.copyWith(color: c.textPrimary),
+                // The root overlay has no text style above it; without
+                // this the text gets Flutter's yellow "no style" underline.
+                child: DefaultTextStyle(
+                  style: const TextStyle(),
+                  child: Text(
+                    widget.message,
+                    textAlign: TextAlign.center,
+                    style: KansoTypography.toast.copyWith(color: c.textPrimary),
+                  ),
                 ),
               ),
             ),
