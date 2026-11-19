@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:camera/camera.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -191,109 +192,117 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
     final l10n = AppLocalizations.of(context);
     final k = context.kanso;
     final c = k.colors;
-    final s = KansoScanColors.of(k.brightness);
+    // Over the live camera the controls are always the dark ones, so they
+    // stay readable on any scene (Salaheddine, 19 Nov 2026, M8-CAMERA).
     final camera = _camera;
     final live = camera != null && camera.value.isInitialized;
+    final dark = k.isDark || live;
+    final s = KansoScanColors.of(dark ? Brightness.dark : Brightness.light);
+    final ui = dark ? KansoTokens.dark.colors : c;
 
     // Material gives the texts their base style (no Scaffold here: the
     // camera screen draws its own full-bleed background).
-    return Material(
-      color: s.cameraBg.last,
-      child: Stack(
-        children: [
-          Positioned.fill(child: _Background(colors: s)),
-          if (live)
-            Positioned.fill(
-              child: ClipRect(
-                child: FittedBox(
-                  fit: BoxFit.cover,
-                  child: SizedBox(
-                    // The preview size is landscape; the phone is upright.
-                    width: camera.value.previewSize?.height ?? 1,
-                    height: camera.value.previewSize?.width ?? 1,
-                    child: CameraPreview(camera),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: Material(
+        color: s.cameraBg.last,
+        child: Stack(
+          children: [
+            Positioned.fill(child: _Background(colors: s)),
+            if (live)
+              Positioned.fill(
+                child: ClipRect(
+                  child: FittedBox(
+                    fit: BoxFit.cover,
+                    child: SizedBox(
+                      // The preview size is landscape; the phone is upright.
+                      width: camera.value.previewSize?.height ?? 1,
+                      height: camera.value.previewSize?.width ?? 1,
+                      child: CameraPreview(camera),
+                    ),
                   ),
                 ),
               ),
-            ),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: KansoSpacing.pageHorizontal,
-              ),
-              child: Column(
-                children: [
-                  const SizedBox(height: KansoSpacing.xl),
-                  Row(
-                    children: [
-                      RoundIconButton(
-                        icon: KansoIcons.close,
-                        semanticLabel: l10n.a11yClose,
-                        onDark: k.isDark,
-                        onTap: () => exitScanFlow(context),
-                      ),
-                      Expanded(
-                        child: Text(
-                          l10n.screenScanReceipt,
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: KansoTypography.titleSheet.copyWith(
-                            color: c.textPrimary,
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: KansoSpacing.pageHorizontal,
+                ),
+                child: Column(
+                  children: [
+                    const SizedBox(height: KansoSpacing.xl),
+                    Row(
+                      children: [
+                        RoundIconButton(
+                          icon: KansoIcons.close,
+                          semanticLabel: l10n.a11yClose,
+                          onDark: dark,
+                          onTap: () => exitScanFlow(context),
+                        ),
+                        Expanded(
+                          child: Text(
+                            l10n.screenScanReceipt,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: KansoTypography.titleSheet.copyWith(
+                              color: ui.textPrimary,
+                            ),
                           ),
                         ),
-                      ),
-                      RoundIconButton(
-                        icon: KansoIcons.flash,
-                        semanticLabel: l10n.a11yFlash,
-                        onDark: k.isDark,
-                        selected: _torch,
-                        onTap: live ? _toggleTorch : null,
-                      ),
-                    ],
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: KansoSpacing.sectionGap,
-                      ),
-                      child: Center(
-                        // The board's 290 × 470 frame; smaller on short
-                        // screens, same shape.
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            maxWidth: KansoScanSizes.frameWidth,
-                            maxHeight: KansoScanSizes.frameHeight,
-                          ),
-                          child: AspectRatio(
-                            aspectRatio:
-                                KansoScanSizes.frameWidth /
-                                KansoScanSizes.frameHeight,
-                            child: _Frame(color: s.bracket, showPaper: _demo),
+                        RoundIconButton(
+                          icon: KansoIcons.flash,
+                          semanticLabel: l10n.a11yFlash,
+                          onDark: dark,
+                          selected: _torch,
+                          onTap: live ? _toggleTorch : null,
+                        ),
+                      ],
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: KansoSpacing.sectionGap,
+                        ),
+                        child: Center(
+                          // The board's 290 × 470 frame; smaller on short
+                          // screens, same shape.
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: KansoScanSizes.frameWidth,
+                              maxHeight: KansoScanSizes.frameHeight,
+                            ),
+                            child: AspectRatio(
+                              aspectRatio:
+                                  KansoScanSizes.frameWidth /
+                                  KansoScanSizes.frameHeight,
+                              child: _Frame(color: s.bracket, showPaper: _demo),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  _HintPill(text: l10n.scanHint),
-                  const SizedBox(height: KansoSpacing.sectionGap),
-                  _BottomBar(
-                    colors: s,
-                    galleryLabel: l10n.scanGallery,
-                    manualLabel: l10n.scanManual,
-                    shutterLabel: l10n.a11yTakePhoto,
-                    onGallery: _gallery,
-                    onManual: () => context.pushReplacement(
-                      '${AppRoutes.add}?type=expense',
+                    _HintPill(text: l10n.scanHint, colors: ui),
+                    const SizedBox(height: KansoSpacing.sectionGap),
+                    _BottomBar(
+                      colors: s,
+                      ui: ui,
+                      galleryLabel: l10n.scanGallery,
+                      manualLabel: l10n.scanManual,
+                      shutterLabel: l10n.a11yTakePhoto,
+                      onGallery: _gallery,
+                      onManual: () => context.pushReplacement(
+                        '${AppRoutes.add}?type=expense',
+                      ),
+                      onShutter: _demo || live ? _shutter : null,
                     ),
-                    onShutter: _demo || live ? _shutter : null,
-                  ),
-                  const SizedBox(height: KansoSpacing.xl),
-                ],
+                    const SizedBox(height: KansoSpacing.xl),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -394,13 +403,14 @@ class _BracketsPainter extends CustomPainter {
 }
 
 class _HintPill extends StatelessWidget {
-  const _HintPill({required this.text});
+  const _HintPill({required this.text, required this.colors});
 
   final String text;
+  final KansoColors colors;
 
   @override
   Widget build(BuildContext context) {
-    final c = context.kanso.colors;
+    final c = colors;
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: KansoSpacing.xxxl,
@@ -423,6 +433,7 @@ class _HintPill extends StatelessWidget {
 class _BottomBar extends StatelessWidget {
   const _BottomBar({
     required this.colors,
+    required this.ui,
     required this.galleryLabel,
     required this.manualLabel,
     required this.shutterLabel,
@@ -432,6 +443,9 @@ class _BottomBar extends StatelessWidget {
   });
 
   final KansoScanColors colors;
+
+  /// Text and glass colours (dark over the live camera).
+  final KansoColors ui;
   final String galleryLabel;
   final String manualLabel;
   final String shutterLabel;
@@ -441,7 +455,7 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.kanso.colors;
+    final c = ui;
     Widget tile(KansoIconData icon, String label, VoidCallback onTap) =>
         Pressable(
           onTap: onTap,

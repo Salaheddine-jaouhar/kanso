@@ -43,6 +43,11 @@
 | M4-BILLSHEET | Setup "Fixed bills": tapping a bill or "+ Add my own" opens a small sheet (amount, day of month, category; + name for "Add my own"), not inline fields. (19 Nov 2026) | SCREEN_SPECIFICATIONS SetupBills vs INTERACTIONS §1 |
 | M4-COPY | Approved wording: Exit demo sheet second button "Stay in the demo" / "Demoda kal"; Turkish day ordinals "ayın 28'i"; Welcome and setup texts as in app_en/app_tr.arb. (19 Nov 2026) | app_en/app_tr.arb |
 | M5-COPY | Approved derived wording: "Last day · ₺X left"; Sent out / between accounts / stays outside / wallet limit notes; "Where your ₺X of wallet spending went"; "All {category}"; Discard changes? sheet; new-month card texts. (19 Nov 2026) | app_en/app_tr.arb |
+| M6-COPY | Approved derived wording of M6: Budget status lines and the delete messages. (19 Nov 2026) | app_en/app_tr.arb |
+| M7-COPY | Approved derived wording of M7: "Correct balance" note; "N days late", "Skipped", delete-recurring message; goal history labels; Owed-to-me texts ("Money back from…", "Amount lent", "Lent from"), "Paid off", "That's more than what is left", delete-debt message. (19 Nov 2026) | app_en/app_tr.arb |
+| M8-COPY | Approved derived wording of M8: "Add item" sheet title, "Extra", screen-reader labels (Flash, Take photo, Scan again, Edit name), the category keyword list. Turkish checked for natural wording: "Mağaza adını düzenle", "Sizi bekliyor" (Needs you), "Elle gir" (Manual), "Ürünlerin toplamı kaydedildi: {amount}", receipt warning "N ürün kontrolünüzü bekliyor. Net okuyamadığımız için tahminde bulunmadık." The parser knows TOPLAM, TOPKDV, KDV, GENEL TOPLAM, ÖDENECEK/KDV DAHİL TUTAR, NAKİT, KREDİ KARTI. (19 Nov 2026) | app_en/app_tr.arb, receipt_parser.dart |
+| M8-NOTOTAL | When the receipt's printed total cannot be read, Review shows "Total amount" with the items total (no "Totals match" claimed). (19 Nov 2026) | totals_card.dart |
+| M8-CAMERA | While the live camera is on, the camera screen uses the dark controls in both themes (readable over any scene). Without a live camera (demo, no permission) it follows the theme. (19 Nov 2026) | scan_camera_screen.dart |
 
 ## 2. Essential open questions (blocking)
 

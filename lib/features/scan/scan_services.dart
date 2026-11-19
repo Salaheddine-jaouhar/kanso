@@ -37,6 +37,10 @@ class MlKitTextReader implements TextReader {
               right: line.boundingBox.right,
               bottom: line.boundingBox.bottom,
               confidence: line.confidence,
+              corners: [
+                for (final p in line.cornerPoints)
+                  (p.x.toDouble(), p.y.toDouble()),
+              ],
             ),
       ];
     } finally {

@@ -165,6 +165,7 @@ class MoreScreen extends ConsumerWidget {
                   children: [
                     for (final (i, route) in [
                       AppRoutes.devData,
+                      AppRoutes.devOcr,
                       AppRoutes.devGallery,
                     ].indexed)
                       ListRow(

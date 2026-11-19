@@ -319,6 +319,49 @@ TOPLAM  *102,50
     expect(find.byType(DashboardScreen), findsOneWidget);
     expect(find.byType(ScanCameraScreen), findsNothing);
   });
+
+  testWidgets('Turkish: camera, review, Fazla, edit/add item sheets', (
+    tester,
+  ) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('tr')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    final app = TestApp();
+    await app.pump(tester);
+    await TestApp.tap(tester, find.text('Demoyu dene'));
+    push(tester, '/scan');
+    await TestApp.settle(tester);
+    expect(find.text('Fiş Tara'), findsOneWidget);
+    expect(find.text('Galeri'), findsOneWidget);
+    expect(find.text('Elle gir'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Fotoğraf çek'));
+    await TestApp.settle(tester, rounds: 3);
+    expect(find.text('Fişiniz okunuyor'), findsOneWidget);
+    await TestApp.settle(tester, rounds: 60);
+
+    expect(find.text('Fişi Kontrol Et'), findsOneWidget);
+    expect(inReview('Sizi bekliyor'), findsOneWidget);
+    expect(inReview('Toplamlar tutuyor'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Mağaza adını düzenle')),
+      findsOneWidget,
+    );
+
+    await TestApp.tap(tester, inReview('Ürün ekle'));
+    expect(find.text('Ürün ekle'), findsWidgets);
+    await tester.enterText(find.byType(TextField).first, 'Poşet');
+    await tester.enterText(find.byType(TextField).at(1), '1,50');
+    await TestApp.settle(tester, rounds: 2);
+    await TestApp.tap(tester, find.text('Ürünü kaydet'));
+    expect(inReview('Toplamlar tutmuyor'), findsOneWidget);
+    expect(inReview('Fazla'), findsOneWidget);
+    expect(inReview('Ürün toplamını kullan'), findsOneWidget);
+    expect(inReview('Eksik ürünü ekle'), findsNothing);
+
+    await TestApp.tap(tester, inReview('Bread'));
+    expect(find.text('Ürünü düzenle'), findsOneWidget);
+    expect(find.text('Ürünü sil'), findsOneWidget);
+  });
 }
 
 Future<Money> _remaining(TestApp app, WidgetTester tester) async {

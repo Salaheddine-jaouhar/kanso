@@ -51,16 +51,15 @@ class ParsedItem {
 abstract final class ReceiptParser {
   static ParsedReceipt parse(List<OcrRow> rows) {
     final texts = [for (final r in rows) r.text.trim()];
-    final totalIndex = _totalRow(texts);
-    final total = totalIndex == null ? null : _totalAmount(texts, totalIndex);
     // Items sit above the first total-like line (TOPKDV / TOPLAM). Without
     // one, every row is a candidate.
     final end = _firstTotalLike(texts) ?? texts.length;
+    final items = _items(rows.sublist(0, end));
     return ParsedReceipt(
       merchant: merchantOf(texts),
       date: dateOf(texts),
-      total: total,
-      items: _items(rows.sublist(0, end)),
+      total: _total(texts, items),
+      items: items,
     );
   }
 
@@ -74,19 +73,27 @@ abstract final class ReceiptParser {
 
   /// A price at the end of a row: "*42,50", "642.80", "1.250,00", "-5,00",
   /// optionally followed by "TL" or "₺". Thousands use a dot; decimals a
-  /// comma (or a dot when there are exactly two digits after it).
+  /// comma or a dot. Real OCR also gives "92-83" (comma read as a dash)
+  /// and "*26.0" (last zero lost): both are accepted.
   static final RegExp _price = RegExp(
-    r'(?<![\d.,])(-?)\s*[*#]?\s*(\d{1,3}(?:\.\d{3})+|\d+)\s*[,.]\s*(\d{2})'
+    r'(?<![\d.,])(-?)\s*[*#xX]?\s*(\d{1,3}(?:\.\d{3})+|\d+)'
+    r'(?:\s*[,.]\s*(\d{1,2})|-(\d{2}))'
     r'\s*(?:TL|₺)?\s*$',
     caseSensitive: false,
   );
 
   /// The price at the end of [row] in kuruş, or null. Never uses double.
   static Money? priceOf(String row) {
-    final m = _price.firstMatch(row.trim());
+    final text = row.trim();
+    final m = _price.firstMatch(text);
     if (m == null) return null;
+    // "21-10-26" is a date, not ₺10,26.
+    for (final d in _dateRe.allMatches(text)) {
+      if (m.start < d.end && m.end > d.start) return null;
+    }
     final lira = int.parse(m.group(2)!.replaceAll('.', ''));
-    final kurus = lira * 100 + int.parse(m.group(3)!);
+    final decimals = (m.group(3) ?? m.group(4)!).padRight(2, '0');
+    final kurus = lira * 100 + int.parse(decimals);
     return Money(m.group(1) == '-' ? -kurus : kurus);
   }
 
@@ -98,30 +105,69 @@ abstract final class ReceiptParser {
   // ── Totals ───────────────────────────────────────────────────────────
 
   static final RegExp _totalWord = RegExp(r'\b(toplam|total)\b');
-  static final RegExp _notTheTotal = RegExp(
-    r'kdv|ara\s*toplam|sub\s*total|subtotal|indirim|tax|adet|miktar',
+
+  /// The amount to pay, in the words Turkish receipts use: "GENEL TOPLAM",
+  /// "ÖDENECEK (KDV DAHİL) TUTAR", "TOPLAM TUTAR", "KDV DAHİL TUTAR".
+  static final RegExp _payableWords = RegExp(
+    r'[oö]denecek|genel\s*toplam|toplam\s*tutar|dahil\s*tutar|grand\s*total',
   );
 
-  /// The row of the printed total: the last "TOPLAM" that is not a VAT,
-  /// subtotal or count line; "ARA TOPLAM" only when nothing else exists.
-  static int? _totalRow(List<String> texts) {
-    int? best;
-    int? subtotal;
+  /// VAT and other part totals, also as the OCR misreads them
+  /// ("TOPKDV", "TOPLAM KDV", "TOPLAM KOV…").
+  static final RegExp _partTotal = RegExp(
+    r'top\s*kdv|toplam\s*k[dov]{2}|kdv\s*toplam|ara\s*toplam|sub\s*total|'
+    r'subtotal|indirim|tax|adet|miktar|matrah',
+  );
+
+  /// How it was paid ("NAKİT", "KREDİ KARTI"): the same amount as the total.
+  static final RegExp _paymentWords = RegExp(
+    r'\bnakit\b|kredi|\bkart|\bcash\b|\bcard\b',
+  );
+
+  /// The printed total. Candidates, strongest first: the payable-amount
+  /// words; a plain "TOPLAM" that is not a VAT or subtotal line; the
+  /// payment lines (card / cash); "ARA TOPLAM". When one of them equals the
+  /// sum of the items, that one wins: real OCR misreads some lines. A
+  /// total smaller than the dearest item cannot be right and is skipped.
+  static Money? _total(List<String> texts, List<ParsedItem> items) {
+    final payable = <Money>[];
+    final plain = <Money>[];
+    final paid = <Money>[];
+    final subtotals = <Money>[];
     for (final (i, t) in texts.indexed) {
       final f = foldForSearch(t);
-      if (!_totalWord.hasMatch(f)) continue;
-      if (_notTheTotal.hasMatch(f)) {
-        if (f.contains('ara') || f.contains('sub')) subtotal ??= i;
-        continue;
+      final amount = _amountAt(texts, i);
+      if (amount == null) continue;
+      if (_payableWords.hasMatch(f)) {
+        payable.add(amount);
+      } else if (_totalWord.hasMatch(f)) {
+        if (!_partTotal.hasMatch(f)) {
+          plain.add(amount);
+        } else if (f.contains('ara') || f.contains('sub')) {
+          subtotals.add(amount);
+        }
+      } else if (_paymentWords.hasMatch(f) && !f.contains('kdv')) {
+        paid.add(amount);
       }
-      best = i;
     }
-    return best ?? subtotal;
+    final dearest = items.isEmpty
+        ? Money.zero
+        : items.map((x) => x.amount).reduce(Money.max);
+    final candidates = [
+      ...payable,
+      ...plain.reversed,
+      ...paid,
+      ...subtotals,
+    ].where((m) => m >= dearest).toList();
+    if (candidates.isEmpty) return null;
+    final itemsSum = Money.sum(items.map((x) => x.amount));
+    return candidates.where((m) => m == itemsSum).firstOrNull ??
+        candidates.first;
   }
 
-  /// The total's amount: on its own row, or alone on the next row when the
+  /// A positive amount on row [index], or alone on the next row when the
   /// OCR split them.
-  static Money? _totalAmount(List<String> texts, int index) {
+  static Money? _amountAt(List<String> texts, int index) {
     final own = priceOf(texts[index]);
     if (own != null && own.isPositive) return own;
     if (index + 1 < texts.length && _isPriceOnly(texts[index + 1])) {
@@ -135,7 +181,11 @@ abstract final class ReceiptParser {
   static int? _firstTotalLike(List<String> texts) {
     for (final (i, t) in texts.indexed) {
       final f = foldForSearch(t);
-      if (_totalWord.hasMatch(f) || f.startsWith('topkdv')) return i;
+      if (_totalWord.hasMatch(f) ||
+          f.startsWith('topkdv') ||
+          _payableWords.hasMatch(f)) {
+        return i;
+      }
     }
     return null;
   }
@@ -218,8 +268,16 @@ abstract final class ReceiptParser {
   static bool _isPriceOnly(String text) =>
       priceOf(text) != null && !_isName(_cleanName(_withoutPrice(text)));
 
-  static String _cleanName(String text) =>
-      text.replaceAll(_noise, ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+  /// The VAT rate as the OCR often reads it at the end of a name: "%1.",
+  /// "21." (that is "%1."), "%20".
+  static final RegExp _vatTail = RegExp(r'\s+(?:%\s*\d{1,2}\.?|\d{1,2}\.)$');
+
+  static String _cleanName(String text) => text
+      .trim()
+      .replaceAll(_vatTail, '')
+      .replaceAll(_noise, ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
 
   /// At least two letters: "KRM 250" is a name, "001" or "%1" is not.
   static bool _isName(String text) => _letters.allMatches(text).length >= 2;

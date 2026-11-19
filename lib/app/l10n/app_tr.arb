@@ -80,7 +80,7 @@
   "budgetNotAssignedSub": "Henüz bir kategoriye verilmedi",
   "dueInDays": "{days, plural, =0{bugün} =1{yarın} other{{days} gün sonra}}",
   "amountLeftOf": "{total} içinden {left} kaldı",
-  "receiptItemsNeedEye": "{count, plural, =1{1 kalem kontrol bekliyor. Net okuyamadık, bu yüzden onun için hiçbir şey tahmin edilmedi.} other{{count} kalem kontrol bekliyor. Net okuyamadık, bu yüzden onlar için hiçbir şey tahmin edilmedi.}}",
+  "receiptItemsNeedEye": "{count, plural, =1{1 ürün kontrolünüzü bekliyor. Net okuyamadığımız için tahminde bulunmadık.} other{{count} ürün kontrolünüzü bekliyor. Net okuyamadığımız için tahminde bulunmadık.}}",
   "defaultAccountMain": "Ana banka",
   "defaultAccountCash": "Nakit",
   "defaultAccountSavings": "Birikim",
@@ -470,11 +470,11 @@
   "screenScanReceipt": "Fiş Tara",
   "scanHint": "Fişin tamamını çerçeveye sığdırın",
   "scanGallery": "Galeri",
-  "scanManual": "Elle",
+  "scanManual": "Elle gir",
   "a11yFlash": "Flaş",
   "a11yTakePhoto": "Fotoğraf çek",
   "a11yRescan": "Yeniden tara",
-  "a11yEditMerchant": "Adı düzenle",
+  "a11yEditMerchant": "Mağaza adını düzenle",
   "readingTitle": "Fişiniz okunuyor",
   "readingSub": "Bu genellikle birkaç saniye sürer. Henüz hiçbir şey kaydedilmedi.",
   "readingStepPhoto": "Fotoğraf çekildi",
@@ -499,7 +499,7 @@
   "receiptItemsFound": "{count} bulundu",
   "receiptAddItem": "Ürün ekle",
   "confidenceCheck": "Kontrol edin",
-  "confidenceNeedsYou": "Size bağlı",
+  "confidenceNeedsYou": "Sizi bekliyor",
   "chooseACategory": "Bir kategori seçin",
   "quotedName": "“{name}”",
   "totalsMatch": "Toplamlar tutuyor",
@@ -523,5 +523,5 @@
   "receiptExtra": "Fazla",
   "buttonAddMissingItem": "Eksik ürünü ekle",
   "buttonUseItemsTotal": "Ürün toplamını kullan",
-  "toastSavedItemsTotal": "{amount} kaydedildi, ürünlerin toplamı"
+  "toastSavedItemsTotal": "Ürünlerin toplamı kaydedildi: {amount}"
 }

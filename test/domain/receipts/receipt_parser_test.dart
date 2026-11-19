@@ -49,6 +49,49 @@ TOPLAM
 *368,90
 ''';
 
+// Real ML Kit output (19 Nov 2026, a File e-Arşiv receipt photographed
+// sideways), with its OCR mistakes kept: "%1" read as "21.", "TOPLAM KDV"
+// read as "TOPLAM KOVROaae", the total "92,83" read as "92-83", "26,00"
+// read as "26.0". Card, address and invoice numbers removed.
+const _fileRealOcr = '''
+EArolv Fatura
+FiLE GORUKLE / NILUFER / BURSA
+FILE MARKET MAGAZACILIK ANONIM SIRKET
+FATURA NO:Y11202600000000
+19.11.2026 14:28  Sira No : 79
+TCKN/VKN:1|111111111-NIHAL TUKETICI
+HARRAS DOM. SALÇ.830G 21.  *54.90
+*GLUTENSIZ URÜN*
+0.108 kg X 49.90
+HAVUÇ  21.  *5.39
+0.164 kg X 39.90
+KURU SOĞAN  21.  *6.54
+KALEM 500GR HARRAS %1.  *26.0
+TOPLAM KOVROaae  X0.92
+Odenecek KDV Dahil Tutar  92-83
+Ippos Kredi Kartı (1)  nlb 92,83
+1S BANKASI
+19.11.2026 14:28 B:1074 S:19
+KDV MATRAH  KOV TUTAR KOV DAHIL
+21. 91.91  boox0,92 vie *92.83
+''';
+
+/// Turkish total, VAT and payment words (TOPLAM, TOPKDV, KDV, GENEL
+/// TOPLAM, NAKİT, KREDİ KARTI) in one receipt.
+const _turkishWords = '''
+ŞOK MARKETLER T.A.Ş.
+07.11.2026 19:05
+EKMEK %1 *15,00
+SU 5L %1 *30,00
+DETERJAN %20 *120,00
+TOPKDV *20,14
+KDV %20 *20,00
+TOPLAM *165,00
+GENEL TOPLAM *165,00
+NAKİT *100,00
+KREDİ KARTI *65,00
+''';
+
 void main() {
   group('prices', () {
     test('Turkish and dotted formats, in kuruş', () {
@@ -117,6 +160,70 @@ ELMA *30,00
 TOPLAM *30,00
 ''');
     expect(r.merchant, 'Yeşil Bakkal');
+  });
+
+  test('real File receipt (ML Kit rows): all 4 items, the payable total', () {
+    final r = ReceiptParser.parseText(_fileRealOcr);
+    expect(r.merchant, 'File');
+    expect(r.date, DateTime(2026, 11, 19, 14, 28));
+    expect(
+      [for (final i in r.items) (i.name, i.amount.kurus)],
+      [
+        ('HARRAS DOM. SALÇ.830G', 5490),
+        ('HAVUÇ', 539),
+        ('KURU SOĞAN', 654),
+        ('KALEM 500GR HARRAS', 2600),
+      ],
+    );
+    expect(r.total, const Money(9283));
+  });
+
+  test('Turkish words: TOPKDV / KDV are not items or the total; GENEL '
+      'TOPLAM is; NAKİT / KREDİ KARTI are payments, not items', () {
+    final r = ReceiptParser.parseText(_turkishWords);
+    expect(r.merchant, 'ŞOK');
+    expect(r.items.map((i) => i.name), ['EKMEK', 'SU 5L', 'DETERJAN']);
+    expect(r.total, const Money(16500));
+  });
+
+  test('payment lines give the total when no total word was read', () {
+    final r = ReceiptParser.parseText('''
+EKMEK *15,00
+SU *30,00
+KREDİ KARTI *45,00
+''');
+    expect(r.items.length, 2);
+    expect(r.total, const Money(4500));
+  });
+
+  test('OCR price shapes: "92-83", "*26.0", "X0.92"', () {
+    expect(ReceiptParser.priceOf('Tutar 92-83'), const Money(9283));
+    expect(ReceiptParser.priceOf('KALEM *26.0'), const Money(2600));
+    expect(ReceiptParser.priceOf('INDIRIM -4,00'), const Money(-400));
+  });
+
+  test('a receipt photographed sideways is read in the right order', () {
+    // Text running top → bottom (turned 90°): x grows down the receipt.
+    OcrLine line(String t, double y0, double x0, double x1) => OcrLine(
+      text: t,
+      left: 1000 - y0 - 20,
+      top: x0,
+      right: 1000 - y0,
+      bottom: x1,
+      corners: [
+        (1000 - y0, x0),
+        (1000 - y0, x1),
+        (1000 - y0 - 20, x1),
+        (1000 - y0 - 20, x0),
+      ],
+    );
+    final rows = buildRows([
+      line('*12,00', 130, 300, 360),
+      line('SÜT 1L', 100, 10, 80),
+      line('*42,50', 100, 300, 360),
+      line('EKMEK', 130, 10, 70),
+    ]);
+    expect(rows.map((r) => r.text), ['SÜT 1L  *42,50', 'EKMEK  *12,00']);
   });
 
   test('nothing readable → unreadable (S22)', () {

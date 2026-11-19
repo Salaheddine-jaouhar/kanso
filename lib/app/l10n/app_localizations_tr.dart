@@ -289,8 +289,8 @@ class AppLocalizationsTr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count kalem kontrol bekliyor. Net okuyamadık, bu yüzden onlar için hiçbir şey tahmin edilmedi.',
-      one: '1 kalem kontrol bekliyor. Net okuyamadık, bu yüzden onun için hiçbir şey tahmin edilmedi.',
+          '$count ürün kontrolünüzü bekliyor. Net okuyamadığımız için tahminde bulunmadık.',
+      one: '1 ürün kontrolünüzü bekliyor. Net okuyamadığımız için tahminde bulunmadık.',
     );
     return '$_temp0';
   }
@@ -1712,7 +1712,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanGallery => 'Galeri';
 
   @override
-  String get scanManual => 'Elle';
+  String get scanManual => 'Elle gir';
 
   @override
   String get a11yFlash => 'Flaş';
@@ -1724,7 +1724,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get a11yRescan => 'Yeniden tara';
 
   @override
-  String get a11yEditMerchant => 'Adı düzenle';
+  String get a11yEditMerchant => 'Mağaza adını düzenle';
 
   @override
   String get readingTitle => 'Fişiniz okunuyor';
@@ -1803,7 +1803,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get confidenceCheck => 'Kontrol edin';
 
   @override
-  String get confidenceNeedsYou => 'Size bağlı';
+  String get confidenceNeedsYou => 'Sizi bekliyor';
 
   @override
   String get chooseACategory => 'Bir kategori seçin';
@@ -1884,6 +1884,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String toastSavedItemsTotal(String amount) {
-    return '$amount kaydedildi, ürünlerin toplamı';
+    return 'Ürünlerin toplamı kaydedildi: $amount';
   }
 }

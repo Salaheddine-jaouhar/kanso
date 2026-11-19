@@ -18,6 +18,7 @@ import '../../features/debts/debt_detail_screen.dart';
 import '../../features/debts/debt_form_screen.dart';
 import '../../features/debts/debts_screen.dart';
 import '../../features/dev_data/dev_data_screen.dart';
+import '../../features/dev_data/dev_ocr_screen.dart';
 import '../../features/dev_gallery/component_gallery_screen.dart';
 import '../../features/goals/goal_detail_screen.dart';
 import '../../features/goals/goal_form_screen.dart';
@@ -385,6 +386,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           path: AppRoutes.devData,
           pageBuilder: (context, state) =>
               KansoPage(context: context, child: const DevDataScreen()),
+        ),
+        GoRoute(
+          parentNavigatorKey: rootNavigatorKey,
+          path: AppRoutes.devOcr,
+          pageBuilder: (context, state) =>
+              KansoPage(context: context, child: const DevOcrScreen()),
         ),
       ],
     ],

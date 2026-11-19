@@ -51,4 +51,5 @@ abstract final class AppRoutes {
   // Debug-only developer tools.
   static const String devGallery = '/dev/gallery';
   static const String devData = '/dev/data';
+  static const String devOcr = '/dev/ocr';
 }
