@@ -15,8 +15,11 @@ class CategorySuggestion {
 ///
 /// 1. A "Remember this" rule for exactly this name → **Sure**.
 /// 2. A keyword of the default categories as a whole word ("SÜT 1L") →
-///    **Sure**; only as the start of a word ("ÇİKOLATALI") → **Please
-///    check**. Lines the OCR read with low confidence are never "Sure".
+///    **Sure**. Receipts shorten and glue words, so these are **Please
+///    check**: a word that starts with a keyword ("ÇİKOLATALI"), a
+///    shortened keyword ("SALÇ." → salça), a keyword inside a glued word
+///    ("HAMBURGERKÖFTESI" → köfte). Lines the OCR read with low confidence
+///    are never "Sure".
 /// 3. Nothing found → **Needs you**, no category [DERIVED].
 ///
 /// A suggestion is only made for a category that still exists.
@@ -46,7 +49,7 @@ class CategorySuggester {
         .split(RegExp(r'[^a-z]+'))
         .where((w) => w.length > 1)
         .toList();
-    String? prefixHit;
+    String? partial;
     for (final w in words) {
       final exact = _keywords[w];
       if (exact != null && categoryIds.contains(exact)) {
@@ -57,21 +60,26 @@ class CategorySuggester {
           lowOcr ? ItemConfidence.check : ItemConfidence.sure,
         );
       }
-      prefixHit ??= _prefixMatch(w);
+      partial ??= _partialMatch(w);
     }
-    if (prefixHit != null) {
-      return CategorySuggestion(prefixHit, ItemConfidence.check);
+    if (partial != null) {
+      return CategorySuggestion(partial, ItemConfidence.check);
     }
     return const CategorySuggestion(null, ItemConfidence.needsYou);
   }
 
-  String? _prefixMatch(String word) {
+  /// Shortened or glued words. Keywords under 4 letters ("et", "su",
+  /// "un", "sos") only count as whole words: too many false hits.
+  String? _partialMatch(String word) {
+    if (word.length < 4) return null;
     for (final e in _keywords.entries) {
-      // Short words ("et", "su", "un") only count as whole words.
-      if (e.key.length < 4) continue;
-      if (word.startsWith(e.key) && categoryIds.contains(e.value)) {
-        return e.value;
-      }
+      final k = e.key;
+      if (k.length < 4 || !categoryIds.contains(e.value)) continue;
+      final hit =
+          word.startsWith(k) || // ÇİKOLATALI
+          (k.startsWith(word) && word.length >= 4) || // SALÇ. → salca
+          (k.length >= 5 && word.contains(k)); // HAMBURGERKÖFTESI
+      if (hit) return e.value;
     }
     return null;
   }
@@ -84,7 +92,8 @@ class CategorySuggester {
       .replaceAll('ş', 's')
       .replaceAll('ü', 'u');
 
-  /// Keyword (plain, lower-case) → default category id [DERIVED].
+  /// Keyword (plain, lower-case) → default category id [DERIVED, approved
+  /// M8-COPY]. Turkish grocery words first: real receipts are Turkish.
   static final Map<String, String> _keywords = {
     for (final w in _food) w: 'food',
     for (final w in _personalCare) w: 'personal_care',
@@ -93,121 +102,240 @@ class CategorySuggester {
   };
 
   static const List<String> _food = [
-    'sut',
-    'ekmek',
-    'peynir',
-    'kasar',
-    'yumurta',
-    'yogurt',
+    'ananas',
+    'apple',
+    'armut',
+    'avokado',
+    'aycicek',
     'ayran',
-    'tereyag',
-    'zeytin',
-    'zeytinyag',
-    'domates',
-    'patates',
-    'sogan',
-    'salatalik',
-    'biber',
-    'elma',
-    'muz',
-    'portakal',
-    'limon',
-    'meyve',
-    'sebze',
-    'et',
-    'kiyma',
-    'tavuk',
-    'sucuk',
-    'salam',
-    'balik',
-    'pirinc',
-    'bulgur',
-    'makarna',
-    'un',
-    'seker',
-    'tuz',
-    'cay',
-    'kahve',
-    'su',
-    'maden',
-    'kola',
-    'cikolata',
-    'biskuvi',
-    'gofret',
-    'cips',
-    'kraker',
-    'salca',
+    'ayva',
+    'badem',
+    'baharat',
+    'bakla',
     'bal',
-    'recel',
-    'simit',
-    'pogaca',
-    'kek',
-    'dondurma',
-    'yag',
-    'mercimek',
-    'nohut',
-    'fasulye',
-    'milk',
+    'balik',
+    'banana',
+    'barbunya',
+    'beef',
+    'bezelye',
+    'biber',
+    'biskuvi',
+    'borek',
     'bread',
+    'brokoli',
+    'bulgur',
+    'burger',
+    'butter',
+    'cay',
+    'cekirdek',
+    'ceviz',
     'cheese',
+    'chicken',
+    'chocolate',
+    'cikolata',
+    'cilek',
+    'cips',
+    'coffee',
+    'dana',
+    'dereotu',
+    'domates',
+    'dondurma',
+    'doner',
     'egg',
     'eggs',
-    'butter',
-    'chocolate',
-    'coffee',
-    'tea',
-    'water',
+    'ekmek',
+    'elma',
+    'erik',
+    'eriste',
+    'et',
+    'fasulye',
+    'findik',
+    'fistik',
+    'gazoz',
+    'gofret',
+    'greyfurt',
+    'hamburger',
+    'hamsi',
+    'hardal',
+    'havuc',
+    'helva',
+    'hindi',
+    'hurma',
+    'incir',
+    'irmik',
+    'ispanak',
+    'jambon',
     'juice',
-    'apple',
-    'banana',
-    'rice',
+    'kabak',
+    'kahve',
+    'kakao',
+    'karides',
+    'karnabahar',
+    'karpuz',
+    'kasar',
+    'kavun',
+    'kayisi',
+    'kefir',
+    'kek',
+    'ketcap',
+    'kimyon',
+    'kiraz',
+    'kivi',
+    'kiyma',
+    'kofte',
+    'kola',
+    'kraker',
+    'krema',
+    'kuzu',
+    'labne',
+    'lahana',
+    'lahmacun',
+    'lavas',
+    'leblebi',
+    'limon',
+    'lokum',
+    'lor',
+    'maden',
+    'makarna',
+    'mandalina',
+    'mantar',
+    'margarin',
+    'marul',
+    'maya',
+    'maydanoz',
+    'mayonez',
+    'mercimek',
+    'meyve',
+    'meyvesuyu',
+    'milk',
+    'misir',
+    'muz',
+    'nane',
+    'nar',
+    'nescafe',
+    'nisasta',
+    'nohut',
     'pasta',
-    'chicken',
+    'pastirma',
+    'patates',
+    'patlican',
+    'pekmez',
+    'peynir',
+    'pirinc',
+    'pizza',
+    'pogaca',
+    'portakal',
+    'puding',
+    'pul',
+    'recel',
+    'rice',
+    'roka',
+    'salam',
+    'salatalik',
+    'salca',
+    'sandvic',
+    'sardalya',
+    'sarimsak',
+    'sebze',
+    'seftali',
+    'seker',
+    'simit',
+    'sirke',
+    'soda',
+    'sogan',
+    'somon',
+    'sos',
+    'sosis',
+    'spagetti',
+    'su',
+    'sucuk',
+    'sut',
+    'tahin',
+    'tavuk',
+    'tea',
+    'tereyag',
+    'ton',
+    'tost',
+    'tursu',
+    'tuz',
+    'un',
+    'uzum',
+    'visne',
+    'water',
+    'yag',
+    'yogurt',
+    'yufka',
+    'yumurta',
+    'zeytin',
+    'zeytinyag',
   ];
 
   static const List<String> _personalCare = [
-    'sampuan',
-    'sabun',
-    'dus',
-    'jel',
-    'macun',
-    'dis',
-    'deodorant',
+    'boya',
+    'conditioner',
     'deo',
-    'parfum',
-    'losyon',
-    'tiras',
-    'ped',
+    'deodorant',
+    'dis',
+    'dus',
+    'fircasi',
+    'jel',
+    'jilet',
     'kolonya',
+    'kozmetik',
+    'krem',
+    'losyon',
+    'macun',
+    'maskara',
+    'mendil',
+    'oje',
+    'pamuk',
+    'parfum',
+    'ped',
+    'ruj',
+    'sabun',
+    'sac',
+    'sampuan',
     'shampoo',
     'soap',
+    'tampon',
+    'tiras',
     'toothpaste',
-    'conditioner',
   ];
 
   static const List<String> _home = [
-    'deterjan',
-    'camasir',
-    'bulasik',
-    'yumusatici',
-    'pecete',
-    'tuvalet',
-    'havlu',
-    'temizlik',
-    'sunger',
-    'cop',
     'ampul',
-    'pil',
+    'bez',
+    'bulasik',
+    'camasir',
+    'cop',
     'detergent',
+    'deterjan',
+    'folyo',
+    'havlu',
+    'kagit',
+    'kibrit',
+    'kirec',
+    'pecete',
+    'pil',
+    'strec',
+    'sunger',
+    'temizleyici',
+    'temizlik',
+    'torba',
+    'tuvalet',
+    'yumusatici',
   ];
 
   static const List<String> _health = [
-    'ilac',
-    'vitamin',
     'aspirin',
+    'eczane',
+    'ilac',
+    'majezik',
     'parol',
     'plaster',
-    'eczane',
+    'sargi',
     'serum',
+    'termometre',
+    'vitamin',
   ];
 }

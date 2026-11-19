@@ -85,4 +85,25 @@ void main() {
     expect(draft.difference, const Money(29750));
     expect(draft.totalsMatch, isFalse);
   });
+
+  test('real receipt names: shortened and glued words are found', () {
+    const all = {'food', 'personal_care', 'home', 'health', 'shopping'};
+    final s = CategorySuggester(rules: const {}, categoryIds: all);
+    for (final (name, cat, conf) in [
+      ('HARRAS DOM. SALÇ.830G', 'food', ItemConfidence.check),
+      ('HAVUÇ', 'food', ItemConfidence.sure),
+      ('KURU SOĞAN', 'food', ItemConfidence.sure),
+      ('BAMBURGERKÖFTESI 2256', 'food', ItemConfidence.check),
+      ('PİZZA 4 LÜ 820 G', 'food', ItemConfidence.sure),
+      ('BRGR&SNDVC 2Li EKMEK', 'food', ItemConfidence.sure),
+      ('HAMBURGER SOS 3306', 'food', ItemConfidence.sure),
+      ('AYÇİÇEK YAĞI 1L', 'food', ItemConfidence.sure),
+      ('ÇAMAŞIR SUYU 2L', 'home', ItemConfidence.sure),
+      ('DİŞ MACUNU', 'personal_care', ItemConfidence.sure),
+    ]) {
+      final r = s.suggest(name);
+      expect(r.categoryId, cat, reason: name);
+      expect(r.confidence, conf, reason: name);
+    }
+  });
 }

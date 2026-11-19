@@ -105,7 +105,9 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
       );
       final controller = CameraController(
         back,
-        ResolutionPreset.high,
+        // Full resolution: receipt print is small (720p made "HAVUÇ"
+        // unreadable on a real receipt).
+        ResolutionPreset.max,
         enableAudio: false,
       );
       await controller.initialize();

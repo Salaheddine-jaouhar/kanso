@@ -159,11 +159,41 @@ abstract final class ReceiptParser {
       ...paid,
       ...subtotals,
     ].where((m) => m >= dearest).toList();
-    if (candidates.isEmpty) return null;
     final itemsSum = Money.sum(items.map((x) => x.amount));
-    return candidates.where((m) => m == itemsSum).firstOrNull ??
-        candidates.first;
+    if (itemsSum.isPositive) {
+      final matching = candidates.where((m) => m == itemsSum).firstOrNull;
+      if (matching != null) return matching;
+      // "*375,00" read as "1375,00": the star became a 1.
+      for (final m in candidates) {
+        final digits = '${m.kurus}';
+        if (digits.length > 3 &&
+            digits.startsWith('1') &&
+            int.parse(digits.substring(1)) == itemsSum.kurus) {
+          return itemsSum;
+        }
+      }
+      // The sum printed elsewhere below the items (the VAT table's
+      // "KDV DAHİL" column, a second total line…).
+      final below = texts.skip(_firstTotalLike(texts) ?? texts.length);
+      if (below.any((t) => _amountsIn(t).contains(itemsSum))) {
+        return itemsSum;
+      }
+    }
+    return candidates.firstOrNull;
   }
+
+  static final RegExp _anyAmount = RegExp(
+    r'(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d+)\s*[,.]\s*(\d{2})(?!\d)',
+  );
+
+  /// Every amount on a row, not only the last one.
+  static List<Money> _amountsIn(String row) => [
+    for (final m in _anyAmount.allMatches(row))
+      Money(
+        int.parse(m.group(1)!.replaceAll('.', '')) * 100 +
+            int.parse(m.group(2)!),
+      ),
+  ];
 
   /// A positive amount on row [index], or alone on the next row when the
   /// OCR split them.
@@ -312,6 +342,31 @@ abstract final class ReceiptParser {
     'shell': 'Shell',
   };
 
+  /// The companies' legal names, as printed under the logo (accents
+  /// removed, because the OCR often drops them): "BİM BİRLEŞİK
+  /// MAĞAZALAR" is still BİM when "BİM" is read as "BIN".
+  static const Map<String, String> _legalNames = {
+    'birlesik magazalar': 'BİM',
+    'yeni magazacilik': 'A101',
+    'migros ticaret': 'Migros',
+    'sok marketler': 'ŞOK',
+    'file market': 'File',
+    'carrefoursa': 'CarrefourSA',
+    'hakmar': 'Hakmar',
+  };
+
+  /// "E-ARŞİV FATURA", "E-FATURA", "BİLGİ FİŞİ": printed above the shop name.
+  static final RegExp _invoiceHeader = RegExp(
+    r'e\s*-?\s*ar[sş]i[vy]|e\s*-?\s*fatura|\bfatura\b|bilgi\s*fi[sş]i',
+  );
+
+  static String _plain(String s) => s
+      .replaceAll('ç', 'c')
+      .replaceAll('ğ', 'g')
+      .replaceAll('ö', 'o')
+      .replaceAll('ş', 's')
+      .replaceAll('ü', 'u');
+
   static final RegExp _companySuffix = RegExp(
     r'\b(a\.?ş\.?|ltd\.?|şti\.?|tic\.?|san\.?|paz\.?|gida)(\s|\.|$).*$',
   );
@@ -319,17 +374,22 @@ abstract final class ReceiptParser {
   /// A known chain in the first rows; otherwise the first row that looks
   /// like a name. Null when nothing fits.
   static String? merchantOf(List<String> texts) {
-    final head = texts.take(6).toList();
+    final head = texts.take(8).toList();
     for (final t in head) {
+      final plain = _plain(foldForSearch(t));
+      for (final e in _legalNames.entries) {
+        if (plain.contains(e.key)) return e.value;
+      }
       final words = foldForSearch(t).split(RegExp(r'[^a-z0-9çğıöşü]+'));
       for (final w in words) {
-        final name = _chains[w];
+        final name = _chains[w] ?? _chains[_plain(w)];
         if (name != null) return name;
       }
     }
-    for (final t in texts.take(4)) {
+    for (final t in texts.take(5)) {
       final f = foldForSearch(t);
       if (priceOf(t) != null || _notAnItem.hasMatch(f)) continue;
+      if (_invoiceHeader.hasMatch(_plain(f))) continue;
       if (_dateRe.hasMatch(t)) continue;
       final letters = _letters.allMatches(t).length;
       if (letters < 3 || letters < t.replaceAll(' ', '').length * 0.6) {

@@ -92,6 +92,29 @@ NAKİT *100,00
 KREDİ KARTI *65,00
 ''';
 
+// Real ML Kit output of a BİM e-Arşiv receipt (13 Nov 2026), mistakes
+// kept: "BİM" read as "BIN", the "*" of "*375,00" read as "1", the card
+// line "*375,00" read as "*313. 00". Card and invoice numbers removed.
+const _bimRealOcr = '''
+E-Arsiy Fatur a
+BIN BIRLESIK MAGAZALAR A. S.
+bORÜKLE DUNL UPI NAR MAH. KIZILIRHAK CAO.
+FATURA N0:T11202600000000
+13.11. 2026 16:04  Sira No: 41
+TCKN/VKN:11)1111111-NIHAI TÜKETICI
+BAMBURGERKÖFTESI 2256 81.  *129. 00
+PİZZA 4 LÜ 820 G  1.  *139.00
+BRGR&SNDVC 2Li EKMEK 31.  *43. 50
+HAMBURGER SOS 3306  63.50
+TOPLAM KOVal  *3.71
+Odenecek KDV Dahil Tutar  1375.00
+Banka Kredi Karti (1)  *313. 00
+IS BANKASI
+13.11.2026 16:05 B:1243 S:12
+KDV MATRAH KDV TUTRR KDY AHIL
+81.  371. 29  *3.71 *375.00
+''';
+
 void main() {
   group('prices', () {
     test('Turkish and dotted formats, in kuruş', () {
@@ -224,6 +247,16 @@ KREDİ KARTI *45,00
       line('EKMEK', 130, 10, 70),
     ]);
     expect(rows.map((r) => r.text), ['SÜT 1L  *42,50', 'EKMEK  *12,00']);
+  });
+
+  test('real BİM receipt (ML Kit rows): BİM from the legal name, not '
+      '"E-Arşiv Fatura"; 4 items; ₺375 although read as 1375', () {
+    final r = ReceiptParser.parseText(_bimRealOcr);
+    expect(r.merchant, 'BİM');
+    expect(r.date, DateTime(2026, 11, 13, 16, 5));
+    expect(r.items.length, 4);
+    expect(Money.sum(r.items.map((i) => i.amount)), const Money(37500));
+    expect(r.total, const Money(37500));
   });
 
   test('nothing readable → unreadable (S22)', () {
