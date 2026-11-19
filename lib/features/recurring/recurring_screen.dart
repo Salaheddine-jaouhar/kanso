@@ -126,9 +126,7 @@ class RecurringScreen extends ConsumerWidget {
                     const SizedBox(width: KansoSpacing.sm),
                     Flexible(
                       child: Text(
-                        l10n.upcomingAmount(
-                          MoneyFormat.whole(f.fixedUpcoming),
-                        ),
+                        l10n.upcomingAmount(MoneyFormat.whole(f.fixedUpcoming)),
                         textAlign: TextAlign.end,
                         style: KansoTypography.label.copyWith(
                           color: KansoHeroColors.muted,

@@ -2352,6 +2352,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payments already made stay in Activity. Upcoming dates are removed. This can\'t be undone.'**
   String get deleteRecurringPaymentMessage;
+
+  /// No description provided for @totalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Total saved'**
+  String get totalSaved;
+
+  /// No description provided for @acrossGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Across 1 goal} other{Across {count} goals}}'**
+  String acrossGoals(int count);
+
+  /// No description provided for @addedThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} added this month'**
+  String addedThisMonth(String amount);
+
+  /// No description provided for @savedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} saved'**
+  String savedAmount(String amount);
+
+  /// No description provided for @newGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get newGoal;
+
+  /// No description provided for @reached.
+  ///
+  /// In en, this message translates to:
+  /// **'reached'**
+  String get reached;
+
+  /// No description provided for @ofToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'of {target} · {toGo} to go'**
+  String ofToGo(String target, String toGo);
+
+  /// No description provided for @goalPace.
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, =1{At {amount} a month: about 1 month} other{At {amount} a month: about {months} months}}'**
+  String goalPace(String amount, int months);
+
+  /// No description provided for @actionEditGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get actionEditGoal;
+
+  /// No description provided for @cardHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get cardHistory;
+
+  /// No description provided for @historyFromBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Added from Main budget'**
+  String get historyFromBudget;
+
+  /// [DERIVED] goal history.
+  ///
+  /// In en, this message translates to:
+  /// **'Added from {name}'**
+  String historyAddedFrom(String name);
+
+  /// [DERIVED] goal history.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {name}'**
+  String historyMovedTo(String name);
+
+  /// No description provided for @emptyGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet'**
+  String get emptyGoalsTitle;
+
+  /// No description provided for @emptyGoalsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving for something? Set a target and Kanso shows how close you are.'**
+  String get emptyGoalsText;
+
+  /// No description provided for @goalSuggestEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund'**
+  String get goalSuggestEmergency;
+
+  /// No description provided for @goalSuggestLaptop.
+  ///
+  /// In en, this message translates to:
+  /// **'Laptop'**
+  String get goalSuggestLaptop;
+
+  /// No description provided for @goalSuggestTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get goalSuggestTrip;
+
+  /// No description provided for @buttonCreateGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a goal'**
+  String get buttonCreateGoal;
+
+  /// No description provided for @screenNewGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get screenNewGoal;
+
+  /// No description provided for @screenEditGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get screenEditGoal;
+
+  /// No description provided for @fieldGoalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal name'**
+  String get fieldGoalName;
+
+  /// No description provided for @fieldTargetAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount'**
+  String get fieldTargetAmount;
+
+  /// No description provided for @fieldTargetDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date'**
+  String get fieldTargetDate;
+
+  /// No description provided for @goalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You add money to a goal yourself, whenever you like. It comes from the account you pick, and from Main it leaves your remaining.'**
+  String get goalNote;
+
+  /// No description provided for @buttonCreateGoalPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Create goal'**
+  String get buttonCreateGoalPrimary;
+
+  /// No description provided for @buttonDeleteGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get buttonDeleteGoal;
+
+  /// [DERIVED] S58, from DeleteWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is still in this goal. Move it somewhere first, or delete anyway and it won\'t be counted anywhere.'**
+  String deleteGoalUnspent(String amount);
+
+  /// [DERIVED]
+  ///
+  /// In en, this message translates to:
+  /// **'The goal\'s history stays in Activity. This can\'t be undone.'**
+  String get deleteGoalEmpty;
+
+  /// No description provided for @buttonKeepGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep goal'**
+  String get buttonKeepGoal;
+
+  /// No description provided for @noTargetDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No target date'**
+  String get noTargetDate;
 }
 
 class _AppLocalizationsDelegate

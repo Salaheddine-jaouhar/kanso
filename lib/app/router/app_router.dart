@@ -16,6 +16,9 @@ import '../../features/categories/category_form_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/dev_data/dev_data_screen.dart';
 import '../../features/dev_gallery/component_gallery_screen.dart';
+import '../../features/goals/goal_detail_screen.dart';
+import '../../features/goals/goal_form_screen.dart';
+import '../../features/goals/goals_screen.dart';
 import '../../features/more/more_screen.dart';
 import '../../features/onboarding/screens/setup_balances_screen.dart';
 import '../../features/onboarding/screens/setup_bills_screen.dart';
@@ -44,10 +47,6 @@ const List<(String, String)> _placeholderRoutes = [
   (AppRoutes.scanReading, 'S21'),
   (AppRoutes.scanReview, 'S23 / S24'),
   (AppRoutes.scanFailed, 'S22'),
-  (AppRoutes.goals, 'S54 / S55'),
-  (AppRoutes.goalNew, 'S57'),
-  ('/goals/:id', 'S56'),
-  ('/goals/:id/edit', 'S58'),
   (AppRoutes.debts, 'S59–S62'),
   (AppRoutes.debtNew, 'S65'),
   ('/debts/:id', 'S63'),
@@ -228,6 +227,39 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => KansoPage(
           context: context,
           child: RecurringFormScreen(editId: state.pathParameters['id']),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.goals,
+        pageBuilder: (context, state) =>
+            KansoPage(context: context, child: const GoalsScreen()),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.goalNew,
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: GoalFormScreen(
+            name: state.uri.queryParameters['name'],
+            icon: state.uri.queryParameters['icon'],
+          ),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/goals/:id',
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: GoalDetailScreen(id: state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/goals/:id/edit',
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: GoalFormScreen(editId: state.pathParameters['id']),
         ),
       ),
       GoRoute(

@@ -1431,4 +1431,128 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteRecurringPaymentMessage =>
       'Payments already made stay in Activity. Upcoming dates are removed. This can\'t be undone.';
+
+  @override
+  String get totalSaved => 'Total saved';
+
+  @override
+  String acrossGoals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Across $count goals',
+      one: 'Across 1 goal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addedThisMonth(String amount) {
+    return '$amount added this month';
+  }
+
+  @override
+  String savedAmount(String amount) {
+    return '$amount saved';
+  }
+
+  @override
+  String get newGoal => 'New goal';
+
+  @override
+  String get reached => 'reached';
+
+  @override
+  String ofToGo(String target, String toGo) {
+    return 'of $target · $toGo to go';
+  }
+
+  @override
+  String goalPace(String amount, int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'At $amount a month: about $months months',
+      one: 'At $amount a month: about 1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionEditGoal => 'Edit goal';
+
+  @override
+  String get cardHistory => 'History';
+
+  @override
+  String get historyFromBudget => 'Added from Main budget';
+
+  @override
+  String historyAddedFrom(String name) {
+    return 'Added from $name';
+  }
+
+  @override
+  String historyMovedTo(String name) {
+    return 'Moved to $name';
+  }
+
+  @override
+  String get emptyGoalsTitle => 'No goals yet';
+
+  @override
+  String get emptyGoalsText =>
+      'Saving for something? Set a target and Kanso shows how close you are.';
+
+  @override
+  String get goalSuggestEmergency => 'Emergency fund';
+
+  @override
+  String get goalSuggestLaptop => 'Laptop';
+
+  @override
+  String get goalSuggestTrip => 'Trip';
+
+  @override
+  String get buttonCreateGoal => 'Create a goal';
+
+  @override
+  String get screenNewGoal => 'New goal';
+
+  @override
+  String get screenEditGoal => 'Edit goal';
+
+  @override
+  String get fieldGoalName => 'Goal name';
+
+  @override
+  String get fieldTargetAmount => 'Target amount';
+
+  @override
+  String get fieldTargetDate => 'Target date';
+
+  @override
+  String get goalNote =>
+      'You add money to a goal yourself, whenever you like. It comes from the account you pick, and from Main it leaves your remaining.';
+
+  @override
+  String get buttonCreateGoalPrimary => 'Create goal';
+
+  @override
+  String get buttonDeleteGoal => 'Delete goal';
+
+  @override
+  String deleteGoalUnspent(String amount) {
+    return '$amount is still in this goal. Move it somewhere first, or delete anyway and it won\'t be counted anywhere.';
+  }
+
+  @override
+  String get deleteGoalEmpty =>
+      'The goal\'s history stays in Activity. This can\'t be undone.';
+
+  @override
+  String get buttonKeepGoal => 'Keep goal';
+
+  @override
+  String get noTargetDate => 'No target date';
 }

@@ -1364,4 +1364,116 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get deleteRecurringPaymentMessage =>
       'Yapılmış ödemeler Hareketler\'de kalır. Yaklaşan tarihler kaldırılır. Bu işlem geri alınamaz.';
+
+  @override
+  String get totalSaved => 'Toplam biriken';
+
+  @override
+  String acrossGoals(int count) {
+    return '$count hedefte';
+  }
+
+  @override
+  String addedThisMonth(String amount) {
+    return 'Bu ay $amount eklendi';
+  }
+
+  @override
+  String savedAmount(String amount) {
+    return '$amount biriktirildi';
+  }
+
+  @override
+  String get newGoal => 'Yeni hedef';
+
+  @override
+  String get reached => 'tamamlandı';
+
+  @override
+  String ofToGo(String target, String toGo) {
+    return '$target içinden · $toGo kaldı';
+  }
+
+  @override
+  String goalPace(String amount, int months) {
+    return 'Ayda $amount ile: yaklaşık $months ay';
+  }
+
+  @override
+  String get actionEditGoal => 'Hedefi düzenle';
+
+  @override
+  String get cardHistory => 'Geçmiş';
+
+  @override
+  String get historyFromBudget => 'Ana bütçeden eklendi';
+
+  @override
+  String historyAddedFrom(String name) {
+    return '$name hesabından eklendi';
+  }
+
+  @override
+  String historyMovedTo(String name) {
+    return '$name hesabına aktarıldı';
+  }
+
+  @override
+  String get emptyGoalsTitle => 'Henüz hedef yok';
+
+  @override
+  String get emptyGoalsText =>
+      'Bir şey için mi biriktiriyorsun? Bir hedef koy, Kanso ne kadar yaklaştığını göstersin.';
+
+  @override
+  String get goalSuggestEmergency => 'Acil durum fonu';
+
+  @override
+  String get goalSuggestLaptop => 'Dizüstü bilgisayar';
+
+  @override
+  String get goalSuggestTrip => 'Seyahat';
+
+  @override
+  String get buttonCreateGoal => 'Hedef oluştur';
+
+  @override
+  String get screenNewGoal => 'Yeni hedef';
+
+  @override
+  String get screenEditGoal => 'Hedefi düzenle';
+
+  @override
+  String get fieldGoalName => 'Hedef adı';
+
+  @override
+  String get fieldTargetAmount => 'Hedef tutar';
+
+  @override
+  String get fieldTargetDate => 'Hedef tarih';
+
+  @override
+  String get goalNote =>
+      'Hedefe parayı istediğin zaman kendin eklersin. Seçtiğin hesaptan çıkar; Ana hesaptan çıkarsa kalan tutarından düşer.';
+
+  @override
+  String get buttonCreateGoalPrimary => 'Hedef oluştur';
+
+  @override
+  String get buttonDeleteGoal => 'Hedefi sil';
+
+  @override
+  String deleteGoalUnspent(String amount) {
+    return 'Bu hedefte hâlâ $amount var. Önce bir yere aktar ya da yine de sil; hiçbir yerde sayılmaz.';
+  }
+
+  @override
+  String get deleteGoalEmpty =>
+      'Hedefin geçmişi Hareketler\'de kalır. Bu işlem geri alınamaz.';
+
+  @override
+  String get buttonKeepGoal => 'Hedefi tut';
+
+  @override
+  String get noTargetDate => 'Hedef tarih yok';
 }

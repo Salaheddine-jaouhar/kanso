@@ -1100,5 +1100,104 @@
   "deleteRecurringPaymentMessage": "Payments already made stay in Activity. Upcoming dates are removed. This can't be undone.",
   "@deleteRecurringPaymentMessage": {
     "description": "[DERIVED] S52 delete."
-  }
+  },
+  "totalSaved": "Total saved",
+  "acrossGoals": "{count, plural, =1{Across 1 goal} other{Across {count} goals}}",
+  "@acrossGoals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addedThisMonth": "{amount} added this month",
+  "@addedThisMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "savedAmount": "{amount} saved",
+  "@savedAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newGoal": "New goal",
+  "reached": "reached",
+  "ofToGo": "of {target} · {toGo} to go",
+  "@ofToGo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "toGo": {
+        "type": "String"
+      }
+    }
+  },
+  "goalPace": "{months, plural, =1{At {amount} a month: about 1 month} other{At {amount} a month: about {months} months}}",
+  "@goalPace": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "actionEditGoal": "Edit goal",
+  "cardHistory": "History",
+  "historyFromBudget": "Added from Main budget",
+  "historyAddedFrom": "Added from {name}",
+  "@historyAddedFrom": {
+    "description": "[DERIVED] goal history.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "historyMovedTo": "Moved to {name}",
+  "@historyMovedTo": {
+    "description": "[DERIVED] goal history.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyGoalsTitle": "No goals yet",
+  "emptyGoalsText": "Saving for something? Set a target and Kanso shows how close you are.",
+  "goalSuggestEmergency": "Emergency fund",
+  "goalSuggestLaptop": "Laptop",
+  "goalSuggestTrip": "Trip",
+  "buttonCreateGoal": "Create a goal",
+  "screenNewGoal": "New goal",
+  "screenEditGoal": "Edit goal",
+  "fieldGoalName": "Goal name",
+  "fieldTargetAmount": "Target amount",
+  "fieldTargetDate": "Target date",
+  "goalNote": "You add money to a goal yourself, whenever you like. It comes from the account you pick, and from Main it leaves your remaining.",
+  "buttonCreateGoalPrimary": "Create goal",
+  "buttonDeleteGoal": "Delete goal",
+  "deleteGoalUnspent": "{amount} is still in this goal. Move it somewhere first, or delete anyway and it won't be counted anywhere.",
+  "@deleteGoalUnspent": {
+    "description": "[DERIVED] S58, from DeleteWallet.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteGoalEmpty": "The goal's history stays in Activity. This can't be undone.",
+  "@deleteGoalEmpty": {
+    "description": "[DERIVED]"
+  },
+  "buttonKeepGoal": "Keep goal",
+  "noTargetDate": "No target date"
 }

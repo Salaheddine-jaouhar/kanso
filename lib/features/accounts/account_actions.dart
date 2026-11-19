@@ -55,6 +55,29 @@ class AccountActions {
     return id;
   }
 
+  /// S57: a new goal (starts at ₺0, FINANCIAL_LOGIC §4). Returns its id.
+  Future<String> createGoal({
+    required String name,
+    required String icon,
+    required Money target,
+    String? targetMonth,
+    required int sortOrder,
+  }) async {
+    final id = const Uuid().v4();
+    await AccountsRepository(_db).add(
+      Account(
+        id: id,
+        type: AccountType.goal,
+        name: name.trim(),
+        icon: icon,
+        sortOrder: sortOrder,
+        goalTarget: target,
+        goalTargetMonth: targetMonth,
+      ),
+    );
+    return id;
+  }
+
   /// S45 / S42 / S58: name, icon (and goal fields) — the type never changes.
   Future<void> update(Account account) =>
       AccountsRepository(_db).update(account);
