@@ -197,3 +197,99 @@ Map<String, Money> subcategorySplit(
   }
   return split;
 }
+
+/// One month of a "last 6 months" chart (Cash flow, Food by month).
+class HistoryBar {
+  const HistoryBar({
+    required this.period,
+    required this.inProgress,
+    required this.values,
+  });
+
+  final BudgetPeriod period;
+
+  /// The period that contains today: its figures are not final yet.
+  final bool inProgress;
+
+  /// Cash flow: `[income, used]`; category history: `[spent]`.
+  final List<Money> values;
+}
+
+/// The (up to) 6 periods that end with `periods[index]`, oldest first.
+List<BudgetPeriod> lastSixPeriods(List<BudgetPeriod> periods, int index) =>
+    periods.sublist((index - 5).clamp(0, index), index + 1);
+
+/// Cash flow chart (§11.2): Income vs Used for the 6 periods ending with
+/// `periods[index]`. Used leaves out the month-end leftover [DEC-K].
+List<HistoryBar> cashFlowBars(
+  BudgetData data,
+  List<BudgetPeriod> periods,
+  int index, {
+  required DateTime today,
+}) => [
+  for (final p in lastSixPeriods(periods, index))
+    () {
+      final r = computePeriodReport(
+        data,
+        computePeriodFigures(data, p, today: today),
+      );
+      return HistoryBar(
+        period: p,
+        inProgress: p.range.end.isAfter(dateOnly(today)),
+        values: [r.income, r.cashFlowUsed],
+      );
+    }(),
+];
+
+/// What the Cash flow caption says about the finished months (§11.2).
+enum CashFlowTrend {
+  /// Every finished month used less than its income (designed sentence).
+  lessEveryMonth,
+
+  /// No finished month used less than its income [DERIVED].
+  neverLess,
+
+  /// Some did, some did not [DERIVED].
+  mixed,
+
+  /// No finished month in the chart (only the current one).
+  noFinishedMonth,
+}
+
+/// The caption's facts: the trend, and "N of M months" for [mixed].
+({CashFlowTrend trend, int lessCount, int finishedCount}) cashFlowTrend(
+  List<HistoryBar> bars,
+) {
+  final finished = bars.where((b) => !b.inProgress).toList();
+  final less = finished.where((b) => b.values[1] < b.values[0]).length;
+  final trend = finished.isEmpty
+      ? CashFlowTrend.noFinishedMonth
+      : less == finished.length
+      ? CashFlowTrend.lessEveryMonth
+      : less == 0
+      ? CashFlowTrend.neverLess
+      : CashFlowTrend.mixed;
+  return (trend: trend, lessCount: less, finishedCount: finished.length);
+}
+
+/// Category report "Food by month": what the main category took from the
+/// budget in each of the 6 periods ending with `periods[index]`.
+List<HistoryBar> categoryBars(
+  BudgetData data,
+  List<BudgetPeriod> periods,
+  int index,
+  String mainCategoryId, {
+  required DateTime today,
+}) => [
+  for (final p in lastSixPeriods(periods, index))
+    HistoryBar(
+      period: p,
+      inProgress: p.range.end.isAfter(dateOnly(today)),
+      values: [
+        computePeriodFigures(data, p, today: today).spentBySlice[CategorySlice(
+              mainCategoryId,
+            )] ??
+            Money.zero,
+      ],
+    ),
+];

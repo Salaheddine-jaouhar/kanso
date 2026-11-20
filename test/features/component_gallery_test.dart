@@ -1,10 +1,12 @@
 // The gallery contains every component, so rendering it in each theme,
 // language and at large text is a good "nothing overflows" check.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kanso/data/db/database_provider.dart';
 import 'package:kanso/features/dev_gallery/component_gallery_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/pump_kanso.dart';
+import '../helpers/test_database.dart';
 
 void main() {
   final cases = <String, ({bool dark, Locale locale, double scale})>{
@@ -19,12 +21,19 @@ void main() {
       tester,
     ) async {
       final c = entry.value;
+      // The gallery's theme switch reads and saves the settings.
+      final db = openTestDatabase();
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.runAsync(db.close);
+      });
       await pumpKanso(
         tester,
         const ComponentGalleryScreen(),
         dark: c.dark,
         locale: c.locale,
         textScale: c.scale,
+        overrides: [databaseProvider.overrideWithValue(db)],
       );
       await tester.pump(const Duration(seconds: 1));
 

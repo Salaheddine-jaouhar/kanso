@@ -170,6 +170,39 @@ void demoNumberTests(DemoFixture Function() load) {
       expect(r.budgetLeft, lira(6800));
     });
 
+    test('Cash flow Jun–Nov: November in progress, every finished month '
+        'used less than its income', () {
+      final i = demo.periods.length - 1;
+      final bars = cashFlowBars(demo.data, demo.periods, i, today: demoToday);
+      expect(bars.map((b) => b.period.range.start.month), [6, 7, 8, 9, 10, 11]);
+      expect(bars.last.inProgress, isTrue);
+      expect(bars.where((b) => b.inProgress), hasLength(1));
+      expect(bars.last.values, [lira(28000), lira(21200)]);
+      expect(bars[4].values[1], lira(22150)); // October, leftover left out
+      final t = cashFlowTrend(bars);
+      expect(t.trend, CashFlowTrend.lessEveryMonth);
+      expect(t.finishedCount, 5);
+      // March is the first period: its chart starts there.
+      expect(
+        cashFlowBars(demo.data, demo.periods, 0, today: demoToday),
+        hasLength(1),
+      );
+    });
+
+    test('Food by month: November 2.900 in progress', () {
+      final i = demo.periods.length - 1;
+      final bars = categoryBars(
+        demo.data,
+        demo.periods,
+        i,
+        'food',
+        today: demoToday,
+      );
+      expect(bars, hasLength(6));
+      expect(bars.last.values.single, lira(2900));
+      expect(bars.last.inProgress, isTrue);
+    });
+
     test('yearly donut: Σ budgets of 2026 periods, centre used', () {
       final y = engine.yearlyDonutOf(demo.periods, 2026, today: demoToday);
       expect(y.budgets, lira(28000 * 9 + 400));

@@ -3,7 +3,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/app_mode.dart';
-import '../../app/app_preferences.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../core/clock.dart';
 import 'app_database.dart';
@@ -21,10 +20,10 @@ import 'default_data.dart';
 final databaseProvider = Provider<AppDatabase>((ref) {
   final mode = ref.watch(appModeProvider);
   final clock = ref.watch(clockProvider);
-  // `read`, not `watch`: changing the language must not reopen the file.
-  final language =
-      ref.read(localeProvider) ??
-      WidgetsBinding.instance.platformDispatcher.locale;
+  // The phone's language names the default rows (M3-NAMES). The app's
+  // own language choice is stored inside this database, so it cannot be
+  // read before the file is open.
+  final language = WidgetsBinding.instance.platformDispatcher.locale;
   final db = AppDatabase(
     driftDatabase(name: mode.databaseName),
     nowUtc: () => clock.now().toUtc(),
