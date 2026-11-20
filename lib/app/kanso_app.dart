@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_preferences.dart';
+import 'demo_language.dart';
 import 'l10n/app_localizations.dart';
 import 'router/app_router.dart';
 import 'theme/kanso_motion.dart';
@@ -21,6 +22,8 @@ class KansoApp extends ConsumerWidget {
     final textScale = ref.watch(debugTextScaleProvider);
 
     final router = ref.watch(routerProvider);
+    // The demo's names follow the language (M10-DEMO-TR).
+    ref.watch(demoLanguageSyncProvider);
 
     return MaterialApp.router(
       routerConfig: router,

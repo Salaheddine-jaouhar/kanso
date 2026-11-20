@@ -689,3 +689,84 @@ Generated from `lib/app/l10n/app_en.arb` and `app_tr.arb` on 20 Nov 2026; edit t
 | 🆕 | privacyInfo | Your data is stored only on this device. Nothing is sent anywhere, and no account is needed. | Verilerin yalnızca bu cihazda saklanır. Hiçbir yere gönderilmez ve hesap gerekmez. |
 | 🆕 | aboutVersion | Version {version} | Sürüm {version} |
 | 🆕 | aboutMadeBy | Made by Salaheddine | Salaheddine tarafından yapıldı |
+
+## Demo names (M10-DEMO-TR, draft — please review)
+
+Shown when the app is in Turkish. Edit `lib/data/demo/demo_names.dart`.
+
+| English | Turkish |
+|---|---|
+| Main bank | Ana banka |
+| Cash | Nakit |
+| Savings | Birikim |
+| Other | Diğer |
+| Emergency fund | Acil durum fonu |
+| Laptop | Dizüstü bilgisayar |
+| Netherlands move | Hollanda'ya taşınma |
+| Robot project | Robot projesi |
+| Food | Yemek |
+| Groceries | Market |
+| Restaurants | Restoranlar |
+| Coffee | Kahve |
+| Transport | Ulaşım |
+| Fuel | Yakıt |
+| Public transport | Toplu taşıma |
+| Home | Ev |
+| Rent | Kira |
+| Shopping | Alışveriş |
+| Parts | Parçalar |
+| Health | Sağlık |
+| Personal care | Kişisel bakım |
+| Bills | Faturalar |
+| Insurance | Sigorta |
+| Internet | İnternet |
+| Loan | Kredi |
+| Phone | Telefon |
+| Sports | Spor |
+| Education | Eğitim |
+| Gifts | Hediyeler |
+| Fun | Eğlence |
+| Salary | Maaş |
+| Freelance | Serbest iş |
+| Bonus | Prim |
+| Refund | İade |
+| Interest | Faiz |
+| Rental | Kira geliri |
+| Sales | Satış |
+| Allowance | Harçlık |
+| Gym | Spor salonu |
+| Electricity | Elektrik |
+| Phone plan | Telefon faturası |
+| Bank loan | Banka kredisi |
+| Brother | Kardeşim |
+| Personal | Kişisel |
+| Pharmacy | Eczane |
+| Dinner out | Dışarıda yemek |
+| Barber | Berber |
+| Cinema | Sinema |
+| Clothes | Kıyafet |
+| Home items | Ev eşyaları |
+| Summer holiday | Yaz tatili |
+| New phone | Yeni telefon |
+| Lent to Yusuf | Yusuf'a borç verildi |
+| Yusuf paid back | Yusuf geri ödedi |
+| Washing machine | Çamaşır makinesi |
+| Winter tyres | Kış lastikleri |
+| Lent to Ahmet | Ahmet'e borç verildi |
+| Dentist check-up | Diş kontrolü |
+| Winter jacket | Kışlık mont |
+| Dinner with friends | Arkadaşlarla akşam yemeği |
+| Taxi | Taksi |
+| Lunch | Öğle yemeği |
+| Servo motors | Servo motorlar |
+| Month-end leftover | Ay sonundan kalan |
+| Borrowed from brother | Kardeşimden borç |
+| Bank loan for the robot | Robot için banka kredisi |
+| Monthly top-up | Aylık ekleme |
+| Weekly shopping | Haftalık alışveriş |
+| Milk 1L | Süt 1L |
+| Bread | Ekmek |
+| Chocolate bar | Çikolata |
+| Olive oil 1L | Zeytinyağı 1L |
+| Cheese 500g | Peynir 500g |
+| Shampoo 500ml | Şampuan 500ml |

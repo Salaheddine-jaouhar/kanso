@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/app_mode.dart';
+import '../../app/demo_language.dart';
 import '../../app/router/app_routes.dart';
 import '../../core/clock.dart';
 import '../../data/db/database_provider.dart';
 import '../../data/demo/demo_loader.dart';
+import '../../data/demo/demo_names.dart';
 import '../../data/startup/app_start_service.dart';
 
 /// The app-level moves between modes (NAVIGATION_MAP §1, INTERACTIONS §1
@@ -31,7 +33,11 @@ class OnboardingActions {
   /// Welcome "Try the demo": fill the demo database fresh, switch to it.
   Future<String> tryDemo() async {
     await _ref.read(appModeProvider.notifier).select(AppMode.demo);
-    await loadDemo(_ref.read(databaseProvider), _ref.read(clockProvider).now());
+    final db = _ref.read(databaseProvider);
+    await loadDemo(db, _ref.read(clockProvider).now());
+    // The demo file is in English; a fresh demo has no language chosen
+    // yet, so it follows the phone (M10-DEMO-TR).
+    await DemoNames.useLanguage(db, appLanguageOf(null));
     return AppRoutes.home;
   }
 

@@ -375,7 +375,8 @@ TOPLAM  *102,50
     expect(inReview('Ürün toplamını kullan'), findsOneWidget);
     expect(inReview('Eksik ürünü ekle'), findsNothing);
 
-    await TestApp.tap(tester, inReview('Bread'));
+    // The demo's names follow the language (M10-DEMO-TR).
+    await TestApp.tap(tester, inReview('Ekmek'));
     expect(find.text('Ürünü düzenle'), findsOneWidget);
     expect(find.text('Ürünü sil'), findsOneWidget);
   });

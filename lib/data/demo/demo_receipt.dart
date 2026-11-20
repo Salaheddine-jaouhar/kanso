@@ -49,7 +49,11 @@ class DemoReceipt {
   }
 
   /// The Review draft. [newId] gives each line its own id.
-  ReceiptDraft toDraft(String Function() newId) => ReceiptDraft(
+  /// [rename] turns an item name into the app's language (M10-DEMO-TR).
+  ReceiptDraft toDraft(
+    String Function() newId, {
+    String Function(String name)? rename,
+  }) => ReceiptDraft(
     merchant: merchant,
     date: date,
     printedTotal: total,
@@ -58,7 +62,7 @@ class DemoReceipt {
       for (final (name, price, category, confidence) in items)
         DraftItem(
           id: newId(),
-          name: name,
+          name: rename == null ? name : rename(name),
           amount: price,
           categoryId: category,
           confidence: confidence,

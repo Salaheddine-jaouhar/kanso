@@ -65,8 +65,9 @@ void main() {
     await openActivity(tester, tryDemo: 'Demoyu dene', activity: 'Hareketler');
     expect(find.text('Tümü'), findsOneWidget);
     expect(find.text('Kasım 2026'), findsOneWidget);
-    await search(tester, 'coffee');
-    expect(inList('Coffee'), findsWidgets);
+    // The demo's names are Turkish too (M10-DEMO-TR).
+    await search(tester, 'kahve');
+    expect(inList('Kahve'), findsWidgets);
     expect(inList('Migros'), findsNothing);
   });
 

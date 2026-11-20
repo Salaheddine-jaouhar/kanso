@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../app/app_preferences.dart';
+import '../../app/demo_language.dart';
+import '../../data/demo/demo_names.dart';
 import '../../app/app_mode.dart';
 import '../../core/clock.dart';
 import '../../core/logging.dart';
@@ -123,7 +126,13 @@ class ScanController extends Notifier<ScanState> {
       }
       await Future<void>.delayed(minStep);
       if (!alive()) return null;
-      state = state.copyWith(draft: demo.toDraft(_newId));
+      final language = appLanguageOf(ref.read(localeProvider));
+      state = state.copyWith(
+        draft: demo.toDraft(
+          _newId,
+          rename: (name) => DemoNames.name(name, language),
+        ),
+      );
       return ScanOutcome.review;
     }
 
