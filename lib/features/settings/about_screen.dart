@@ -26,7 +26,7 @@ class AboutScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.kanso.colors;
     return KansoScaffold(
-      header: KansoHeader(title: l10n.settingsAbout),
+      header: BackHeader(title: l10n.settingsAbout),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

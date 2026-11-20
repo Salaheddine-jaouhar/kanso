@@ -32,7 +32,7 @@ class PrivacyScreen extends ConsumerWidget {
     void flag(String key, bool v) => actions.setFlag(key, v);
 
     return KansoScaffold(
-      header: KansoHeader(title: l10n.screenPrivacy),
+      header: BackHeader(title: l10n.screenPrivacy),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

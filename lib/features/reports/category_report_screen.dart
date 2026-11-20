@@ -64,7 +64,7 @@ class _CategoryReportScreenState extends ConsumerState<CategoryReportScreen> {
     final limit = cat.monthlyLimit;
 
     return KansoScaffold(
-      header: KansoHeader(title: name),
+      header: BackHeader(title: name),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -227,6 +227,7 @@ class _InsideCard extends StatelessWidget {
             child: SizedBox(
               height: KansoChartSizes.stackedBarHeight,
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final (i, p) in view.parts.indexed) ...[
                     if (i > 0)

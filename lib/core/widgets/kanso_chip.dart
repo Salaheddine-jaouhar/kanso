@@ -41,6 +41,13 @@ class KansoChip extends StatelessWidget {
     horizontal: KansoSpacing.xl,
     vertical: 9,
   );
+  static const EdgeInsets _expandPadding = EdgeInsets.symmetric(
+    horizontal: KansoSpacing.m,
+  );
+
+  Widget _fit(Widget text) =>
+      expand ? FittedBox(fit: BoxFit.scaleDown, child: text) : text;
+
   static const EdgeInsets _compactPadding = EdgeInsets.symmetric(
     horizontal: KansoSpacing.xxl,
   );
@@ -70,7 +77,11 @@ class KansoChip extends StatelessWidget {
               : expand
               ? KansoSizes.pillTall
               : null,
-          padding: compact ? _compactPadding : _padding,
+          padding: compact
+              ? _compactPadding
+              : expand
+              ? _expandPadding
+              : _padding,
           decoration: BoxDecoration(
             color: selected ? c.primary : c.glassFill,
             borderRadius: BorderRadius.circular(KansoRadii.field),
@@ -86,15 +97,19 @@ class KansoChip extends StatelessWidget {
                   const SizedBox(width: KansoSpacing.s),
                 ],
                 Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style:
-                        (selected
-                                ? KansoTypography.chipSelected
-                                : KansoTypography.chip)
-                            .copyWith(color: fg),
+                  // Shared-row pills shrink a long label a little instead
+                  // of cutting it ("Last 6 months", Turkish words).
+                  child: _fit(
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: expand ? null : TextOverflow.ellipsis,
+                      style:
+                          (selected
+                                  ? KansoTypography.chipSelected
+                                  : KansoTypography.chip)
+                              .copyWith(color: fg),
+                    ),
                   ),
                 ),
               ],

@@ -49,7 +49,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
     final locale = Localizations.localeOf(context).toString();
 
     return KansoScaffold(
-      header: KansoHeader(title: l10n.screenReports),
+      header: BackHeader(title: l10n.screenReports),
       body: view == null
           ? const SizedBox.shrink()
           : Column(

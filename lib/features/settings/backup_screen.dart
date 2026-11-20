@@ -48,7 +48,7 @@ class BackupScreen extends ConsumerWidget {
     final weekly = s.flag(SettingKeys.backupWeeklyDisplay);
 
     return KansoScaffold(
-      header: KansoHeader(title: l10n.screenBackup),
+      header: BackHeader(title: l10n.screenBackup),
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -43,7 +43,7 @@ class SettingsScreen extends ConsumerWidget {
     final name = settings[SettingKeys.userName];
 
     return KansoScaffold(
-      header: KansoHeader(title: l10n.screenSettings),
+      header: BackHeader(title: l10n.screenSettings),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
