@@ -57,6 +57,7 @@
 | M10-SPEED | "Opening Edit screens and the account picker feels slow" (Salaheddine, 20 Nov 2026). Cause measured in profile mode: the card shadows were cut out of the glass on every frame (26 ms/frame while a page opened). Now each shadow is drawn once and reused (12,5 ms/frame; Home scroll 18 → 11 ms). Same look. Also: the page underneath fades with a cheap veil instead of an off-screen layer, the new page finishes fading halfway, and a sheet's blur switches on when it has arrived (behind a 97 %-opaque sheet it isn't visible while sliding). Durations unchanged. (20 Nov 2026) | glass_shadow.dart, page_transitions.dart, kanso_bottom_sheet.dart |
 | M10-RELEASE | Release APK signed with a local key: `C:/Users/user/kanso-keys/kanso-release.jks` (alias `kanso`), password in `android/key.properties` (never committed; a copy sits next to the keystore). Back both up: every future update must be signed with this key. The debug app was uninstalled to install it; the phone's data was first copied to `C:/Users/user/kanso-backup-2026-11-20/`. (20 Nov 2026) | android/app/build.gradle.kts |
 | M10-UI | "More" tile of the category grid (Add expense) uses a down arrow instead of the dots, so it no longer looks like the "Other" category. The two near-miss contrast colours (light muted text on the page 4,46:1; white on dark-theme green 4,17:1) are kept as they are. (20 Nov 2026) | add_transaction_screen.dart, contrast_test.dart |
+| M10-MOTION | Motion reviewed on the phone and approved as built (closes DEC-14 review and O-37): ANIMATIONS §3–4 with the durations in kanso_motion.dart, plus light haptics. (20 Nov 2026) | kanso_motion.dart |
 
 ## 2. Essential open questions (blocking)
 
@@ -107,7 +108,7 @@
 | O-19 | Subcategory colours | automatic tints of the parent (100 / 70 / 45 %) | DESIGN_SYSTEM §2.5 |
 | O-34 | Budget-part colours on light surfaces | slightly deeper shades `#B5845A` / `#6FAE7C` / `#8FA38C` (one token each) | DESIGN_SYSTEM §2.4 |
 | O-36 | Palette colours 13–16 and dark variants marked DERIVED | as in the palette table | DESIGN_SYSTEM §2.5 |
-| O-37 | Animations and haptics | ANIMATIONS §4 proposals + light haptics | ANIMATIONS, INTERACTIONS §0 |
+| O-37 | Animations and haptics | ~~ANIMATIONS §4 proposals + light haptics~~ **approved, M10-MOTION (20 Nov 2026)** | ANIMATIONS, INTERACTIONS §0 |
 | O-38 | Turkish texts | ~~drafted by Claude, reviewed by Salaheddine in M9~~ **closed by M9-TR (20 Nov 2026)** | app_tr.arb |
 | O-39 | Android application id | `com.salaheddine.kanso` (change before a store release) | ARCHITECTURE §6 |
 
