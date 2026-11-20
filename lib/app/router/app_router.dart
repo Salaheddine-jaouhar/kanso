@@ -29,7 +29,6 @@ import '../../features/onboarding/screens/setup_bills_screen.dart';
 import '../../features/onboarding/screens/setup_budget_screen.dart';
 import '../../features/onboarding/screens/splash_screen.dart';
 import '../../features/onboarding/screens/welcome_screen.dart';
-import '../../features/placeholder/placeholder_screen.dart';
 import '../../features/recurring/recurring_form_screen.dart';
 import '../../features/recurring/recurring_screen.dart';
 import '../../features/scan/review_receipt_screen.dart';
@@ -39,7 +38,10 @@ import '../../features/scan/scan_navigation.dart';
 import '../../features/scan/scan_reading_screen.dart';
 import '../../features/reports/category_report_screen.dart';
 import '../../features/reports/reports_screen.dart';
-import '../../features/settings/settings_placeholder_screen.dart';
+import '../../features/settings/about_screen.dart';
+import '../../features/settings/backup_screen.dart';
+import '../../features/settings/privacy_screen.dart';
+import '../../features/settings/settings_screen.dart';
 import '../../features/transaction/transaction_detail_screen.dart';
 import 'app_routes.dart';
 import 'page_transitions.dart';
@@ -50,14 +52,6 @@ import 'shell_scaffold.dart';
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
 );
-
-/// Full-screen routes that are still placeholders: path → screen ID.
-/// Order matters: "/wallets/new" must come before "/wallets/:id".
-const List<(String, String)> _placeholderRoutes = [
-  (AppRoutes.settingsBackup, 'S72 / S73'),
-  (AppRoutes.settingsPrivacy, 'S74'),
-  (AppRoutes.settingsAbout, 'S75'),
-];
 
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
@@ -375,19 +369,19 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,
         path: AppRoutes.settings,
-        pageBuilder: (context, state) => KansoPage(
-          context: context,
-          child: const SettingsPlaceholderScreen(),
-        ),
+        pageBuilder: (context, state) =>
+            KansoPage(context: context, child: const SettingsScreen()),
       ),
-      for (final (path, id) in _placeholderRoutes)
+      for (final (path, screen) in const [
+        (AppRoutes.settingsBackup, BackupScreen()),
+        (AppRoutes.settingsPrivacy, PrivacyScreen()),
+        (AppRoutes.settingsAbout, AboutScreen()),
+      ])
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
           path: path,
-          pageBuilder: (context, state) => KansoPage(
-            context: context,
-            child: PlaceholderScreen(screenId: id, title: state.uri.toString()),
-          ),
+          pageBuilder: (context, state) =>
+              KansoPage(context: context, child: screen),
         ),
       if (kDebugMode) ...[
         GoRoute(

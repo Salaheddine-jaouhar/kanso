@@ -22,6 +22,20 @@ abstract final class SettingKeys {
   // Display-only switches (DEC-10): they are remembered, nothing more.
   static const String appLockDisplay = 'appLockDisplay';
   static const String remindersDisplay = 'remindersDisplay';
+
+  // More display-only choices on Privacy and Backup (S72–S74, M9): each
+  // screen control remembers its value (DEC-10).
+  static const String fingerprintDisplay = 'fingerprintDisplay';
+
+  /// "now" / "1" / "5" minutes.
+  static const String lockAfterDisplay = 'lockAfterDisplay';
+  static const String backupWeeklyDisplay = 'backupWeeklyDisplay';
+  static const String backupPasswordDisplay = 'backupPasswordDisplay';
+
+  /// Demo only: the designed "has backup" state (S72) — a local date-time
+  /// "2026-11-16T09:12" and a size text "1,2 MB". Missing = "Never" (S73).
+  static const String backupLastDisplay = 'backupLastDisplay';
+  static const String backupSizeDisplay = 'backupSizeDisplay';
 }
 
 /// Reads and writes the key–value settings. Values are stored as text;

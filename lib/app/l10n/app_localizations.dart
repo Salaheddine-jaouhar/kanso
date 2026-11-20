@@ -3433,12 +3433,6 @@ abstract class AppLocalizations {
   /// **'CSV (Excel)'**
   String get exportCsv;
 
-  /// No description provided for @exportPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'Period'**
-  String get exportPeriod;
-
   /// No description provided for @exportInclude.
   ///
   /// In en, this message translates to:
@@ -3552,6 +3546,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Balance correction'**
   String get csvTypeAdjustment;
+
+  /// S70 [DESIGN: Settings]
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get sectionAppearance;
+
+  /// No description provided for @sectionGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get sectionGeneral;
+
+  /// [DERIVED copy] Your name row when empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get settingsNameNotSet;
+
+  /// No description provided for @settingsCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get settingsCurrency;
+
+  /// No description provided for @currencyTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkish lira ₺'**
+  String get currencyTry;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// Always written in its own language.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// Always written in its own language.
+  ///
+  /// In en, this message translates to:
+  /// **'Türkçe'**
+  String get languageTurkish;
+
+  /// [DERIVED copy, S71]
+  ///
+  /// In en, this message translates to:
+  /// **'Use phone language'**
+  String get languagePhone;
+
+  /// [DERIVED copy] Settings row value when following the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone language'**
+  String get languagePhoneShort;
+
+  /// No description provided for @settingsReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get settingsReminders;
+
+  /// No description provided for @valueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get valueOn;
+
+  /// No description provided for @valueOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get valueOff;
+
+  /// No description provided for @sectionDataSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Data and security'**
+  String get sectionDataSecurity;
+
+  /// No description provided for @settingsBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and restore'**
+  String get settingsBackup;
+
+  /// No description provided for @backupToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get backupToday;
+
+  /// No description provided for @backupNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get backupNever;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and security'**
+  String get settingsPrivacy;
+
+  /// No description provided for @appLockOn.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock on'**
+  String get appLockOn;
+
+  /// [DERIVED copy]
+  ///
+  /// In en, this message translates to:
+  /// **'App lock off'**
+  String get appLockOff;
+
+  /// No description provided for @settingsExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get settingsExport;
+
+  /// [M9-EXPORT] board said 'CSV, PDF'; only CSV exists.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV'**
+  String get settingsExportValue;
+
+  /// No description provided for @sectionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get sectionAbout;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About Kanso'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsDataStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays on this device'**
+  String get settingsDataStays;
+
+  /// [DERIVED copy, S71]
+  ///
+  /// In en, this message translates to:
+  /// **'More currencies later.'**
+  String get currencyLater;
+
+  /// [DERIVED copy, O-8] Month start picker in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'The change starts with your next month.'**
+  String get monthStartNextPeriod;
+
+  /// [DERIVED copy, M9-REMINDERS] display-only (DEC-10).
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me before bills are due'**
+  String get remindersToggle;
+
+  /// S72/S73 [DESIGN: Backup]
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get screenBackup;
+
+  /// No description provided for @backupLastLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup'**
+  String get backupLastLabel;
+
+  /// No description provided for @backupTodayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {time}'**
+  String backupTodayAt(String time);
+
+  /// No description provided for @backupSizeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · {count} transactions'**
+  String backupSizeCount(String size, int count);
+
+  /// No description provided for @backupNoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet'**
+  String get backupNoneLabel;
+
+  /// No description provided for @backupOnlyHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is only on this phone'**
+  String get backupOnlyHere;
+
+  /// No description provided for @backupWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'If you lose or reset this phone, your data is gone. Make a backup and keep the file somewhere safe.'**
+  String get backupWarning;
+
+  /// No description provided for @sectionAutoBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup'**
+  String get sectionAutoBackup;
+
+  /// No description provided for @backupWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up weekly'**
+  String get backupWeekly;
+
+  /// No description provided for @backupWeeklySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every Sunday night'**
+  String get backupWeeklySub;
+
+  /// No description provided for @backupSaveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to'**
+  String get backupSaveTo;
+
+  /// No description provided for @backupFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads/Kanso'**
+  String get backupFolder;
+
+  /// No description provided for @backupPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect with a password'**
+  String get backupPassword;
+
+  /// No description provided for @backupPasswordSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed to restore it'**
+  String get backupPasswordSub;
+
+  /// No description provided for @backupInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanso has no account and no cloud. A backup is a file you keep. Copy it to your PC or cloud drive to stay safe if you lose your phone.'**
+  String get backupInfo;
+
+  /// No description provided for @buttonBackUpNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get buttonBackUpNow;
+
+  /// No description provided for @buttonRestoreFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a file'**
+  String get buttonRestoreFile;
+
+  /// S74 [DESIGN: Privacy]
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get screenPrivacy;
+
+  /// No description provided for @sectionAppLock.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get sectionAppLock;
+
+  /// No description provided for @lockApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock the app'**
+  String get lockApp;
+
+  /// No description provided for @lockAppSub.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN or fingerprint'**
+  String get lockAppSub;
+
+  /// No description provided for @useFingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use fingerprint'**
+  String get useFingerprint;
+
+  /// No description provided for @lockAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock after'**
+  String get lockAfter;
+
+  /// No description provided for @lockAtOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'At once'**
+  String get lockAtOnce;
+
+  /// No description provided for @lockOneMin.
+  ///
+  /// In en, this message translates to:
+  /// **'1 min'**
+  String get lockOneMin;
+
+  /// No description provided for @lockFiveMin.
+  ///
+  /// In en, this message translates to:
+  /// **'5 min'**
+  String get lockFiveMin;
+
+  /// No description provided for @sectionHideNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide your numbers'**
+  String get sectionHideNumbers;
+
+  /// No description provided for @hideAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amounts on the dashboard'**
+  String get hideAmounts;
+
+  /// No description provided for @hideAmountsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to show'**
+  String get hideAmountsSub;
+
+  /// No description provided for @privacyInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is stored only on this device. Nothing is sent anywhere, and no account is needed.'**
+  String get privacyInfo;
+
+  /// [DERIVED copy, S75]
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
+  /// [DERIVED, O-21] quiet line on About.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by Salaheddine'**
+  String get aboutMadeBy;
 }
 
 class _AppLocalizationsDelegate

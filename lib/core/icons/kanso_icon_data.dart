@@ -164,6 +164,14 @@ abstract final class KansoIcons {
   );
 
   /// Export this report
+  /// Up arrow of the Backup board ("Back up now", "Back up weekly"). Not in
+  /// kanso_icons.json: drawn as [incomeArrow] turned upside down [M9].
+  static const upArrow = KansoIconData(
+    'upArrow',
+    'M12 19V6M6 11l6-6 6 6',
+    strokeWidth: 2,
+  );
+
   static const download = KansoIconData(
     'download',
     'M12 4v11M7 11l5 5 5-5M5 20h14',
@@ -580,6 +588,7 @@ abstract final class KansoIcons {
     'swapVertical': swapVertical,
     'transfer': transfer,
     'incomeArrow': incomeArrow,
+    'upArrow': upArrow,
     'expenseArrow': expenseArrow,
     'download': download,
     'dragHandle': dragHandle,

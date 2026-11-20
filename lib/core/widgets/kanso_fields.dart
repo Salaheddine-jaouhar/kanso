@@ -102,11 +102,17 @@ class KansoTextField extends StatelessWidget {
     this.keyboardType,
     this.textInputAction,
     this.inputFormatters,
+    this.autofocus = false,
+    this.onSubmitted,
   });
 
   final String? label;
   final String? optionalText;
   final String? placeholder;
+  final bool autofocus;
+
+  /// The keyboard's Done key.
+  final ValueChanged<String>? onSubmitted;
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
   final KansoIconData? leading;
@@ -127,6 +133,8 @@ class KansoTextField extends StatelessWidget {
       child: TextField(
         controller: controller,
         onChanged: onChanged,
+        onSubmitted: onSubmitted,
+        autofocus: autofocus,
         maxLength: maxLength,
         keyboardType: keyboardType,
         textInputAction: textInputAction,

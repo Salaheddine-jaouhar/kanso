@@ -2109,9 +2109,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportCsv => 'CSV (Excel)';
 
   @override
-  String get exportPeriod => 'Period';
-
-  @override
   String get exportInclude => 'Include';
 
   @override
@@ -2169,4 +2166,193 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get csvTypeAdjustment => 'Balance correction';
+
+  @override
+  String get sectionAppearance => 'Appearance';
+
+  @override
+  String get sectionGeneral => 'General';
+
+  @override
+  String get settingsNameNotSet => 'Not set';
+
+  @override
+  String get settingsCurrency => 'Currency';
+
+  @override
+  String get currencyTry => 'Turkish lira ₺';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageTurkish => 'Türkçe';
+
+  @override
+  String get languagePhone => 'Use phone language';
+
+  @override
+  String get languagePhoneShort => 'Phone language';
+
+  @override
+  String get settingsReminders => 'Reminders';
+
+  @override
+  String get valueOn => 'On';
+
+  @override
+  String get valueOff => 'Off';
+
+  @override
+  String get sectionDataSecurity => 'Data and security';
+
+  @override
+  String get settingsBackup => 'Backup and restore';
+
+  @override
+  String get backupToday => 'Today';
+
+  @override
+  String get backupNever => 'Never';
+
+  @override
+  String get settingsPrivacy => 'Privacy and security';
+
+  @override
+  String get appLockOn => 'App lock on';
+
+  @override
+  String get appLockOff => 'App lock off';
+
+  @override
+  String get settingsExport => 'Export my data';
+
+  @override
+  String get settingsExportValue => 'CSV';
+
+  @override
+  String get sectionAbout => 'About';
+
+  @override
+  String get settingsAbout => 'About Kanso';
+
+  @override
+  String get settingsDataStays => 'Your data stays on this device';
+
+  @override
+  String get currencyLater => 'More currencies later.';
+
+  @override
+  String get monthStartNextPeriod => 'The change starts with your next month.';
+
+  @override
+  String get remindersToggle => 'Remind me before bills are due';
+
+  @override
+  String get screenBackup => 'Backup';
+
+  @override
+  String get backupLastLabel => 'Last backup';
+
+  @override
+  String backupTodayAt(String time) {
+    return 'Today, $time';
+  }
+
+  @override
+  String backupSizeCount(String size, int count) {
+    return '$size · $count transactions';
+  }
+
+  @override
+  String get backupNoneLabel => 'No backup yet';
+
+  @override
+  String get backupOnlyHere => 'Your data is only on this phone';
+
+  @override
+  String get backupWarning =>
+      'If you lose or reset this phone, your data is gone. Make a backup and keep the file somewhere safe.';
+
+  @override
+  String get sectionAutoBackup => 'Automatic backup';
+
+  @override
+  String get backupWeekly => 'Back up weekly';
+
+  @override
+  String get backupWeeklySub => 'Every Sunday night';
+
+  @override
+  String get backupSaveTo => 'Save to';
+
+  @override
+  String get backupFolder => 'Downloads/Kanso';
+
+  @override
+  String get backupPassword => 'Protect with a password';
+
+  @override
+  String get backupPasswordSub => 'Needed to restore it';
+
+  @override
+  String get backupInfo =>
+      'Kanso has no account and no cloud. A backup is a file you keep. Copy it to your PC or cloud drive to stay safe if you lose your phone.';
+
+  @override
+  String get buttonBackUpNow => 'Back up now';
+
+  @override
+  String get buttonRestoreFile => 'Restore from a file';
+
+  @override
+  String get screenPrivacy => 'Privacy';
+
+  @override
+  String get sectionAppLock => 'App lock';
+
+  @override
+  String get lockApp => 'Lock the app';
+
+  @override
+  String get lockAppSub => 'PIN or fingerprint';
+
+  @override
+  String get useFingerprint => 'Use fingerprint';
+
+  @override
+  String get lockAfter => 'Lock after';
+
+  @override
+  String get lockAtOnce => 'At once';
+
+  @override
+  String get lockOneMin => '1 min';
+
+  @override
+  String get lockFiveMin => '5 min';
+
+  @override
+  String get sectionHideNumbers => 'Hide your numbers';
+
+  @override
+  String get hideAmounts => 'Hide amounts on the dashboard';
+
+  @override
+  String get hideAmountsSub => 'Tap to show';
+
+  @override
+  String get privacyInfo =>
+      'Your data is stored only on this device. Nothing is sent anywhere, and no account is needed.';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutMadeBy => 'Made by Salaheddine';
 }

@@ -1925,5 +1925,132 @@
   "csvTypeAdjustment": "Balance correction",
   "@csvTypeAdjustment": {
     "description": "[DERIVED] CSV type"
+  },
+  "sectionAppearance": "Appearance",
+  "@sectionAppearance": {
+    "description": "S70 [DESIGN: Settings]"
+  },
+  "sectionGeneral": "General",
+  "settingsNameNotSet": "Not set",
+  "@settingsNameNotSet": {
+    "description": "[DERIVED copy] Your name row when empty."
+  },
+  "settingsCurrency": "Currency",
+  "currencyTry": "Turkish lira ₺",
+  "settingsLanguage": "Language",
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Always written in its own language."
+  },
+  "languageTurkish": "Türkçe",
+  "@languageTurkish": {
+    "description": "Always written in its own language."
+  },
+  "languagePhone": "Use phone language",
+  "@languagePhone": {
+    "description": "[DERIVED copy, S71]"
+  },
+  "languagePhoneShort": "Phone language",
+  "@languagePhoneShort": {
+    "description": "[DERIVED copy] Settings row value when following the phone."
+  },
+  "settingsReminders": "Reminders",
+  "valueOn": "On",
+  "valueOff": "Off",
+  "sectionDataSecurity": "Data and security",
+  "settingsBackup": "Backup and restore",
+  "backupToday": "Today",
+  "backupNever": "Never",
+  "settingsPrivacy": "Privacy and security",
+  "appLockOn": "App lock on",
+  "appLockOff": "App lock off",
+  "@appLockOff": {
+    "description": "[DERIVED copy]"
+  },
+  "settingsExport": "Export my data",
+  "settingsExportValue": "CSV",
+  "@settingsExportValue": {
+    "description": "[M9-EXPORT] board said 'CSV, PDF'; only CSV exists."
+  },
+  "sectionAbout": "About",
+  "settingsAbout": "About Kanso",
+  "settingsDataStays": "Your data stays on this device",
+  "currencyLater": "More currencies later.",
+  "@currencyLater": {
+    "description": "[DERIVED copy, S71]"
+  },
+  "monthStartNextPeriod": "The change starts with your next month.",
+  "@monthStartNextPeriod": {
+    "description": "[DERIVED copy, O-8] Month start picker in Settings."
+  },
+  "remindersToggle": "Remind me before bills are due",
+  "@remindersToggle": {
+    "description": "[DERIVED copy, M9-REMINDERS] display-only (DEC-10)."
+  },
+  "screenBackup": "Backup",
+  "@screenBackup": {
+    "description": "S72/S73 [DESIGN: Backup]"
+  },
+  "backupLastLabel": "Last backup",
+  "backupTodayAt": "Today, {time}",
+  "@backupTodayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeCount": "{size} · {count} transactions",
+  "@backupSizeCount": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupNoneLabel": "No backup yet",
+  "backupOnlyHere": "Your data is only on this phone",
+  "backupWarning": "If you lose or reset this phone, your data is gone. Make a backup and keep the file somewhere safe.",
+  "sectionAutoBackup": "Automatic backup",
+  "backupWeekly": "Back up weekly",
+  "backupWeeklySub": "Every Sunday night",
+  "backupSaveTo": "Save to",
+  "backupFolder": "Downloads/Kanso",
+  "backupPassword": "Protect with a password",
+  "backupPasswordSub": "Needed to restore it",
+  "backupInfo": "Kanso has no account and no cloud. A backup is a file you keep. Copy it to your PC or cloud drive to stay safe if you lose your phone.",
+  "buttonBackUpNow": "Back up now",
+  "buttonRestoreFile": "Restore from a file",
+  "screenPrivacy": "Privacy",
+  "@screenPrivacy": {
+    "description": "S74 [DESIGN: Privacy]"
+  },
+  "sectionAppLock": "App lock",
+  "lockApp": "Lock the app",
+  "lockAppSub": "PIN or fingerprint",
+  "useFingerprint": "Use fingerprint",
+  "lockAfter": "Lock after",
+  "lockAtOnce": "At once",
+  "lockOneMin": "1 min",
+  "lockFiveMin": "5 min",
+  "sectionHideNumbers": "Hide your numbers",
+  "hideAmounts": "Hide amounts on the dashboard",
+  "hideAmountsSub": "Tap to show",
+  "privacyInfo": "Your data is stored only on this device. Nothing is sent anywhere, and no account is needed.",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "[DERIVED copy, S75]",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutMadeBy": "Made by Salaheddine",
+  "@aboutMadeBy": {
+    "description": "[DERIVED, O-21] quiet line on About."
   }
 }

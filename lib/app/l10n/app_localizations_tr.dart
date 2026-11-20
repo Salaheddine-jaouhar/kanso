@@ -1918,15 +1918,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cashFlowLessEveryMonth =>
-      'Her ay gelirinizden daha azını kullanıyorsunuz.';
+      'Her ay gelirinden daha azını kullanıyorsun.';
 
   @override
   String get cashFlowNeverLess =>
-      'Her ay gelirinizin tamamını ya da daha fazlasını kullandınız.';
+      'Her ay gelirinin tamamını ya da daha fazlasını kullandın.';
 
   @override
   String cashFlowMixed(int count, int total) {
-    return '$total ayın $count ayında gelirinizden daha azını kullandınız.';
+    return '$total ayın $count ayında gelirinden daha azını kullandın.';
   }
 
   @override
@@ -2005,9 +2005,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exportCsv => 'CSV (Excel)';
 
   @override
-  String get exportPeriod => 'Dönem';
-
-  @override
   String get exportInclude => 'Dahil et';
 
   @override
@@ -2025,7 +2022,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get toastExportFailed => 'Dosya kaydedilemedi. Lütfen tekrar deneyin.';
+  String get toastExportFailed => 'Dosya kaydedilemedi. Tekrar dene.';
 
   @override
   String get toastExportEmpty => 'Bu dönemde işlem yok.';
@@ -2065,4 +2062,194 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get csvTypeAdjustment => 'Bakiye düzeltmesi';
+
+  @override
+  String get sectionAppearance => 'Görünüm';
+
+  @override
+  String get sectionGeneral => 'Genel';
+
+  @override
+  String get settingsNameNotSet => 'Eklenmedi';
+
+  @override
+  String get settingsCurrency => 'Para birimi';
+
+  @override
+  String get currencyTry => 'Türk lirası ₺';
+
+  @override
+  String get settingsLanguage => 'Dil';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageTurkish => 'Türkçe';
+
+  @override
+  String get languagePhone => 'Telefonun dilini kullan';
+
+  @override
+  String get languagePhoneShort => 'Telefonun dili';
+
+  @override
+  String get settingsReminders => 'Hatırlatmalar';
+
+  @override
+  String get valueOn => 'Açık';
+
+  @override
+  String get valueOff => 'Kapalı';
+
+  @override
+  String get sectionDataSecurity => 'Veri ve güvenlik';
+
+  @override
+  String get settingsBackup => 'Yedekleme ve geri yükleme';
+
+  @override
+  String get backupToday => 'Bugün';
+
+  @override
+  String get backupNever => 'Hiç yapılmadı';
+
+  @override
+  String get settingsPrivacy => 'Gizlilik ve güvenlik';
+
+  @override
+  String get appLockOn => 'Uygulama kilidi açık';
+
+  @override
+  String get appLockOff => 'Uygulama kilidi kapalı';
+
+  @override
+  String get settingsExport => 'Verilerimi dışa aktar';
+
+  @override
+  String get settingsExportValue => 'CSV';
+
+  @override
+  String get sectionAbout => 'Hakkında';
+
+  @override
+  String get settingsAbout => 'Kanso hakkında';
+
+  @override
+  String get settingsDataStays => 'Verilerin bu cihazda kalır';
+
+  @override
+  String get currencyLater => 'Diğer para birimleri daha sonra gelecek.';
+
+  @override
+  String get monthStartNextPeriod =>
+      'Değişiklik bir sonraki ayından itibaren geçerli olur.';
+
+  @override
+  String get remindersToggle => 'Faturalar gelmeden önce bana hatırlat';
+
+  @override
+  String get screenBackup => 'Yedekleme';
+
+  @override
+  String get backupLastLabel => 'Son yedekleme';
+
+  @override
+  String backupTodayAt(String time) {
+    return 'Bugün, $time';
+  }
+
+  @override
+  String backupSizeCount(String size, int count) {
+    return '$size · $count işlem';
+  }
+
+  @override
+  String get backupNoneLabel => 'Henüz yedek yok';
+
+  @override
+  String get backupOnlyHere => 'Verilerin yalnızca bu telefonda';
+
+  @override
+  String get backupWarning =>
+      'Bu telefonu kaybeder ya da sıfırlarsan verilerin gider. Bir yedek al ve dosyayı güvenli bir yerde sakla.';
+
+  @override
+  String get sectionAutoBackup => 'Otomatik yedekleme';
+
+  @override
+  String get backupWeekly => 'Haftalık yedekle';
+
+  @override
+  String get backupWeeklySub => 'Her pazar gecesi';
+
+  @override
+  String get backupSaveTo => 'Kaydetme yeri';
+
+  @override
+  String get backupFolder => 'İndirilenler/Kanso';
+
+  @override
+  String get backupPassword => 'Şifreyle koru';
+
+  @override
+  String get backupPasswordSub => 'Geri yüklemek için gerekir';
+
+  @override
+  String get backupInfo =>
+      'Kanso\'da hesap ya da bulut yok. Yedek, senin sakladığın bir dosyadır. Telefonunu kaybedersen diye onu bilgisayarına ya da bulut sürücüne kopyala.';
+
+  @override
+  String get buttonBackUpNow => 'Şimdi yedekle';
+
+  @override
+  String get buttonRestoreFile => 'Dosyadan geri yükle';
+
+  @override
+  String get screenPrivacy => 'Gizlilik';
+
+  @override
+  String get sectionAppLock => 'Uygulama kilidi';
+
+  @override
+  String get lockApp => 'Uygulamayı kilitle';
+
+  @override
+  String get lockAppSub => 'PIN ya da parmak izi';
+
+  @override
+  String get useFingerprint => 'Parmak izi kullan';
+
+  @override
+  String get lockAfter => 'Kilitlenme zamanı';
+
+  @override
+  String get lockAtOnce => 'Hemen';
+
+  @override
+  String get lockOneMin => '1 dk';
+
+  @override
+  String get lockFiveMin => '5 dk';
+
+  @override
+  String get sectionHideNumbers => 'Rakamlarını gizle';
+
+  @override
+  String get hideAmounts => 'Ana ekranda tutarları gizle';
+
+  @override
+  String get hideAmountsSub => 'Göstermek için dokun';
+
+  @override
+  String get privacyInfo =>
+      'Verilerin yalnızca bu cihazda saklanır. Hiçbir yere gönderilmez ve hesap gerekmez.';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Sürüm $version';
+  }
+
+  @override
+  String get aboutMadeBy => 'Salaheddine tarafından yapıldı';
 }

@@ -96,5 +96,14 @@ class DemoSeeder {
     SettingKeys.hideAmounts: '${d.hideAmounts}',
     SettingKeys.appLockDisplay: '${d.appLockDisplay}',
     SettingKeys.remindersDisplay: '${d.remindersDisplay}',
+    // As drawn on the Privacy and Backup boards (display only, DEC-10).
+    SettingKeys.fingerprintDisplay: 'true',
+    SettingKeys.lockAfterDisplay: '1',
+    SettingKeys.backupWeeklyDisplay: 'true',
+    SettingKeys.backupPasswordDisplay: 'true',
+    // reference.settings.backupLast "today (display only)" → Backup board
+    // "Today, 09:12 · 1,2 MB".
+    SettingKeys.backupLastDisplay: '2026-11-16T09:12',
+    SettingKeys.backupSizeDisplay: '1,2 MB',
   };
 }
