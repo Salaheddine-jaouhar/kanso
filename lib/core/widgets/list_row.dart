@@ -13,6 +13,9 @@ import 'pressable.dart';
 /// Rows in one card are separated by a 1 px line; pass [showDivider] false
 /// for the first row.
 class ListRow extends StatelessWidget {
+  /// Most of the title line a badge may take.
+  static const double _badgeShare = .6;
+
   const ListRow({
     super.key,
     required this.title,
@@ -79,25 +82,34 @@ class ListRow extends StatelessWidget {
                     children: [
                       // Title and badge share the left part; the title gets
                       // more room and is shortened ("…") first.
+                      // The badge keeps its full text when it fits (up to
+                      // 60 % of the room); the title is shortened first
+                      // ("Limite yakın" was cut in Turkish, M10).
                       Expanded(
-                        child: Row(
-                          children: [
-                            Flexible(
-                              flex: 3,
-                              child: Text(
-                                title,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: KansoTypography.body.copyWith(
-                                  color: c.textPrimary,
+                        child: LayoutBuilder(
+                          builder: (context, room) => Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: KansoTypography.body.copyWith(
+                                    color: c.textPrimary,
+                                  ),
                                 ),
                               ),
-                            ),
-                            if (titleBadge != null) ...[
-                              const SizedBox(width: KansoSpacing.sm),
-                              Flexible(flex: 2, child: titleBadge!),
+                              if (titleBadge != null) ...[
+                                const SizedBox(width: KansoSpacing.sm),
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxWidth: room.maxWidth * _badgeShare,
+                                  ),
+                                  child: titleBadge,
+                                ),
+                              ],
                             ],
-                          ],
+                          ),
                         ),
                       ),
                       // The value sits at the right edge, as on the boards.
