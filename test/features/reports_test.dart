@@ -5,7 +5,6 @@ import 'package:kanso/core/charts/bar_chart.dart';
 import 'package:kanso/features/activity/activity_screen.dart';
 import 'package:kanso/features/reports/category_report_screen.dart';
 import 'package:kanso/features/reports/reports_screen.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../helpers/pump_app.dart';
 
