@@ -70,11 +70,7 @@ class KansoSheetBody extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: _radius,
-        child: BackdropFilter(
-          filter: ImageFilter.blur(
-            sigmaX: KansoBlur.sheet,
-            sigmaY: KansoBlur.sheet,
-          ),
+        child: _SettledBlur(
           child: ColoredBox(
             color: c.sheetBg,
             child: SafeArea(
@@ -158,6 +154,34 @@ class SheetTitle extends StatelessWidget {
           ?trailing,
         ],
       ),
+    );
+  }
+}
+
+/// The sheet's real blur (DEC-13), switched on once the sheet has arrived.
+/// While it slides, the blur would be recomputed every frame behind a
+/// 97 %-opaque sheet — invisible, but it made opening sheets stutter
+/// (M10 performance check).
+class _SettledBlur extends StatelessWidget {
+  const _SettledBlur({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final route = ModalRoute.of(context)?.animation;
+    Widget blur(bool on) => BackdropFilter(
+      enabled: on,
+      filter: ImageFilter.blur(
+        sigmaX: KansoBlur.sheet,
+        sigmaY: KansoBlur.sheet,
+      ),
+      child: child,
+    );
+    if (route == null) return blur(true);
+    return AnimatedBuilder(
+      animation: route,
+      builder: (context, _) => blur(route.status == AnimationStatus.completed),
     );
   }
 }

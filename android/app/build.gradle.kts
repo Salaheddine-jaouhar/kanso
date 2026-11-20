@@ -53,6 +53,13 @@ android {
     }
 
     buildTypes {
+        // Profile builds (performance checks) are signed like the release,
+        // so they install over the release app without wiping its data.
+        configureEach {
+            if (name == "profile") {
+                signingConfigs.findByName("release")?.let { signingConfig = it }
+            }
+        }
         release {
             signingConfig = signingConfigs.findByName("release")
                 ?: signingConfigs.getByName("debug")

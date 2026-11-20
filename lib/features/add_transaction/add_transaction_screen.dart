@@ -263,7 +263,12 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
               label: c.name,
               color: KansoPalette.byKey(c.colorKey),
             ),
-          CategoryGridItem(icon: KansoIcons.moreDots, label: l10n.categoryMore),
+          // "More" opens every category: an arrow, so it no longer looks like
+          // the "Other" category's dots.
+          CategoryGridItem(
+            icon: KansoIcons.chevronDown,
+            label: l10n.categoryMore,
+          ),
         ],
         selectedIndex: chosen == null ? null : tiles.indexOf(chosen),
         onSelected: (i) => i < tiles.length
