@@ -13,3 +13,15 @@
 -dontwarn com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 -dontwarn com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions$Builder
 -dontwarn com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
+
+# ML Kit finds its parts at start-up by name and creates them with an
+# empty constructor ("component registrars"). R8 removed those
+# constructors, so text reading silently failed in the release app
+# ("NoSuchMethodException: …TextRegistrar.<init>", seen on the phone in
+# M10). Keep ML Kit's classes as they are.
+-keep class com.google.mlkit.** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_text_common.** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_common.** { *; }
+-keep class com.google.android.gms.internal.mlkit_common.** { *; }
+-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
+-dontwarn com.google.firebase.components.ComponentRegistrar
