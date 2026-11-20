@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/haptics.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/kanso_spacing.dart';
 import '../../../app/theme/kanso_theme.dart';
@@ -12,6 +13,7 @@ import '../../../core/money/money.dart';
 import '../../../core/money/money_format.dart';
 import '../../../core/widgets/amount_field.dart';
 import '../../../core/widgets/amount_input.dart';
+import '../../../core/widgets/counting_money.dart';
 import '../../../core/widgets/kanso_bottom_sheet.dart';
 import '../../../core/widgets/kanso_buttons.dart';
 import '../../../core/widgets/kanso_notes.dart';
@@ -100,6 +102,7 @@ class _NewMonthSheetState extends ConsumerState<_NewMonthSheet> {
     final repo = PeriodsRepository(ref.read(databaseProvider));
     await repo.setBaseBudget(widget.info.period.id, _budget!);
     await repo.markNewMonthCardShown(widget.info.period.id);
+    await KansoHaptics.saved();
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -126,10 +129,15 @@ class _NewMonthSheetState extends ConsumerState<_NewMonthSheet> {
       children: [
         SheetTitle(title: l10n.newMonthTitle, sub: label),
         if (info.leftoverMoved.isPositive) ...[
-          KansoNote(
-            text: l10n.newMonthLeftover(
-              MoneyFormat.whole(info.leftoverMoved),
-              previousMonth,
+          // P20: the leftover counts up once as the card opens.
+          CountingMoney(
+            value: info.leftoverMoved,
+            countFromZero: true,
+            builder: (context, shown) => KansoNote(
+              text: l10n.newMonthLeftover(
+                MoneyFormat.whole(shown),
+                previousMonth,
+              ),
             ),
           ),
           const SizedBox(height: KansoSpacing.l),

@@ -13,6 +13,7 @@ import '../../app/theme/kanso_typography.dart';
 import '../../core/icons/kanso_icon_data.dart';
 import '../../core/money/money_format.dart';
 import '../../core/widgets/empty_state.dart';
+import '../../core/widgets/animated_rows.dart';
 import '../../core/widgets/glass_card.dart';
 import '../../core/widgets/kanso_buttons.dart';
 import '../../core/widgets/kanso_chip.dart';
@@ -239,53 +240,67 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                 ),
               ),
             if (view != null)
-              for (final day in view.days) ...[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    KansoSpacing.s,
-                    KansoSpacing.sm,
-                    KansoSpacing.s,
-                    KansoSpacing.sm,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          DateFormat('EEE d MMM', locale).format(day.day),
-                          style: KansoTypography.label.copyWith(
-                            color: c.textPrimary,
+              // P12: days and rows slide in and fold away as they change.
+              AnimatedRows(
+                children: [
+                  for (final day in view.days)
+                    Column(
+                      key: ValueKey(day.day),
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            KansoSpacing.s,
+                            KansoSpacing.sm,
+                            KansoSpacing.s,
+                            KansoSpacing.sm,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  DateFormat(
+                                    'EEE d MMM',
+                                    locale,
+                                  ).format(day.day),
+                                  style: KansoTypography.label.copyWith(
+                                    color: c.textPrimary,
+                                  ),
+                                ),
+                              ),
+                              if (!day.total.isZero)
+                                Text(
+                                  MoneyFormat.full(day.total),
+                                  style: KansoTypography.sub.copyWith(
+                                    color: c.textSecondary,
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
-                      ),
-                      if (!day.total.isZero)
-                        Text(
-                          MoneyFormat.full(day.total),
-                          style: KansoTypography.sub.copyWith(
-                            color: c.textSecondary,
+                        GlassCard(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: KansoSpacing.xl,
+                          ),
+                          child: AnimatedRows(
+                            children: [
+                              for (final (i, t) in day.transactions.indexed)
+                                TransactionRow(
+                                  key: ValueKey(t.id),
+                                  txn: t,
+                                  data: view.data,
+                                  showDivider: i > 0,
+                                  onTap: () =>
+                                      context.push(AppRoutes.transaction(t.id)),
+                                ),
+                            ],
                           ),
                         ),
-                    ],
-                  ),
-                ),
-                GlassCard(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: KansoSpacing.xl,
-                  ),
-                  child: Column(
-                    children: [
-                      for (final (i, t) in day.transactions.indexed)
-                        TransactionRow(
-                          txn: t,
-                          data: view.data,
-                          showDivider: i > 0,
-                          onTap: () =>
-                              context.push(AppRoutes.transaction(t.id)),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: KansoSpacing.ml),
-              ],
+                        const SizedBox(height: KansoSpacing.ml),
+                      ],
+                    ),
+                ],
+              ),
           ],
         ),
       ),

@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/haptics.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/kanso_spacing.dart';
 import '../../app/theme/kanso_theme.dart';
@@ -223,6 +224,7 @@ class _PayDebtSheetState extends ConsumerState<_PayDebtSheet> {
                         date: _date,
                         countInBudget: intoBudget ? _addToBudget : null,
                       );
+                  await KansoHaptics.saved();
                   if (context.mounted) Navigator.of(context).pop();
                 }
               : null,

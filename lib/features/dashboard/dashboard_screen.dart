@@ -73,19 +73,36 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           children: [
             _Header(view: view),
             const SizedBox(height: KansoSpacing.xxl),
-            DashboardHero(
-              view: view,
-              hidden: hidden,
-              onReveal: reveal,
-              onSpent: () => context.go(AppRoutes.activity),
-              onSaved: () => context.push(AppRoutes.goals),
-              onFixedBills: () => context.push(AppRoutes.recurring),
+            // P19: when hidden amounts are tapped, ₺•••• cross-fades to
+            // the values (`fast`).
+            AnimatedSwitcher(
+              duration: context.motion.fast,
+              layoutBuilder: (current, previous) => Stack(
+                alignment: Alignment.topCenter,
+                children: [...previous, ?current],
+              ),
+              child: Column(
+                key: ValueKey(hidden),
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  DashboardHero(
+                    view: view,
+                    hidden: hidden,
+                    onReveal: reveal,
+                    onSpent: () => context.go(AppRoutes.activity),
+                    onSaved: () => context.push(AppRoutes.goals),
+                    onFixedBills: () => context.push(AppRoutes.recurring),
+                  ),
+                  if (showStartHere)
+                    gap(StartHereCard(startHere: view.startHere)),
+                  if (showComingUp)
+                    gap(ComingUpCard(view: view, hidden: hidden)),
+                  if (showCategories)
+                    gap(BudgetByCategoryCard(view: view, hidden: hidden)),
+                  if (showRecent) gap(RecentCard(view: view, hidden: hidden)),
+                ],
+              ),
             ),
-            if (showStartHere) gap(StartHereCard(startHere: view.startHere)),
-            if (showComingUp) gap(ComingUpCard(view: view, hidden: hidden)),
-            if (showCategories)
-              gap(BudgetByCategoryCard(view: view, hidden: hidden)),
-            if (showRecent) gap(RecentCard(view: view, hidden: hidden)),
           ],
         ),
       ),

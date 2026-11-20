@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/haptics.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/router/app_routes.dart';
 import '../../app/theme/kanso_spacing.dart';
@@ -76,6 +77,7 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
               ? ref.read(clockProvider).now()
               : DateTime(_date.year, _date.month, _date.day, 12),
         );
+    await KansoHaptics.saved();
     if (mounted) Navigator.of(context).pop();
   }
 

@@ -6,11 +6,20 @@ import '../money/money.dart';
 
 /// Shows an amount that counts from its old value to the new one when it
 /// changes (ANIMATIONS.md P11, `data`, on whole kuruş — never a double).
-/// The first time it appears it shows the final value straight away.
+/// The first time it appears it shows the final value straight away,
+/// unless [countFromZero] is set (the new-month leftover, P20).
 class CountingMoney extends StatefulWidget {
-  const CountingMoney({super.key, required this.value, required this.builder});
+  const CountingMoney({
+    super.key,
+    required this.value,
+    required this.builder,
+    this.countFromZero = false,
+  });
 
   final Money value;
+
+  /// Count up from ₺0 the first time instead of showing the value at once.
+  final bool countFromZero;
 
   /// Builds the text for the value shown in this frame.
   final Widget Function(BuildContext context, Money shown) builder;
@@ -20,7 +29,7 @@ class CountingMoney extends StatefulWidget {
 }
 
 class _CountingMoneyState extends State<CountingMoney> {
-  late Money _from = widget.value;
+  late Money _from = widget.countFromZero ? Money.zero : widget.value;
 
   @override
   void didUpdateWidget(CountingMoney old) {

@@ -461,6 +461,10 @@ class KansoScanColors {
   /// Inner disc of the shutter (gradient).
   final List<Color> shutterDisc;
   final Color shutterGlow;
+
+  /// The quick white flash over the screen when a photo is taken (P21,
+  /// shown at [KansoMotion.shutterFlashOpacity]).
+  Color get shutterFlash => const Color(0xFFFFFFFF);
   final Color galleryTile;
   final Color galleryIcon;
 

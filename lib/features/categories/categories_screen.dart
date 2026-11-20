@@ -237,10 +237,16 @@ class _CategoryCard extends StatelessWidget {
                 child: SizedBox.square(
                   dimension: KansoSpacing.minTouch,
                   child: Center(
-                    child: KansoIcon(
-                      open ? KansoIcons.chevronDown : KansoIcons.chevronRight,
-                      color: c.textSecondary,
-                      size: KansoSizes.iconSmall,
+                    // P13: the chevron turns a quarter while the list opens.
+                    child: AnimatedRotation(
+                      turns: open ? .25 : 0,
+                      duration: context.motion.medium,
+                      curve: KansoMotion.standard,
+                      child: KansoIcon(
+                        KansoIcons.chevronRight,
+                        color: c.textSecondary,
+                        size: KansoSizes.iconSmall,
+                      ),
                     ),
                   ),
                 ),

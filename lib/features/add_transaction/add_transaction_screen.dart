@@ -1,9 +1,9 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/haptics.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/router/app_routes.dart';
 import '../../app/theme/kanso_palette.dart';
@@ -91,7 +91,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     if (_saving) return;
     setState(() => _saving = true);
     await ref.read(_formProvider.notifier).save(ref.read(_previewProvider));
-    await HapticFeedback.lightImpact();
+    await KansoHaptics.saved();
     if (mounted) context.pop();
   }
 

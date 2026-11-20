@@ -3,6 +3,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/haptics.dart';
 import '../../app/app_preferences.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/kanso_spacing.dart';
@@ -146,6 +147,7 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
 
   Future<void> _save() async {
     await ref.read(settingsActionsProvider).setName(_name.text);
+    await KansoHaptics.saved();
     if (mounted) Navigator.of(context).pop();
   }
 

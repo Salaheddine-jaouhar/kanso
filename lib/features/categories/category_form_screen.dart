@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/haptics.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/kanso_motion.dart';
 import '../../app/theme/kanso_palette.dart';
@@ -147,6 +148,7 @@ class _CategoryFormState extends ConsumerState<CategoryFormScreen> {
       await repo.add(category);
     }
     // The new id goes back to the opener (S25 "+ New" selects it).
+    await KansoHaptics.saved();
     if (mounted) context.pop(category.id);
   }
 

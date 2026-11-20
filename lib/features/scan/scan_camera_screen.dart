@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/router/app_routes.dart';
 import '../../app/theme/kanso_colors.dart';
+import '../../app/theme/kanso_motion.dart';
 import '../../app/theme/kanso_spacing.dart';
 import '../../app/theme/kanso_theme.dart';
 import '../../app/theme/kanso_typography.dart';
@@ -36,7 +37,10 @@ class ScanCameraScreen extends ConsumerStatefulWidget {
 }
 
 class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
+  /// P21: the white flash when a photo is taken (1 → 0).
+  late final AnimationController _flash = AnimationController(vsync: this);
+
   late final bool _demo = ref.read(scanUsesDemoReceiptProvider);
   CameraController? _camera;
   bool _torch = false;
@@ -82,6 +86,7 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_camera?.dispose());
+    _flash.dispose();
     super.dispose();
   }
 
@@ -193,6 +198,10 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
       // focus and measure the light there first, then take the photo.
       await _focus(c, _focusPoint);
       final photo = await c.takePicture();
+      if (mounted) {
+        _flash.duration = context.motion.fast;
+        unawaited(_flash.reverse(from: 1));
+      }
       scan.usePhoto(photo.path);
     } on Object {
       if (mounted) setState(() => _busy = false);
@@ -367,6 +376,17 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
                     ),
                     const SizedBox(height: KansoSpacing.xl),
                   ],
+                ),
+              ),
+            ),
+            // P21: a quick white flash when the photo is taken.
+            Positioned.fill(
+              child: IgnorePointer(
+                child: FadeTransition(
+                  opacity: _flash.drive(
+                    Tween(begin: 0, end: KansoMotion.shutterFlashOpacity),
+                  ),
+                  child: ColoredBox(color: s.shutterFlash),
                 ),
               ),
             ),
@@ -571,35 +591,43 @@ class _BottomBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           tile(KansoIcons.gallery, galleryLabel, onGallery),
-          Pressable(
-            onTap: onShutter,
-            semanticLabel: shutterLabel,
-            child: Container(
-              width: KansoScanSizes.shutter,
-              height: KansoScanSizes.shutter,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: colors.shutterRing,
-                  width: KansoScanSizes.shutterRing,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: colors.shutterGlow,
-                    blurRadius: KansoScanSizes.shutterGlowBlur,
-                  ),
-                ],
-              ),
+          _ShutterPress(
+            builder: (pressed) => Pressable(
+              onTap: onShutter,
+              semanticLabel: shutterLabel,
               child: Container(
-                width: KansoScanSizes.shutterInner,
-                height: KansoScanSizes.shutterInner,
+                width: KansoScanSizes.shutter,
+                height: KansoScanSizes.shutter,
+                alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: colors.shutterDisc,
+                  border: Border.all(
+                    color: colors.shutterRing,
+                    width: KansoScanSizes.shutterRing,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: colors.shutterGlow,
+                      blurRadius: KansoScanSizes.shutterGlowBlur,
+                    ),
+                  ],
+                ),
+                // P21: the disc shrinks to 0.92 while pressed.
+                child: AnimatedScale(
+                  scale: pressed ? KansoMotion.shutterPressScale : 1,
+                  duration: context.motion.fast,
+                  curve: KansoMotion.standard,
+                  child: Container(
+                    width: KansoScanSizes.shutterInner,
+                    height: KansoScanSizes.shutterInner,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: colors.shutterDisc,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -654,5 +682,31 @@ class _DemoReceiptButton extends StatelessWidget {
         ],
       ),
     ),
+  );
+}
+
+/// Tells the shutter whether a finger is on it, for its press scale (P21).
+class _ShutterPress extends StatefulWidget {
+  const _ShutterPress({required this.builder});
+
+  final Widget Function(bool pressed) builder;
+
+  @override
+  State<_ShutterPress> createState() => _ShutterPressState();
+}
+
+class _ShutterPressState extends State<_ShutterPress> {
+  bool _pressed = false;
+
+  void _set(bool v) {
+    if (_pressed != v) setState(() => _pressed = v);
+  }
+
+  @override
+  Widget build(BuildContext context) => Listener(
+    onPointerDown: (_) => _set(true),
+    onPointerUp: (_) => _set(false),
+    onPointerCancel: (_) => _set(false),
+    child: widget.builder(_pressed),
   );
 }

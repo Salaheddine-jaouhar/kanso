@@ -81,4 +81,9 @@ class KansoMotion {
 
   /// Pressed buttons and cards shrink to this scale (P9).
   static const double pressScale = 0.98;
+
+  /// The camera shutter disc shrinks more while pressed, and a white flash
+  /// at 30 % fades out over `fast` when the photo is taken (P21).
+  static const double shutterPressScale = 0.92;
+  static const double shutterFlashOpacity = .3;
 }

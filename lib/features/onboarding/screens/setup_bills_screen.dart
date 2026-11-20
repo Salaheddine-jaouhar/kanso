@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/haptics.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/kanso_motion.dart';
 import '../../../app/theme/kanso_spacing.dart';
@@ -43,6 +44,7 @@ class _SetupBillsScreenState extends ConsumerState<SetupBillsScreen> {
     setState(() => _saving = true);
     if (!skip) await ref.read(setupControllerProvider.notifier).saveBills();
     final next = await ref.read(onboardingActionsProvider).finishSetup();
+    if (!skip) await KansoHaptics.saved();
     if (mounted) context.go(next);
   }
 

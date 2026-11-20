@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/haptics.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/kanso_spacing.dart';
 import '../../../core/money/money.dart';
@@ -64,6 +65,7 @@ class _EditBudgetSheetState extends ConsumerState<_EditBudgetSheet> {
               ? () async {
                   await PeriodsRepository(ref.read(databaseProvider))
                       .setBaseBudget(widget.view.period.id, _budget!);
+                  await KansoHaptics.saved();
                   if (context.mounted) Navigator.of(context).pop();
                 }
               : null,

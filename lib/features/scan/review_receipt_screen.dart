@@ -1,10 +1,11 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/haptics.dart';
 import '../../app/l10n/app_localizations.dart';
+import '../../app/theme/kanso_motion.dart';
 import '../../app/theme/kanso_spacing.dart';
 import '../../app/theme/kanso_theme.dart';
 import '../../app/theme/kanso_typography.dart';
@@ -183,7 +184,7 @@ class _ReviewReceiptScreenState extends ConsumerState<ReviewReceiptScreen> {
       setState(() => _saving = false);
       return;
     }
-    await HapticFeedback.lightImpact();
+    await KansoHaptics.saved();
     if (!mounted) return;
     if (saved.usedItemsTotal) {
       // DEC-F: the items total was saved; say so. A new scan returns to a
@@ -414,10 +415,27 @@ class _ReviewReceiptScreenState extends ConsumerState<ReviewReceiptScreen> {
               ),
             ),
             const SizedBox(height: KansoSpacing.blockGap),
-            TotalsCard(
-              draft: draft,
-              onAddMissing: () => _editItem(null, amount: draft.difference),
-              onUseItemsTotal: _scan.useItemsTotal,
+            // P14: "Totals match" ⇄ "Totals don't match" fades and the
+            // card resizes, instead of jumping.
+            AnimatedSize(
+              duration: context.motion.medium,
+              curve: KansoMotion.standard,
+              alignment: Alignment.topCenter,
+              child: AnimatedSwitcher(
+                duration: context.motion.medium,
+                child: TotalsCard(
+                  key: ValueKey(
+                    draft.printedTotal == null
+                        ? 'none'
+                        : draft.totalsMatch
+                        ? 'match'
+                        : 'mismatch',
+                  ),
+                  draft: draft,
+                  onAddMissing: () => _editItem(null, amount: draft.difference),
+                  onUseItemsTotal: _scan.useItemsTotal,
+                ),
+              ),
             ),
             const SizedBox(height: KansoSpacing.blockGap),
             if (account != null)

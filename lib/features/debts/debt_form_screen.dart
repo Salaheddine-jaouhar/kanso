@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/haptics.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/router/app_routes.dart';
 import '../../app/theme/kanso_spacing.dart';
@@ -132,6 +133,7 @@ class _DebtFormState extends ConsumerState<DebtFormScreen> {
         ),
       );
       await actions.refreshClosed(o.id);
+      await KansoHaptics.saved();
       if (mounted) context.pop();
       return;
     }
@@ -163,6 +165,7 @@ class _DebtFormState extends ConsumerState<DebtFormScreen> {
         note: note,
       );
     }
+    await KansoHaptics.saved();
     if (mounted) context.pushReplacement(AppRoutes.debt(id));
   }
 

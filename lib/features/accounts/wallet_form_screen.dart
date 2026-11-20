@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/haptics.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/router/app_routes.dart';
 import '../../app/theme/kanso_spacing.dart';
@@ -85,6 +86,7 @@ class _WalletFormScreenState extends ConsumerState<WalletFormScreen> {
       await actions.update(
         _original!.copyWith(name: _name.text.trim(), icon: _icon),
       );
+      await KansoHaptics.saved();
       if (mounted) context.pop();
       return;
     }
@@ -96,6 +98,7 @@ class _WalletFormScreenState extends ConsumerState<WalletFormScreen> {
       sourceId: _source,
       sortOrder: wallets,
     );
+    await KansoHaptics.saved();
     if (mounted) context.pushReplacement(AppRoutes.wallet(id));
   }
 

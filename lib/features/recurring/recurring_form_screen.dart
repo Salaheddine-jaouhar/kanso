@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/haptics.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/kanso_palette.dart';
 import '../../app/theme/kanso_spacing.dart';
@@ -107,6 +108,7 @@ class _RecurringFormState extends ConsumerState<RecurringFormScreen> {
     } else {
       await actions.create(r, view.period);
     }
+    await KansoHaptics.saved();
     if (mounted) context.pop();
   }
 

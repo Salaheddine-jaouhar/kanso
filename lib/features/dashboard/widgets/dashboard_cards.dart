@@ -12,6 +12,7 @@ import '../../../core/icons/kanso_icon.dart';
 import '../../../core/icons/kanso_icon_data.dart';
 import '../../../core/money/money.dart';
 import '../../../core/money/money_format.dart';
+import '../../../core/widgets/animated_rows.dart';
 import '../../../core/widgets/category_icon.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/kanso_buttons.dart';
@@ -109,20 +110,27 @@ class ComingUpCard extends StatelessWidget {
       link: l10n.linkSeeAll,
       onLink: () => context.push(AppRoutes.recurring),
       children: [
-        for (final (i, item) in view.comingUp.indexed)
-          ListRow(
-            title: item.recurring.name,
-            subtitle: date.format(item.occurrence.dueDate),
-            showDivider: i > 0,
-            leading: CategoryIcon(
-              icon: recurringIconOf(item.recurring, view.data),
-              style: CategoryIconStyle.neutral,
-            ),
-            trailing: RowValue(_money(item.occurrence.plannedAmount, hidden)),
-            // INTERACTIONS §2: Coming up row → S53 Mark as paid.
-            onTap: () =>
-                showMarkPaidSheet(context, item.recurring, item.occurrence),
-          ),
+        AnimatedRows(
+          children: [
+            for (final (i, item) in view.comingUp.indexed)
+              ListRow(
+                key: ValueKey(item.occurrence.id),
+                title: item.recurring.name,
+                subtitle: date.format(item.occurrence.dueDate),
+                showDivider: i > 0,
+                leading: CategoryIcon(
+                  icon: recurringIconOf(item.recurring, view.data),
+                  style: CategoryIconStyle.neutral,
+                ),
+                trailing: RowValue(
+                  _money(item.occurrence.plannedAmount, hidden),
+                ),
+                // INTERACTIONS §2: Coming up row → S53 Mark as paid.
+                onTap: () =>
+                    showMarkPaidSheet(context, item.recurring, item.occurrence),
+              ),
+          ],
+        ),
       ],
     );
   }
@@ -196,14 +204,20 @@ class RecentCard extends StatelessWidget {
       link: l10n.linkSeeAll,
       onLink: () => context.go(AppRoutes.activity),
       children: [
-        for (final (i, t) in view.recent.indexed)
-          TransactionRow(
-            txn: t,
-            data: view.data,
-            hidden: hidden,
-            showDivider: i > 0,
-            onTap: () => context.push(AppRoutes.transaction(t.id)),
-          ),
+        // P12: a new transaction slides in, a deleted one folds away.
+        AnimatedRows(
+          children: [
+            for (final (i, t) in view.recent.indexed)
+              TransactionRow(
+                key: ValueKey(t.id),
+                txn: t,
+                data: view.data,
+                hidden: hidden,
+                showDivider: i > 0,
+                onTap: () => context.push(AppRoutes.transaction(t.id)),
+              ),
+          ],
+        ),
       ],
     );
   }
