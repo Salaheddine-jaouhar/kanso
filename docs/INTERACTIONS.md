@@ -158,7 +158,7 @@
 |---|---|
 | Month switcher | Changes report period. |
 | "Where it went" row | → S68. "see all ›" → Activity filtered to that period. |
-| Export button | S69: options selectable; "Export" → toast (DEC-10). |
+| Export button | S69: options selectable. "Export CSV" writes the file to Download/Kanso and shows "Saved in …" (M9-EXPORT); "Export PDF" → toast (DEC-10). |
 
 ## 11. Settings, Backup, Privacy, About (S70–S75)
 
@@ -172,5 +172,7 @@
 | Reminders / App lock toggles | Persist only (DEC-10). |
 | Hide amounts toggle | Works (DEC-H). |
 | Backup buttons | Toast (DEC-10). |
+| Export my data | Writes every transaction to a CSV file in Download/Kanso, toast "Saved in …" (M9-EXPORT). |
+| Your name / Reminders / "Your data stays on this device" | Name sheet · Reminders sheet (one display-only toggle) · opens Privacy (M9-SETTINGS). |
 | Exit demo (demo mode only) | ConfirmSheet "Leave the demo? Demo data stays separate from your own." → closes demo DB, `mode=real`, → Welcome (or Home if real setup already done). [DERIVED] |
 | About | S75 static. |

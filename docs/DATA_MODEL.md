@@ -135,7 +135,7 @@ id · kind (`owe`/`owed`) · person (name shown) · icon · totalAmount · dueDa
 - `closedAt` set automatically when remaining reaches 0 ("Paid off") [DERIVED].
 
 ### 2.10 `settings` (key–value table inside each database)
-`userName` · `monthStartDay` · `themeMode` (light/dark/system) · `locale` (en/tr/null = phone) · `currency` (TRY) · `hideAmounts` · `appLockDisplay` · `remindersDisplay` · `onboardingStartHere` progress flags.
+`userName` · `monthStartDay` · `themeMode` (light/dark/system) · `locale` (en/tr/null = phone) · `currency` (TRY) · `hideAmounts` · `appLockDisplay` · `remindersDisplay` · `onboardingStartHere` progress flags. Added in M9 (display-only, DEC-10): `fingerprintDisplay` · `lockAfterDisplay` (now/1/5) · `backupWeeklyDisplay` · `backupPasswordDisplay`; demo only: `backupLastDisplay` · `backupSizeDisplay` (O-40). `themeMode` and `locale` are read at start-up from the open database (O-45).
 `shared_preferences` (outside DBs): `activeMode` (`real`/`demo`/none) · `realSetupDone`.
 
 ## 3. Relations (summary)

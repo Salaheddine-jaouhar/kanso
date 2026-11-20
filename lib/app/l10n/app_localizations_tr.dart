@@ -2115,10 +2115,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsPrivacy => 'Gizlilik ve güvenlik';
 
   @override
-  String get appLockOn => 'Uygulama kilidi açık';
+  String get appLockOn => 'Kilit açık';
 
   @override
-  String get appLockOff => 'Uygulama kilidi kapalı';
+  String get appLockOff => 'Kilit kapalı';
 
   @override
   String get settingsExport => 'Verilerimi dışa aktar';

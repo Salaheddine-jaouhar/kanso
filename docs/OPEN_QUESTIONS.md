@@ -17,7 +17,7 @@
 | DEC-7 | Built-in fixed slices "Debt payments" and "Sent out", counted in Spent | FINANCIAL_LOGIC §10 |
 | DEC-8 | Real on-device OCR + a demo receipt + "Remember this" learning | ARCHITECTURE §4, DATA_MODEL §4.6 |
 | DEC-9 | All linked-but-undesigned screens are built from existing components, labelled "derived, not designed" | SCREEN_SPECIFICATIONS Part B |
-| DEC-10 | App lock, Reminders, Export, Backup & restore: screens only; toggles persist; actions show "Available in a later version" | INTERACTIONS §0 |
+| DEC-10 | App lock, Reminders, Export, Backup & restore: screens only; toggles persist; actions show "Available in a later version". **Export as CSV changed by M9-EXPORT (20 Nov 2026)**; PDF export stays display-only. | INTERACTIONS §0 |
 | DEC-11 + J | Welcome: "Get started" · "Try the demo" (third quiet text button) · "Restore from a backup" (display-only); demo in a separate database; "Exit demo" in Settings | NAVIGATION_MAP §1 |
 | DEC-12 + I | Demo month start = 1st; real mode: user chooses (required); 29–31 fall back to the month's last day; all real-mode setup fields blank; budget quick chips removed | FINANCIAL_LOGIC §5.1 |
 | DEC-13 | Real blur only on bottom bar and sheets | DESIGN_SYSTEM, ANIMATIONS §5 |
@@ -50,6 +50,8 @@
 | M8-CAMERA | While the live camera is on, the camera screen uses the dark controls in both themes (readable over any scene). Without a live camera (demo, no permission) it follows the theme. (19 Nov 2026) | scan_camera_screen.dart |
 | M8-SHARP | "We couldn't read this one" shows the user's photo sharp (no blur, full opacity); only the drawn stand-in keeps the Failed board's blur. (19 Nov 2026) | scan_failed_screen.dart |
 | M8-FOCUS | Camera photo quality: keep Kanso's own camera screen (not the phone's camera app). Photos at full resolution; before each photo the camera focuses and meters exposure on the receipt (max 1.5 s); tapping the live picture sets that spot. Xiaomi's own photo processing stays out of reach, so quality is below the phone's camera app. (19 Nov 2026) | scan_camera_screen.dart |
+| M9-EXPORT | Export is real for **CSV (Excel)**: Reports → Export sheet with CSV writes the chosen period (This month = the month shown, Last 6 months, Custom = From/To days like the Activity filter; "Wallet transactions" switch respected); Settings → "Export my data" writes every transaction at once. One row per transaction: Date; Type; Description; Category; From; To; Amount (₺); Note — `;` columns, UTF-8 with BOM, decimal comma, money out negative, dates 13.11.2026 (made for Turkish Excel). Saved in **Download/Kanso** (Android 10+, no permission; Android 7–9: Kanso's own folder) by a few lines of Kotlin, no package. File names `kanso_2026-11.csv`, `kanso_all_2026-11-20.csv`, `kanso_demo_…` in the demo. PDF stays "Available in a later version". (20 Nov 2026) | export_actions.dart, transactions_csv.dart, MainActivity.kt |
+| M9-SETTINGS | Settings rows not on the board: "Your name" first in GENERAL ("Not set" when empty); "Exit demo" in its own card at the bottom (demo only). "Reminders" opens a small sheet with one display-only toggle ("Remind me before bills are due"). "Your data stays on this device" opens Privacy. "Export my data" row value reads "CSV". (20 Nov 2026) | settings_screen.dart |
 
 ## 2. Essential open questions (blocking)
 
@@ -103,6 +105,18 @@
 | O-37 | Animations and haptics | ANIMATIONS §4 proposals + light haptics | ANIMATIONS, INTERACTIONS §0 |
 | O-38 | Turkish texts | drafted by Claude, reviewed by Salaheddine in M9 | app_tr.arb |
 | O-39 | Android application id | `com.salaheddine.kanso` (change before a store release) | ARCHITECTURE §6 |
+
+### Added in Milestone 9 (20 Nov 2026)
+| ID | Topic | Default (built) | Where |
+|---|---|---|---|
+| O-40 | Backup screen state | Real mode always shows S73 "Never" (no backup can exist yet). The demo shows the designed S72 "Today, 09:12 · 1,2 MB · N transactions" (N = the demo's real count) from its settings | backup_screen.dart, demo_seeder.dart |
+| O-41 | Cash flow captions besides the designed one | "You used your whole income or more every month." / "You used less than your income in N of M months."; only the in-progress sentence when no month is finished | reports_screen.dart |
+| O-42 | Chart axis labels | Steps of 1 / 2 / 2,5 / 5 × 10ⁿ, at most 3 steps ("30k", "2.5k"); Turkish "30 B", "2,5 B"; bars grow in over `data` like progress bars | chart_axis.dart, bar_chart.dart |
+| O-43 | "Inside Food" with money booked on Food itself | Shown as its own row named "Food", like a subcategory | category_report_screen.dart |
+| O-44 | Up arrow on the Backup board (not in kanso_icons.json) | The download-style arrow turned upside down (same stroke) | kanso_icon_data.dart `upArrow` |
+| O-45 | Theme and language storage | Saved in the settings of the open database (DATA_MODEL §2.10), so the demo and your own data can have different ones | app_preferences.dart |
+| O-46 | Month start picker in Settings | Saves on tap and closes; note "…The change starts with your next month." | settings_sheets.dart |
+| O-47 | Turkish register | Informal "sen" everywhere (as most screens already were). The M8 scan drafts were changed from "siz" to "sen"; two approved M8 texts still use "siz" — see the M9 report | app_tr.arb |
 
 ### Known board inconsistencies (resolved — for information)
 Sample data differs between boards (Recent vs Activity, Health limit, one ₺2.800 transfer vs two goal transfers, mock donut arcs not proportional, Delete sheet vs detail amounts, aria "this month" on the Yearly board, Reports/Export colours). All are resolved by the tokens, the money rules and the unified demo dataset (DATA_MODEL §4.5). Claude Code reports any new one it finds.
