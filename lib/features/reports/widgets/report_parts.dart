@@ -35,6 +35,7 @@ class ReportCard extends StatelessWidget {
         ? null
         : Text(
             trailing!,
+            textAlign: TextAlign.right,
             style: KansoTypography.sub.copyWith(color: c.textSecondary),
           );
     return GlassCard(
@@ -59,18 +60,21 @@ class ReportCard extends StatelessWidget {
               ),
               if (side != null) ...[
                 const SizedBox(width: KansoSpacing.m),
-                if (onTrailing == null)
-                  side
-                else
-                  Pressable(
-                    onTap: onTrailing,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: KansoSpacing.sm,
-                      ),
-                      child: side,
-                    ),
-                  ),
+                // Large text or huge amounts: the side text wraps instead
+                // of pushing the card out (M10 edge cases).
+                Flexible(
+                  child: onTrailing == null
+                      ? side
+                      : Pressable(
+                          onTap: onTrailing,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: KansoSpacing.sm,
+                            ),
+                            child: side,
+                          ),
+                        ),
+                ),
               ],
             ],
           ),

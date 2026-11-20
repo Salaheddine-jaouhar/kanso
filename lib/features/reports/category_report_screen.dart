@@ -271,19 +271,25 @@ class _InsideCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Text.rich(
-                  TextSpan(
-                    text: MoneyFormat.whole(p.amount),
-                    style: KansoTypography.body.copyWith(color: c.textPrimary),
-                    children: [
-                      TextSpan(
-                        text:
-                            ' · ${MoneyFormat.wholePercent(p.amount, view.spent)}',
-                        style: KansoTypography.bodyRegular.copyWith(
-                          color: c.textSecondary,
-                        ),
+                const SizedBox(width: KansoSpacing.sm),
+                Flexible(
+                  child: Text.rich(
+                    textAlign: TextAlign.right,
+                    TextSpan(
+                      text: MoneyFormat.whole(p.amount),
+                      style: KansoTypography.body.copyWith(
+                        color: c.textPrimary,
                       ),
-                    ],
+                      children: [
+                        TextSpan(
+                          text:
+                              ' · ${MoneyFormat.wholePercent(p.amount, view.spent)}',
+                          style: KansoTypography.bodyRegular.copyWith(
+                            color: c.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
