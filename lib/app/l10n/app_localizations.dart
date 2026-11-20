@@ -746,12 +746,6 @@ abstract class AppLocalizations {
   /// **'Less clutter.\nMore control over your money.'**
   String get taglineTwoLines;
 
-  /// Temporary text on screens that are not built yet (Milestone 4 placeholders).
-  ///
-  /// In en, this message translates to:
-  /// **'This screen comes in a later milestone.'**
-  String get placeholderSoon;
-
   /// No description provided for @welcomeFeatureBudget.
   ///
   /// In en, this message translates to:

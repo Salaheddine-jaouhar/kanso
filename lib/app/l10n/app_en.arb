@@ -236,10 +236,6 @@
   "defaultIncomeAllowance": "Allowance",
   "categoryUncategorized": "Uncategorized",
   "taglineTwoLines": "Less clutter.\nMore control over your money.",
-  "placeholderSoon": "This screen comes in a later milestone.",
-  "@placeholderSoon": {
-    "description": "Temporary text on screens that are not built yet (Milestone 4 placeholders)."
-  },
   "welcomeFeatureBudget": "Set one monthly budget",
   "welcomeFeatureScan": "Scan receipts, skip the typing",
   "welcomeFeatureLocal": "Your data stays on your phone",

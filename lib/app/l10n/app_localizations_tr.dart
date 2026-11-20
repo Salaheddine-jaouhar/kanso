@@ -141,7 +141,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get buttonConfirmPayment => 'Ödemeyi onayla';
 
   @override
-  String get buttonSkipThisMonth => 'Bu ay atla';
+  String get buttonSkipThisMonth => 'Bu ayı atla';
 
   @override
   String get buttonKeepIt => 'Vazgeç';
@@ -247,7 +247,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themeSystem => 'Sistem';
 
   @override
-  String get screenAddTransaction => 'İşlem Ekle';
+  String get screenAddTransaction => 'İşlem ekle';
 
   @override
   String greetingEvening(String name) {
@@ -378,9 +378,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Daha az karmaşa.\nParan üzerinde daha çok kontrol.';
 
   @override
-  String get placeholderSoon => 'Bu ekran sonraki bir aşamada gelecek.';
-
-  @override
   String get welcomeFeatureBudget => 'Tek bir aylık bütçe belirle';
 
   @override
@@ -439,7 +436,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get setupBudgetNote =>
-      'Harcamalar, sabit giderler ve birikimler hep bu tek rakamdan çıkar.';
+      'Harcamalar, sabit giderler ve birikimler hep bu tek tutardan çıkar.';
 
   @override
   String get monthStartShorterNote =>
@@ -582,7 +579,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String comingUpSub(String amount) {
-    return 'Bu ay ödenecek $amount · bütçende sayıldı';
+    return 'Bu ay ödenecek $amount · bütçene dahil';
   }
 
   @override
@@ -636,7 +633,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get txnStartingBalance => 'Başlangıç bakiyesi';
 
   @override
-  String get txnMonthEndLeftover => 'Ay sonu artanı';
+  String get txnMonthEndLeftover => 'Ay sonundan kalan';
 
   @override
   String txnSplitCategories(String first, String second) {
@@ -713,7 +710,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String noteWalletFromTo(String account, String from, String to) {
-    return 'Bütçe şimdi $account hesabından çıkar: kalan tutarın $from değerinden $to değerine iner. Cüzdandan harcama tekrar sayılmaz.';
+    return 'Bu tutar şimdi $account hesabından çıkar: kalan tutarın $from değerinden $to değerine iner. Cüzdandan yapılan harcamalar yeniden sayılmaz.';
   }
 
   @override
@@ -789,13 +786,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get buttonToday => 'Bugün';
 
   @override
-  String get discardTitle => 'Değişiklikler silinsin mi?';
+  String get discardTitle => 'Değişiklikler atılsın mı?';
 
   @override
   String get discardMessage => 'Girdiğin bilgiler kaydedilmeyecek.';
 
   @override
-  String get buttonDiscard => 'Sil';
+  String get buttonDiscard => 'Değişiklikleri at';
 
   @override
   String get buttonKeepEditing => 'Düzenlemeye devam et';
@@ -855,7 +852,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get noResultsTitle => 'Bir şey bulunamadı';
+  String get noResultsTitle => 'Hiçbir şey bulunamadı';
 
   @override
   String get noResultsText =>
@@ -942,7 +939,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get budgetMovement => 'Bütçe hareketi';
+  String get budgetMovement => 'Bütçe hareketleri';
 
   @override
   String get donutUsed => 'Kullanılan';
@@ -1120,7 +1117,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String editAccountTitle(String name) {
-    return '$name düzenle';
+    return 'Düzenle: $name';
   }
 
   @override
@@ -1179,7 +1176,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get buttonDeleteAnyway => 'Yine de sil';
 
   @override
-  String get buttonKeepWallet => 'Cüzdanı tut';
+  String get buttonKeepWallet => 'Cüzdanı silme';
 
   @override
   String get moneyAdded => 'Para eklendi';
@@ -1301,7 +1298,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String markAsPaidTitle(String name) {
-    return '$name ödendi olarak işaretle';
+    return '$name: ödendi olarak işaretle';
   }
 
   @override
@@ -1334,7 +1331,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fieldAmount => 'Tutar';
 
   @override
-  String get fieldRepeats => 'Tekrar';
+  String get fieldRepeats => 'Sıklık';
 
   @override
   String get dayOfTheMonth => 'Ayın günü';
@@ -1472,7 +1469,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Hedefin geçmişi Hareketler\'de kalır. Bu işlem geri alınamaz.';
 
   @override
-  String get buttonKeepGoal => 'Hedefi tut';
+  String get buttonKeepGoal => 'Hedefi silme';
 
   @override
   String get noTargetDate => 'Hedef tarih yok';
@@ -1481,7 +1478,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get youOwe => 'Borcun';
 
   @override
-  String get owedToYou => 'Sana borçlu olunan';
+  String get owedToYou => 'Alacağın';
 
   @override
   String debtsCount(int count) {
@@ -1619,12 +1616,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String payBackTitle(String name) {
-    return '$name borcunu öde';
+    return 'Geri öde: $name';
   }
 
   @override
   String receiveTitle(String name) {
-    return '$name kişisinden geri ödeme';
+    return 'Geri ödeme: $name';
   }
 
   @override
@@ -1703,10 +1700,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get toGetBackTitle => 'Geri alınacak';
 
   @override
-  String get screenScanReceipt => 'Fiş Tara';
+  String get screenScanReceipt => 'Fiş tara';
 
   @override
-  String get scanHint => 'Fişin tamamını çerçeveye sığdırın';
+  String get scanHint => 'Fişin tamamını çerçeveye sığdır';
 
   @override
   String get scanGallery => 'Galeri';
@@ -1727,7 +1724,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get a11yEditMerchant => 'Mağaza adını düzenle';
 
   @override
-  String get readingTitle => 'Fişiniz okunuyor';
+  String get readingTitle => 'Fişin okunuyor';
 
   @override
   String get readingSub =>
@@ -1749,7 +1746,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get buttonCancel => 'Vazgeç';
 
   @override
-  String get screenScanResult => 'Tarama Sonucu';
+  String get screenScanResult => 'Tarama sonucu';
 
   @override
   String get failedTitle => 'Bu fişi okuyamadık';
@@ -1762,16 +1759,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get failedTipsTitle => 'Daha iyi bir tarama için';
 
   @override
-  String get tipLight => 'İyi ışık kullanın';
+  String get tipLight => 'İyi ışık kullan';
 
   @override
   String get tipLightSub => 'Yazının üstüne gölge düşmesin';
 
   @override
-  String get tipFlat => 'Düz bir yere koyun';
+  String get tipFlat => 'Düz bir yere koy';
 
   @override
-  String get tipFlatSub => 'Katlanmış ve buruşmuş yerleri düzeltin';
+  String get tipFlatSub => 'Katlanmış ve buruşmuş yerleri düzelt';
 
   @override
   String get tipEdges => 'Dört kenar da görünsün';
@@ -1780,13 +1777,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tipEdgesSub => 'Mağaza adı üstte, toplam altta';
 
   @override
-  String get buttonRetakePhoto => 'Yeniden Çek';
+  String get buttonRetakePhoto => 'Yeniden çek';
 
   @override
   String get buttonEnterManually => 'Bunun yerine elle gir';
 
   @override
-  String get screenReviewReceipt => 'Fişi Kontrol Et';
+  String get screenReviewReceipt => 'Fişi kontrol et';
 
   @override
   String get receiptItemsTitle => 'Ürünler';
@@ -1800,13 +1797,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get receiptAddItem => 'Ürün ekle';
 
   @override
-  String get confidenceCheck => 'Kontrol edin';
+  String get confidenceCheck => 'Kontrol et';
 
   @override
   String get confidenceNeedsYou => 'Sizi bekliyor';
 
   @override
-  String get chooseACategory => 'Bir kategori seçin';
+  String get chooseACategory => 'Bir kategori seç';
 
   @override
   String quotedName(String name) {
@@ -1823,10 +1820,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get receiptNothingSaved => 'Onaylayana kadar hiçbir şey kaydedilmez.';
 
   @override
-  String get buttonConfirmSave => 'Onayla ve Kaydet';
+  String get buttonConfirmSave => 'Onayla ve kaydet';
 
   @override
-  String get chooseCategoryTitle => 'Kategori seçin';
+  String get chooseCategoryTitle => 'Kategori seç';
 
   @override
   String itemNameAmount(String name, String amount) {
@@ -2018,7 +2015,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String toastExportSaved(String path) {
-    return '$path içine kaydedildi';
+    return 'Kaydedildi: $path';
   }
 
   @override

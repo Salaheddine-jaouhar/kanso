@@ -345,16 +345,16 @@ TOPLAM  *102,50
     await TestApp.tap(tester, find.text('Demoyu dene'));
     push(tester, '/scan');
     await TestApp.settle(tester);
-    expect(find.text('Fiş Tara'), findsOneWidget);
+    expect(find.text('Fiş tara'), findsOneWidget);
     expect(find.text('Galeri'), findsOneWidget);
     expect(find.text('Elle gir'), findsOneWidget);
 
     await tester.tap(find.text('Demo fişini kullan'));
     await TestApp.settle(tester, rounds: 3);
-    expect(find.text('Fişiniz okunuyor'), findsOneWidget);
+    expect(find.text('Fişin okunuyor'), findsOneWidget);
     await TestApp.settle(tester, rounds: 60);
 
-    expect(find.text('Fişi Kontrol Et'), findsOneWidget);
+    expect(find.text('Fişi kontrol et'), findsOneWidget);
     expect(inReview('Sizi bekliyor'), findsOneWidget);
     expect(inReview('Toplamlar tutuyor'), findsOneWidget);
     expect(

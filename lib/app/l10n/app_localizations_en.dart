@@ -389,9 +389,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taglineTwoLines => 'Less clutter.\nMore control over your money.';
 
   @override
-  String get placeholderSoon => 'This screen comes in a later milestone.';
-
-  @override
   String get welcomeFeatureBudget => 'Set one monthly budget';
 
   @override
