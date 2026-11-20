@@ -52,6 +52,10 @@ final class Money implements Comparable<Money> {
   int get wholeLiraRounded =>
       kurus >= 0 ? (kurus + 50) ~/ 100 : -((-kurus + 50) ~/ 100);
 
+  /// This amount as a fraction of [whole] (0 when [whole] is zero). For
+  /// bar lengths only — never for money maths.
+  double shareOf(Money whole) => whole.isZero ? 0 : kurus / whole.kurus;
+
   @override
   int compareTo(Money other) => kurus.compareTo(other.kurus);
 

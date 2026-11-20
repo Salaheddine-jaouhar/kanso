@@ -3252,6 +3252,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use demo receipt'**
   String get useDemoReceipt;
+
+  /// S67 title [DESIGN: Reports]
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get screenReports;
+
+  /// S67 tile and Cash flow legend
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get reportIncome;
+
+  /// S67 tile
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get reportUsed;
+
+  /// S67 tile: budget − used (never 'Left')
+  ///
+  /// In en, this message translates to:
+  /// **'Budget left'**
+  String get reportBudgetLeft;
+
+  /// No description provided for @cashFlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash flow'**
+  String get cashFlowTitle;
+
+  /// No description provided for @lastSixMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 months'**
+  String get lastSixMonths;
+
+  /// No description provided for @legendUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used (spent, saved, bills)'**
+  String get legendUsed;
+
+  /// [DESIGN: Reports] Cash flow caption when the chart includes the current period.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} is still in progress.'**
+  String cashFlowInProgress(String month);
+
+  /// [DESIGN: Reports] every finished month used < income.
+  ///
+  /// In en, this message translates to:
+  /// **'You are using less than your income every month.'**
+  String get cashFlowLessEveryMonth;
+
+  /// [DERIVED copy] no finished month used < income.
+  ///
+  /// In en, this message translates to:
+  /// **'You used your whole income or more every month.'**
+  String get cashFlowNeverLess;
+
+  /// [DERIVED copy] some finished months used < income.
+  ///
+  /// In en, this message translates to:
+  /// **'You used less than your income in {count} of {total} months.'**
+  String cashFlowMixed(int count, int total);
+
+  /// No description provided for @incomeCameFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Where income came from'**
+  String get incomeCameFrom;
+
+  /// [MODEL; name DERIVED] transfers and paybacks added to the budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to budget'**
+  String get reportAddedToBudget;
+
+  /// No description provided for @whereItWent.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it went'**
+  String get whereItWent;
+
+  /// [DESIGN: Reports] opens Activity for the period.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · see all ›'**
+  String whereItWentSeeAll(String amount);
+
+  /// No description provided for @exportThisReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export this report'**
+  String get exportThisReport;
+
+  /// [DERIVED copy] empty 'Where income came from'.
+  ///
+  /// In en, this message translates to:
+  /// **'No income recorded in this month.'**
+  String get reportNoIncome;
+
+  /// [DERIVED copy] empty 'Where it went'.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing used from the budget yet.'**
+  String get reportNothingUsed;
+
+  /// Chart axis: thousands of lira ('30k', '2.5k'). TR 'B' = bin.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}k'**
+  String chartThousands(String value);
+
+  /// No description provided for @a11yCashFlowMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: income {income}, used {used}'**
+  String a11yCashFlowMonth(String month, String income, String used);
+
+  /// No description provided for @a11yChartMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: {amount}'**
+  String a11yChartMonth(String month, String amount);
+
+  /// [DESIGN: CategoryReport] summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent in {month}'**
+  String spentInMonth(String month);
+
+  /// [DESIGN: CategoryReport] right of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount}\nlimit'**
+  String categoryOfLimit(String amount);
+
+  /// No description provided for @categoryByMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} by month'**
+  String categoryByMonth(String category);
+
+  /// No description provided for @limitLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit {amount}'**
+  String limitLegend(String amount);
+
+  /// No description provided for @insideCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside {category}'**
+  String insideCategory(String category);
+
+  /// S69 sheet title [DESIGN: ExportReport]
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get exportTitle;
+
+  /// No description provided for @exportFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get exportFormat;
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF report'**
+  String get exportPdf;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV (Excel)'**
+  String get exportCsv;
+
+  /// No description provided for @exportPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get exportPeriod;
+
+  /// No description provided for @exportInclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Include'**
+  String get exportInclude;
+
+  /// No description provided for @exportWalletTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet transactions'**
+  String get exportWalletTransactions;
+
+  /// No description provided for @buttonExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get buttonExportPdf;
+
+  /// No description provided for @buttonExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get buttonExportCsv;
+
+  /// [M9-EXPORT, DERIVED copy] after the CSV file is written. path = 'Download/Kanso/kanso_2026-11.csv'.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in {path}'**
+  String toastExportSaved(String path);
+
+  /// [M9-EXPORT, DERIVED copy]
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the file. Please try again.'**
+  String get toastExportFailed;
+
+  /// [M9-EXPORT, DERIVED copy] nothing to export.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions in this period.'**
+  String get toastExportEmpty;
+
+  /// CSV column header
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get csvDate;
+
+  /// CSV column header
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get csvType;
+
+  /// CSV column header
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get csvDescription;
+
+  /// CSV column header
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get csvCategory;
+
+  /// CSV column header: account the money left
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get csvFrom;
+
+  /// CSV column header: account the money went to
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get csvTo;
+
+  /// CSV column header
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (₺)'**
+  String get csvAmount;
+
+  /// CSV column header
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get csvNote;
+
+  /// [DERIVED] CSV type: money lent to someone
+  ///
+  /// In en, this message translates to:
+  /// **'Lent'**
+  String get csvTypeLend;
+
+  /// [DERIVED] CSV type: money someone paid back to you
+  ///
+  /// In en, this message translates to:
+  /// **'Money back'**
+  String get csvTypeDebtReceive;
+
+  /// [DERIVED] CSV type: paying back what you owe
+  ///
+  /// In en, this message translates to:
+  /// **'Debt payment'**
+  String get csvTypeDebtPay;
+
+  /// [DERIVED] CSV type
+  ///
+  /// In en, this message translates to:
+  /// **'Balance correction'**
+  String get csvTypeAdjustment;
 }
 
 class _AppLocalizationsDelegate

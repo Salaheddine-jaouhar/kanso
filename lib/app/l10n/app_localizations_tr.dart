@@ -1889,4 +1889,180 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get useDemoReceipt => 'Demo fişini kullan';
+
+  @override
+  String get screenReports => 'Raporlar';
+
+  @override
+  String get reportIncome => 'Gelir';
+
+  @override
+  String get reportUsed => 'Kullanılan';
+
+  @override
+  String get reportBudgetLeft => 'Kalan bütçe';
+
+  @override
+  String get cashFlowTitle => 'Nakit akışı';
+
+  @override
+  String get lastSixMonths => 'Son 6 ay';
+
+  @override
+  String get legendUsed => 'Kullanılan (harcama, birikim, faturalar)';
+
+  @override
+  String cashFlowInProgress(String month) {
+    return '$month henüz bitmedi.';
+  }
+
+  @override
+  String get cashFlowLessEveryMonth =>
+      'Her ay gelirinizden daha azını kullanıyorsunuz.';
+
+  @override
+  String get cashFlowNeverLess =>
+      'Her ay gelirinizin tamamını ya da daha fazlasını kullandınız.';
+
+  @override
+  String cashFlowMixed(int count, int total) {
+    return '$total ayın $count ayında gelirinizden daha azını kullandınız.';
+  }
+
+  @override
+  String get incomeCameFrom => 'Gelir nereden geldi';
+
+  @override
+  String get reportAddedToBudget => 'Bütçeye eklenen';
+
+  @override
+  String get whereItWent => 'Para nereye gitti';
+
+  @override
+  String whereItWentSeeAll(String amount) {
+    return '$amount · tümü ›';
+  }
+
+  @override
+  String get exportThisReport => 'Bu raporu dışa aktar';
+
+  @override
+  String get reportNoIncome => 'Bu ay kayıtlı gelir yok.';
+
+  @override
+  String get reportNothingUsed => 'Bütçeden henüz bir şey kullanılmadı.';
+
+  @override
+  String chartThousands(String value) {
+    return '$value B';
+  }
+
+  @override
+  String a11yCashFlowMonth(String month, String income, String used) {
+    return '$month: gelir $income, kullanılan $used';
+  }
+
+  @override
+  String a11yChartMonth(String month, String amount) {
+    return '$month: $amount';
+  }
+
+  @override
+  String spentInMonth(String month) {
+    return '$month harcaması';
+  }
+
+  @override
+  String categoryOfLimit(String amount) {
+    return '$amount\nlimitten';
+  }
+
+  @override
+  String categoryByMonth(String category) {
+    return 'Aylara göre $category';
+  }
+
+  @override
+  String limitLegend(String amount) {
+    return 'Limit $amount';
+  }
+
+  @override
+  String insideCategory(String category) {
+    return '$category dağılımı';
+  }
+
+  @override
+  String get exportTitle => 'Dışa aktar';
+
+  @override
+  String get exportFormat => 'Biçim';
+
+  @override
+  String get exportPdf => 'PDF rapor';
+
+  @override
+  String get exportCsv => 'CSV (Excel)';
+
+  @override
+  String get exportPeriod => 'Dönem';
+
+  @override
+  String get exportInclude => 'Dahil et';
+
+  @override
+  String get exportWalletTransactions => 'Cüzdan işlemleri';
+
+  @override
+  String get buttonExportPdf => 'PDF olarak aktar';
+
+  @override
+  String get buttonExportCsv => 'CSV olarak aktar';
+
+  @override
+  String toastExportSaved(String path) {
+    return '$path içine kaydedildi';
+  }
+
+  @override
+  String get toastExportFailed => 'Dosya kaydedilemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get toastExportEmpty => 'Bu dönemde işlem yok.';
+
+  @override
+  String get csvDate => 'Tarih';
+
+  @override
+  String get csvType => 'Tür';
+
+  @override
+  String get csvDescription => 'Açıklama';
+
+  @override
+  String get csvCategory => 'Kategori';
+
+  @override
+  String get csvFrom => 'Nereden';
+
+  @override
+  String get csvTo => 'Nereye';
+
+  @override
+  String get csvAmount => 'Tutar (₺)';
+
+  @override
+  String get csvNote => 'Not';
+
+  @override
+  String get csvTypeLend => 'Borç verildi';
+
+  @override
+  String get csvTypeDebtReceive => 'Geri alınan';
+
+  @override
+  String get csvTypeDebtPay => 'Borç ödemesi';
+
+  @override
+  String get csvTypeAdjustment => 'Bakiye düzeltmesi';
 }

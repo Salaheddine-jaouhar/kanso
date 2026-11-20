@@ -1993,4 +1993,180 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get useDemoReceipt => 'Use demo receipt';
+
+  @override
+  String get screenReports => 'Reports';
+
+  @override
+  String get reportIncome => 'Income';
+
+  @override
+  String get reportUsed => 'Used';
+
+  @override
+  String get reportBudgetLeft => 'Budget left';
+
+  @override
+  String get cashFlowTitle => 'Cash flow';
+
+  @override
+  String get lastSixMonths => 'Last 6 months';
+
+  @override
+  String get legendUsed => 'Used (spent, saved, bills)';
+
+  @override
+  String cashFlowInProgress(String month) {
+    return '$month is still in progress.';
+  }
+
+  @override
+  String get cashFlowLessEveryMonth =>
+      'You are using less than your income every month.';
+
+  @override
+  String get cashFlowNeverLess =>
+      'You used your whole income or more every month.';
+
+  @override
+  String cashFlowMixed(int count, int total) {
+    return 'You used less than your income in $count of $total months.';
+  }
+
+  @override
+  String get incomeCameFrom => 'Where income came from';
+
+  @override
+  String get reportAddedToBudget => 'Added to budget';
+
+  @override
+  String get whereItWent => 'Where it went';
+
+  @override
+  String whereItWentSeeAll(String amount) {
+    return '$amount · see all ›';
+  }
+
+  @override
+  String get exportThisReport => 'Export this report';
+
+  @override
+  String get reportNoIncome => 'No income recorded in this month.';
+
+  @override
+  String get reportNothingUsed => 'Nothing used from the budget yet.';
+
+  @override
+  String chartThousands(String value) {
+    return '${value}k';
+  }
+
+  @override
+  String a11yCashFlowMonth(String month, String income, String used) {
+    return '$month: income $income, used $used';
+  }
+
+  @override
+  String a11yChartMonth(String month, String amount) {
+    return '$month: $amount';
+  }
+
+  @override
+  String spentInMonth(String month) {
+    return 'Spent in $month';
+  }
+
+  @override
+  String categoryOfLimit(String amount) {
+    return 'of $amount\nlimit';
+  }
+
+  @override
+  String categoryByMonth(String category) {
+    return '$category by month';
+  }
+
+  @override
+  String limitLegend(String amount) {
+    return 'Limit $amount';
+  }
+
+  @override
+  String insideCategory(String category) {
+    return 'Inside $category';
+  }
+
+  @override
+  String get exportTitle => 'Export';
+
+  @override
+  String get exportFormat => 'Format';
+
+  @override
+  String get exportPdf => 'PDF report';
+
+  @override
+  String get exportCsv => 'CSV (Excel)';
+
+  @override
+  String get exportPeriod => 'Period';
+
+  @override
+  String get exportInclude => 'Include';
+
+  @override
+  String get exportWalletTransactions => 'Wallet transactions';
+
+  @override
+  String get buttonExportPdf => 'Export PDF';
+
+  @override
+  String get buttonExportCsv => 'Export CSV';
+
+  @override
+  String toastExportSaved(String path) {
+    return 'Saved in $path';
+  }
+
+  @override
+  String get toastExportFailed => 'Couldn\'t save the file. Please try again.';
+
+  @override
+  String get toastExportEmpty => 'No transactions in this period.';
+
+  @override
+  String get csvDate => 'Date';
+
+  @override
+  String get csvType => 'Type';
+
+  @override
+  String get csvDescription => 'Description';
+
+  @override
+  String get csvCategory => 'Category';
+
+  @override
+  String get csvFrom => 'From';
+
+  @override
+  String get csvTo => 'To';
+
+  @override
+  String get csvAmount => 'Amount (₺)';
+
+  @override
+  String get csvNote => 'Note';
+
+  @override
+  String get csvTypeLend => 'Lent';
+
+  @override
+  String get csvTypeDebtReceive => 'Money back';
+
+  @override
+  String get csvTypeDebtPay => 'Debt payment';
+
+  @override
+  String get csvTypeAdjustment => 'Balance correction';
 }

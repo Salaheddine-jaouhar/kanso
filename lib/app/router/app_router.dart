@@ -37,6 +37,8 @@ import '../../features/scan/scan_camera_screen.dart';
 import '../../features/scan/scan_failed_screen.dart';
 import '../../features/scan/scan_navigation.dart';
 import '../../features/scan/scan_reading_screen.dart';
+import '../../features/reports/category_report_screen.dart';
+import '../../features/reports/reports_screen.dart';
 import '../../features/settings/settings_placeholder_screen.dart';
 import '../../features/transaction/transaction_detail_screen.dart';
 import 'app_routes.dart';
@@ -52,8 +54,6 @@ final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
 /// Full-screen routes that are still placeholders: path → screen ID.
 /// Order matters: "/wallets/new" must come before "/wallets/:id".
 const List<(String, String)> _placeholderRoutes = [
-  (AppRoutes.reports, 'S67'),
-  ('/reports/category/:id', 'S68'),
   (AppRoutes.settingsBackup, 'S72 / S73'),
   (AppRoutes.settingsPrivacy, 'S74'),
   (AppRoutes.settingsAbout, 'S75'),
@@ -353,6 +353,23 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => KansoPage(
           context: context,
           child: AddTransactionScreen(editId: state.pathParameters['id']),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.reports,
+        pageBuilder: (context, state) =>
+            KansoPage(context: context, child: const ReportsScreen()),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/reports/category/:id',
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: CategoryReportScreen(
+            categoryId: state.pathParameters['id']!,
+            offset: int.tryParse(state.uri.queryParameters['m'] ?? '') ?? 0,
+          ),
         ),
       ),
       GoRoute(

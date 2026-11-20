@@ -149,6 +149,21 @@ abstract final class KansoTypography {
   /// Row subtitles, captions.
   static final sub = interStyle(12.5, FontWeight.w400);
 
+  /// Chart axis numbers ("30k") and month names (Reports, CategoryReport).
+  static final chartAxis = interStyle(11, FontWeight.w400);
+  static final chartMonth = interStyle(12, FontWeight.w400);
+  static final chartMonthCurrent = interStyle(12, FontWeight.w700);
+
+  /// The value above the current bar ("2.9k").
+  static final chartValue = interStyle(11.5, FontWeight.w700);
+
+  /// Report tiles: "● Income" label and ₺28.000 (Fraunces 20/700).
+  static final tileLabel = interStyle(13, FontWeight.w400);
+  static final amountTile = frauncesStyle(20, FontWeight.w700);
+
+  /// Category report summary amount (Fraunces 30/700).
+  static final amountSummary = frauncesStyle(30, FontWeight.w700);
+
   /// Section labels, "REMAINING BUDGET" (show in UPPER CASE).
   static final overline = interStyle(
     12,

@@ -22,6 +22,7 @@ class KansoChip extends StatelessWidget {
     required this.onTap,
     this.icon,
     this.compact = false,
+    this.expand = false,
   });
 
   final String label;
@@ -31,6 +32,10 @@ class KansoChip extends StatelessWidget {
 
   /// 38-px high type chips on Activity (default is the 9×16 filter chip).
   final bool compact;
+
+  /// Fills the width it is given, label centred (Export sheet pills, which
+  /// share a row equally) [DESIGN: ExportReport].
+  final bool expand;
 
   static const EdgeInsets _padding = EdgeInsets.symmetric(
     horizontal: KansoSpacing.xl,
@@ -60,7 +65,11 @@ class KansoChip extends StatelessWidget {
         child: AnimatedContainer(
           duration: context.motion.fast,
           curve: KansoMotion.standard,
-          height: compact ? KansoSizes.segmentSmall : null,
+          height: compact
+              ? KansoSizes.segmentSmall
+              : expand
+              ? KansoSizes.pillTall
+              : null,
           padding: compact ? _compactPadding : _padding,
           decoration: BoxDecoration(
             color: selected ? c.primary : c.glassFill,
@@ -69,7 +78,8 @@ class KansoChip extends StatelessWidget {
           ),
           child: ExcludeSemantics(
             child: Row(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 if (icon != null) ...[
                   KansoIcon(icon!, color: fg, size: KansoSizes.iconTiny),

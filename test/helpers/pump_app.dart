@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +9,7 @@ import 'package:kanso/core/clock.dart';
 import 'package:kanso/data/db/app_database.dart';
 import 'package:kanso/data/db/database_provider.dart';
 import 'package:kanso/domain/receipts/ocr_line.dart';
+import 'package:kanso/features/reports/export/file_saver.dart';
 import 'package:kanso/features/scan/scan_services.dart';
 
 import 'pump_kanso.dart';
@@ -30,6 +33,9 @@ class TestApp {
   /// Photos the fake photo store was asked to keep / remove.
   final List<String> keptPhotos = [];
   final List<String> removedPhotos = [];
+
+  /// Files the fake file saver wrote: name → text (CSV export).
+  final Map<String, String> savedFiles = {};
   final Map<AppMode, AppDatabase> databases = {};
 
   /// "Today" in real mode.
@@ -64,6 +70,7 @@ class TestApp {
           textReaderProvider.overrideWithValue(_FakeReader(this)),
           galleryPickerProvider.overrideWithValue(_FakeGallery(this)),
           receiptPhotosProvider.overrideWithValue(_FakePhotos(this)),
+          fileSaverProvider.overrideWithValue(_FakeSaver(this)),
         ],
         child: const KansoApp(),
       ),
@@ -136,5 +143,21 @@ class _FakePhotos implements ReceiptPhotos {
   @override
   Future<void> remove(String? path) async {
     if (path != null) app.removedPhotos.add(path);
+  }
+}
+
+class _FakeSaver implements FileSaver {
+  _FakeSaver(this.app);
+
+  final TestApp app;
+
+  @override
+  Future<String> saveToDownloads(
+    String name,
+    List<int> bytes,
+    String mime,
+  ) async {
+    app.savedFiles[name] = utf8.decode(bytes);
+    return 'Download/Kanso/$name';
   }
 }

@@ -117,6 +117,9 @@ abstract final class KansoSizes {
   static const double segmentLarge = 52;
   static const double segmentSmall = 38;
 
+  /// Pills that share a row (Export sheet FORMAT / PERIOD).
+  static const double pillTall = 44;
+
   /// Bottom bar tab width, centre button size.
   static const double navTabWidth = 62;
   static const double fab = 58;
@@ -141,6 +144,50 @@ abstract final class KansoSizes {
   /// Amount-field caret and clear button.
   static const double caretWidth = 3;
   static const double clearButton = 40;
+}
+
+/// Bar charts: Cash flow and "Food by month" (Reports, CategoryReport
+/// boards).
+abstract final class KansoChartSizes {
+  /// Height of the plot area (grid lines and bars).
+  static const double plotHeight = 140;
+
+  /// Space for the y labels ("30k") left of the plot.
+  static const double axisWidth = 34;
+
+  /// Bars side by side (Income + Used): 14 wide, 4 apart.
+  static const double pairBarWidth = 14;
+  static const double pairGap = 4;
+
+  /// One bar per month (category history).
+  static const double singleBarWidth = 24;
+
+  /// Rounded top corners.
+  static const double barRadius = 4;
+
+  /// Space under the plot for the month names, and above the bars for
+  /// the value label ("2.9k").
+  static const double xLabelGap = 8;
+  static const double valueLabelGap = 4;
+
+  static const double gridStroke = 1;
+
+  /// Dashed limit line: 1.5 wide, 5 on / 4 off.
+  static const double limitStroke = 1.5;
+  static const double limitDash = 5;
+  static const double limitDashGap = 4;
+
+  /// Legend dot ("● Income").
+  static const double legendDot = 10;
+
+  /// Report tiles (Income / Used / Budget left) and "Where it went" icons.
+  static const double tileDot = 9;
+  static const double reportRowIcon = 34;
+  static const double reportIcon = 18;
+  static const double summaryIcon = 48;
+  static const double stackedBarHeight = 18;
+  static const double stackedBarRadius = 6;
+  static const double stackedBarGap = 2;
 }
 
 /// Sizes on the receipt scan screens (Capture, Reading, Failed, Receipt,

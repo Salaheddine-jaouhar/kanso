@@ -42,7 +42,11 @@ abstract final class AppRoutes {
   static String debt(String id) => '/debts/$id';
   static String debtEdit(String id) => '/debts/$id/edit';
   static const String reports = '/reports';
-  static String categoryReport(String id) => '/reports/category/$id';
+
+  /// [offset]: which period (0 = current, −1 = the one before…), so the
+  /// report opens on the month Reports was showing.
+  static String categoryReport(String id, [int offset = 0]) =>
+      offset == 0 ? '/reports/category/$id' : '/reports/category/$id?m=$offset';
   static const String settings = '/settings';
   static const String settingsBackup = '/settings/backup';
   static const String settingsPrivacy = '/settings/privacy';

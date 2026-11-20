@@ -1701,5 +1701,229 @@
   "useDemoReceipt": "Use demo receipt",
   "@useDemoReceipt": {
     "description": "[O-26 changed 19 Nov 2026] Demo-only button on the camera screen: reads the designed demo receipt."
+  },
+  "screenReports": "Reports",
+  "@screenReports": {
+    "description": "S67 title [DESIGN: Reports]"
+  },
+  "reportIncome": "Income",
+  "@reportIncome": {
+    "description": "S67 tile and Cash flow legend"
+  },
+  "reportUsed": "Used",
+  "@reportUsed": {
+    "description": "S67 tile"
+  },
+  "reportBudgetLeft": "Budget left",
+  "@reportBudgetLeft": {
+    "description": "S67 tile: budget − used (never 'Left')"
+  },
+  "cashFlowTitle": "Cash flow",
+  "lastSixMonths": "Last 6 months",
+  "legendUsed": "Used (spent, saved, bills)",
+  "cashFlowInProgress": "{month} is still in progress.",
+  "@cashFlowInProgress": {
+    "description": "[DESIGN: Reports] Cash flow caption when the chart includes the current period.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "cashFlowLessEveryMonth": "You are using less than your income every month.",
+  "@cashFlowLessEveryMonth": {
+    "description": "[DESIGN: Reports] every finished month used < income."
+  },
+  "cashFlowNeverLess": "You used your whole income or more every month.",
+  "@cashFlowNeverLess": {
+    "description": "[DERIVED copy] no finished month used < income."
+  },
+  "cashFlowMixed": "You used less than your income in {count} of {total} months.",
+  "@cashFlowMixed": {
+    "description": "[DERIVED copy] some finished months used < income.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "incomeCameFrom": "Where income came from",
+  "reportAddedToBudget": "Added to budget",
+  "@reportAddedToBudget": {
+    "description": "[MODEL; name DERIVED] transfers and paybacks added to the budget."
+  },
+  "whereItWent": "Where it went",
+  "whereItWentSeeAll": "{amount} · see all ›",
+  "@whereItWentSeeAll": {
+    "description": "[DESIGN: Reports] opens Activity for the period.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "exportThisReport": "Export this report",
+  "reportNoIncome": "No income recorded in this month.",
+  "@reportNoIncome": {
+    "description": "[DERIVED copy] empty 'Where income came from'."
+  },
+  "reportNothingUsed": "Nothing used from the budget yet.",
+  "@reportNothingUsed": {
+    "description": "[DERIVED copy] empty 'Where it went'."
+  },
+  "chartThousands": "{value}k",
+  "@chartThousands": {
+    "description": "Chart axis: thousands of lira ('30k', '2.5k'). TR 'B' = bin.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yCashFlowMonth": "{month}: income {income}, used {used}",
+  "@a11yCashFlowMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "income": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yChartMonth": "{month}: {amount}",
+  "@a11yChartMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "spentInMonth": "Spent in {month}",
+  "@spentInMonth": {
+    "description": "[DESIGN: CategoryReport] summary card.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryOfLimit": "of {amount}\nlimit",
+  "@categoryOfLimit": {
+    "description": "[DESIGN: CategoryReport] right of the summary.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryByMonth": "{category} by month",
+  "@categoryByMonth": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "limitLegend": "Limit {amount}",
+  "@limitLegend": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "insideCategory": "Inside {category}",
+  "@insideCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "exportTitle": "Export",
+  "@exportTitle": {
+    "description": "S69 sheet title [DESIGN: ExportReport]"
+  },
+  "exportFormat": "Format",
+  "exportPdf": "PDF report",
+  "exportCsv": "CSV (Excel)",
+  "exportInclude": "Include",
+  "exportWalletTransactions": "Wallet transactions",
+  "buttonExportPdf": "Export PDF",
+  "buttonExportCsv": "Export CSV",
+  "toastExportSaved": "Saved in {path}",
+  "@toastExportSaved": {
+    "description": "[M9-EXPORT, DERIVED copy] after the CSV file is written. path = 'Download/Kanso/kanso_2026-11.csv'.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "toastExportFailed": "Couldn't save the file. Please try again.",
+  "@toastExportFailed": {
+    "description": "[M9-EXPORT, DERIVED copy]"
+  },
+  "toastExportEmpty": "No transactions in this period.",
+  "@toastExportEmpty": {
+    "description": "[M9-EXPORT, DERIVED copy] nothing to export."
+  },
+  "csvDate": "Date",
+  "@csvDate": {
+    "description": "CSV column header"
+  },
+  "csvType": "Type",
+  "@csvType": {
+    "description": "CSV column header"
+  },
+  "csvDescription": "Description",
+  "@csvDescription": {
+    "description": "CSV column header"
+  },
+  "csvCategory": "Category",
+  "@csvCategory": {
+    "description": "CSV column header"
+  },
+  "csvFrom": "From",
+  "@csvFrom": {
+    "description": "CSV column header: account the money left"
+  },
+  "csvTo": "To",
+  "@csvTo": {
+    "description": "CSV column header: account the money went to"
+  },
+  "csvAmount": "Amount (₺)",
+  "@csvAmount": {
+    "description": "CSV column header"
+  },
+  "csvNote": "Note",
+  "@csvNote": {
+    "description": "CSV column header"
+  },
+  "csvTypeLend": "Lent",
+  "@csvTypeLend": {
+    "description": "[DERIVED] CSV type: money lent to someone"
+  },
+  "csvTypeDebtReceive": "Money back",
+  "@csvTypeDebtReceive": {
+    "description": "[DERIVED] CSV type: money someone paid back to you"
+  },
+  "csvTypeDebtPay": "Debt payment",
+  "@csvTypeDebtPay": {
+    "description": "[DERIVED] CSV type: paying back what you owe"
+  },
+  "csvTypeAdjustment": "Balance correction",
+  "@csvTypeAdjustment": {
+    "description": "[DERIVED] CSV type"
   }
 }
