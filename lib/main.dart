@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app_mode.dart';
 import 'app/kanso_app.dart';
+import 'core/frame_stats.dart';
+import 'core/temp_cleanup.dart';
 
 /// Where the app starts.
 ///
@@ -14,6 +18,9 @@ import 'app/kanso_app.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final flags = await SharedPrefsFlagsStore.load();
+  FrameStats.start();
+  // In the background: the first screen does not wait for it.
+  unawaited(cleanOldCameraPhotos());
   runApp(
     ProviderScope(
       overrides: [appFlagsProvider.overrideWithValue(flags)],
