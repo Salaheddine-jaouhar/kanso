@@ -1,5 +1,7 @@
 # Turkish texts — review (Milestone 9)
 
+> **Approved by Salaheddine on 20 Nov 2026 (M9-TR).** The two ❓ texts keep "siz".
+
 For Salaheddine. Every text in the app, English next to Turkish (draft — O-38).
 Generated from `lib/app/l10n/app_en.arb` and `app_tr.arb` on 20 Nov 2026; edit the `.arb` files, not this list.
 

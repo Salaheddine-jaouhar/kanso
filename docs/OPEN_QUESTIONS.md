@@ -52,6 +52,7 @@
 | M8-FOCUS | Camera photo quality: keep Kanso's own camera screen (not the phone's camera app). Photos at full resolution; before each photo the camera focuses and meters exposure on the receipt (max 1.5 s); tapping the live picture sets that spot. Xiaomi's own photo processing stays out of reach, so quality is below the phone's camera app. (19 Nov 2026) | scan_camera_screen.dart |
 | M9-EXPORT | Export is real for **CSV (Excel)**: Reports → Export sheet with CSV writes the chosen period (This month = the month shown, Last 6 months, Custom = From/To days like the Activity filter; "Wallet transactions" switch respected); Settings → "Export my data" writes every transaction at once. One row per transaction: Date; Type; Description; Category; From; To; Amount (₺); Note — `;` columns, UTF-8 with BOM, decimal comma, money out negative, dates 13.11.2026 (made for Turkish Excel). Saved in **Download/Kanso** (Android 10+, no permission; Android 7–9: Kanso's own folder) by a few lines of Kotlin, no package. File names `kanso_2026-11.csv`, `kanso_all_2026-11-20.csv`, `kanso_demo_…` in the demo. PDF stays "Available in a later version". (20 Nov 2026) | export_actions.dart, transactions_csv.dart, MainActivity.kt |
 | M9-SETTINGS | Settings rows not on the board: "Your name" first in GENERAL ("Not set" when empty); "Exit demo" in its own card at the bottom (demo only). "Reminders" opens a small sheet with one display-only toggle ("Remind me before bills are due"). "Your data stays on this device" opens Privacy. "Export my data" row value reads "CSV". (20 Nov 2026) | settings_screen.dart |
+| M9-TR | Turkish texts reviewed and approved as they are in app_tr.arb (closes O-38). Informal "sen" everywhere, except the two approved M8 texts that keep "siz": "Sizi bekliyor" and "…kontrolünüzü bekliyor…". (20 Nov 2026) | app_tr.arb |
 
 ## 2. Essential open questions (blocking)
 
@@ -103,7 +104,7 @@
 | O-34 | Budget-part colours on light surfaces | slightly deeper shades `#B5845A` / `#6FAE7C` / `#8FA38C` (one token each) | DESIGN_SYSTEM §2.4 |
 | O-36 | Palette colours 13–16 and dark variants marked DERIVED | as in the palette table | DESIGN_SYSTEM §2.5 |
 | O-37 | Animations and haptics | ANIMATIONS §4 proposals + light haptics | ANIMATIONS, INTERACTIONS §0 |
-| O-38 | Turkish texts | drafted by Claude, reviewed by Salaheddine in M9 | app_tr.arb |
+| O-38 | Turkish texts | ~~drafted by Claude, reviewed by Salaheddine in M9~~ **closed by M9-TR (20 Nov 2026)** | app_tr.arb |
 | O-39 | Android application id | `com.salaheddine.kanso` (change before a store release) | ARCHITECTURE §6 |
 
 ### Added in Milestone 9 (20 Nov 2026)
@@ -116,7 +117,7 @@
 | O-44 | Up arrow on the Backup board (not in kanso_icons.json) | The download-style arrow turned upside down (same stroke) | kanso_icon_data.dart `upArrow` |
 | O-45 | Theme and language storage | Saved in the settings of the open database (DATA_MODEL §2.10), so the demo and your own data can have different ones | app_preferences.dart |
 | O-46 | Month start picker in Settings | Saves on tap and closes; note "…The change starts with your next month." | settings_sheets.dart |
-| O-47 | Turkish register | Informal "sen" everywhere (as most screens already were). The M8 scan drafts were changed from "siz" to "sen"; two approved M8 texts still use "siz" — see the M9 report | app_tr.arb |
+| O-47 | Turkish register | Informal "sen" everywhere (as most screens already were). The M8 scan drafts were changed from "siz" to "sen"; two approved M8 texts keep "siz" (M9-TR) | app_tr.arb |
 
 ### Known board inconsistencies (resolved — for information)
 Sample data differs between boards (Recent vs Activity, Health limit, one ₺2.800 transfer vs two goal transfers, mock donut arcs not proportional, Delete sheet vs detail amounts, aria "this month" on the Yearly board, Reports/Export colours). All are resolved by the tokens, the money rules and the unified demo dataset (DATA_MODEL §4.5). Claude Code reports any new one it finds.
