@@ -28,9 +28,7 @@ void main() {
     expect(_opacity(tester, 'c'), 1);
   });
 
-  testWidgets('a new row slides in; a removed row folds away', (
-    tester,
-  ) async {
+  testWidgets('a new row slides in; a removed row folds away', (tester) async {
     await pumpKanso(tester, _rows(['a', 'b']));
     await tester.pumpAndSettle();
 

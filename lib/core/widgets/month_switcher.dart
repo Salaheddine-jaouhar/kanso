@@ -39,6 +39,9 @@ class MonthSwitcher extends StatelessWidget {
   static const double _iconSize = 18;
   static const double _disabledOpacity = .35;
 
+  /// The count on the right may take at most this part of the row.
+  static const double _trailingShare = .4;
+
   @override
   Widget build(BuildContext context) {
     Widget button(KansoIconData icon, String semantics, VoidCallback? onTap) =>
@@ -63,23 +66,53 @@ class MonthSwitcher extends StatelessWidget {
       ),
     );
 
-    return Row(
-      children: [
-        button(KansoIcons.back, previousLabel, onPrevious),
-        if (centered) ...[
+    if (centered) {
+      return Row(
+        children: [
+          button(KansoIcons.back, previousLabel, onPrevious),
           Expanded(child: text),
-        ] else ...[
-          const SizedBox(width: KansoSpacing.m),
-          Flexible(child: text),
-          const SizedBox(width: KansoSpacing.m),
+          button(KansoIcons.chevronRight, nextLabel, onNext),
         ],
-        button(KansoIcons.chevronRight, nextLabel, onNext),
-        if (trailing != null) ...[
-          const SizedBox(width: KansoSpacing.m),
-          const Spacer(),
-          trailing!,
+      );
+    }
+    // ‹ November 2026 ›   …   14 transactions. The month gets all the room
+    // the count leaves, and shrinks a little rather than being cut
+    // ("Novemb…" on the phone, M10).
+    return LayoutBuilder(
+      builder: (context, box) => Row(
+        children: [
+          Expanded(
+            child: Row(
+              children: [
+                button(KansoIcons.back, previousLabel, onPrevious),
+                const SizedBox(width: KansoSpacing.m),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: text,
+                  ),
+                ),
+                const SizedBox(width: KansoSpacing.m),
+                button(KansoIcons.chevronRight, nextLabel, onNext),
+              ],
+            ),
+          ),
+          if (trailing != null) ...[
+            const SizedBox(width: KansoSpacing.m),
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: box.maxWidth * _trailingShare,
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerRight,
+                child: trailing,
+              ),
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

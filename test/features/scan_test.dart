@@ -236,6 +236,8 @@ TOPLAM  *102,50
     await TestApp.tap(tester, find.text('Apply'));
     await TestApp.tap(tester, find.text('Confirm & Save'));
     expect(app.keptPhotos, ['/tmp/receipt.jpg']);
+    // M10: the temporary copy is thrown away once it is kept.
+    expect(app.discardedTemp, contains('/tmp/receipt.jpg'));
 
     // Second scan of the same receipt: the rule makes it "Sure".
     push(tester, '/scan');

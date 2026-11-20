@@ -34,6 +34,9 @@ class TestApp {
   final List<String> keptPhotos = [];
   final List<String> removedPhotos = [];
 
+  /// Temporary photos the scan flow threw away.
+  final List<String> discardedTemp = [];
+
   /// Files the fake file saver wrote: name → text (CSV export).
   final Map<String, String> savedFiles = {};
   final Map<AppMode, AppDatabase> databases = {};
@@ -143,6 +146,11 @@ class _FakePhotos implements ReceiptPhotos {
   @override
   Future<void> remove(String? path) async {
     if (path != null) app.removedPhotos.add(path);
+  }
+
+  @override
+  Future<void> discardTemp(String? path) async {
+    if (path != null) app.discardedTemp.add(path);
   }
 }
 

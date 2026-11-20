@@ -75,19 +75,32 @@ class ScanController extends Notifier<ScanState> {
   /// A new scan from the camera screen.
   void start() {
     _generation++;
+    _dropTemp();
     state = const ScanState();
   }
 
   /// The photo to read (S20 shutter or Gallery), or the demo receipt.
-  void usePhoto(String path) => state = ScanState(photoPath: path);
+  void usePhoto(String path) {
+    if (state.photoPath != path) _dropTemp();
+    state = ScanState(photoPath: path);
+  }
 
-  void useDemoReceipt() => state = const ScanState(demo: true);
+  void useDemoReceipt() {
+    _dropTemp();
+    state = const ScanState(demo: true);
+  }
 
   /// S21 Cancel: stop listening to the reading in progress.
   void cancel() {
     _generation++;
+    _dropTemp();
     state = const ScanState();
   }
+
+  /// The camera / gallery photo of this scan is no longer needed (M10:
+  /// temporary photos used to pile up in the cache).
+  void _dropTemp() =>
+      unawaited(ref.read(receiptPhotosProvider).discardTemp(state.photoPath));
 
   /// Runs the reading steps (INTERACTIONS §4): 1 done at capture, 2 after
   /// the text is recognised, 3 while items are parsed, 4 while categories
@@ -308,7 +321,9 @@ class ScanController extends Notifier<ScanState> {
 
     var photo = d.imagePath;
     if (!isEdit && photo != null && !state.demo) {
-      photo = await ref.read(receiptPhotosProvider).keep(photo, receiptId);
+      final photos = ref.read(receiptPhotosProvider);
+      photo = await photos.keep(photo, receiptId);
+      await photos.discardTemp(d.imagePath);
     }
 
     final items = [

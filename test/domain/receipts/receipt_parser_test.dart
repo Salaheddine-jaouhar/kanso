@@ -185,6 +185,20 @@ TOPLAM *30,00
     expect(r.merchant, 'Yeşil Bakkal');
   });
 
+  test('tiny print run into a name is cut off (real File camera scan)', () {
+    final r = ReceiptParser.parseText('''
+FILE
+HARRAS DOM.SALÇ.8306 21Un sbrslstho nsle snis ni 08 e msio men neyemoep ivea *54,90
+havuç *5,39
+BRGR&SNDVC 2Li EKMEK *43,50
+TOPLAM *103,79
+''');
+    expect(
+      [for (final i in r.items) i.name],
+      ['HARRAS DOM.SALÇ.8306', 'havuç', 'BRGR&SNDVC 2Li EKMEK'],
+    );
+  });
+
   test('real File receipt (ML Kit rows): all 4 items, the payable total', () {
     final r = ReceiptParser.parseText(_fileRealOcr);
     expect(r.merchant, 'File');

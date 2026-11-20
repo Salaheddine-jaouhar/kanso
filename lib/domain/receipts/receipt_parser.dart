@@ -302,12 +302,44 @@ abstract final class ReceiptParser {
   /// "21." (that is "%1."), "%20".
   static final RegExp _vatTail = RegExp(r'\s+(?:%\s*\d{1,2}\.?|\d{1,2}\.)$');
 
-  static String _cleanName(String text) => text
-      .trim()
-      .replaceAll(_vatTail, '')
-      .replaceAll(_noise, ' ')
-      .replaceAll(RegExp(r'\s+'), ' ')
-      .trim();
+  static String _cleanName(String text) => _withoutSmallPrint(
+    text
+        .trim()
+        .replaceAll(_vatTail, '')
+        .replaceAll(_noise, ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim(),
+  );
+
+  static final RegExp _lowerWord = RegExp(r'^[a-zçğıöşü]+$');
+
+  /// "1Un", "21Un": digits followed by lower-case letters — a VAT code or
+  /// noise, never part of a product name ("830G" and "2Li" are kept: they
+  /// end in a capital or are not last).
+  static final RegExp _codeTail = RegExp(r'^\d+[A-Za-zçğıöşü]*[a-zçğıöşü]$');
+
+  /// Receipt lines print product names in capitals. When the reader runs
+  /// a line of tiny print into a name ("HARRAS DOM.SALÇ.8306 21Un sbrslstho
+  /// nsle snis ni 08 e…", seen on a real File receipt), the name is cut
+  /// where three lower-case words in a row begin. A name that is lower
+  /// case as a whole ("havuç") is left alone.
+  static String _withoutSmallPrint(String name) {
+    final words = name.split(' ');
+    if (words.isEmpty || _lowerWord.hasMatch(words.first)) return name;
+    var end = words.length;
+    for (var i = 0; i + 2 < words.length; i++) {
+      if (_lowerWord.hasMatch(words[i]) &&
+          _lowerWord.hasMatch(words[i + 1]) &&
+          _lowerWord.hasMatch(words[i + 2])) {
+        end = i;
+        break;
+      }
+    }
+    while (end > 1 && _codeTail.hasMatch(words[end - 1])) {
+      end--;
+    }
+    return words.take(end).join(' ');
+  }
 
   /// At least two letters: "KRM 250" is a name, "001" or "%1" is not.
   static bool _isName(String text) => _letters.allMatches(text).length >= 2;

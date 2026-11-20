@@ -80,6 +80,11 @@ abstract interface class ReceiptPhotos {
 
   /// Removes a kept photo; missing files are ignored.
   Future<void> remove(String? path);
+
+  /// Deletes the camera's / gallery's temporary copy once the scan is over
+  /// (saved, cancelled or replaced). Only files inside the app's temporary
+  /// folder are ever deleted, so a kept receipt photo can't be hit.
+  Future<void> discardTemp(String? path);
 }
 
 class FileReceiptPhotos implements ReceiptPhotos {
@@ -111,6 +116,18 @@ class FileReceiptPhotos implements ReceiptPhotos {
       if (await file.exists()) await file.delete();
     } on Object {
       // Nothing to do: the photo was only a copy.
+    }
+  }
+
+  @override
+  Future<void> discardTemp(String? path) async {
+    if (path == null) return;
+    try {
+      final temp = (await getTemporaryDirectory()).path;
+      if (!File(path).absolute.path.startsWith(temp)) return;
+      await remove(path);
+    } on Object {
+      // A leftover temporary file is harmless; Android may clear it too.
     }
   }
 }
