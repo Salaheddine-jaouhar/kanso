@@ -216,7 +216,9 @@ void main() {
     await TestApp.tap(tester, inSettings('Try the demo'));
 
     expect(app.flags.activeMode, 'demo');
-    expect(find.textContaining('Salaheddine'), findsOneWidget);
+    // On the demo dashboard, not still on Settings.
+    expect(find.byType(SettingsScreen), findsNothing);
+    expect(find.text('Good evening, Salaheddine'), findsOneWidget);
     await tester.runAsync(() async {
       final demo = app.databases[AppMode.demo]!;
       expect((await TransactionsRepository(demo).getAll()).length, 218);
@@ -229,6 +231,7 @@ void main() {
     await TestApp.tap(tester, find.text('Exit demo').last);
 
     expect(app.flags.activeMode, 'real');
+    expect(find.byType(SettingsScreen), findsNothing);
     expect(find.textContaining('SJR'), findsOneWidget);
     expect(find.text('₺28.000,00'), findsOneWidget);
     await tester.runAsync(() async {

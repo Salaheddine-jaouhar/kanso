@@ -216,8 +216,11 @@ class _TryDemoRowState extends ConsumerState<_TryDemoRow> {
 
   Future<void> _open() async {
     setState(() => _busy = true);
+    // Taken before the switch: once the demo is active, Settings replaces
+    // this row with "Exit demo", so the row is gone when loading ends.
+    final router = GoRouter.of(context);
     final next = await ref.read(onboardingActionsProvider).tryDemo();
-    if (mounted) context.go(next);
+    router.go(next);
   }
 
   @override
