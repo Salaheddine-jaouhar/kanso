@@ -175,4 +175,5 @@
 | Export my data | Writes every transaction to a CSV file in Download/Kanso, toast "Saved in …" (M9-EXPORT). |
 | Your name / Reminders / "Your data stays on this device" | Name sheet · Reminders sheet (one display-only toggle) · opens Privacy (M9-SETTINGS). |
 | Exit demo (demo mode only) | ConfirmSheet "Leave the demo? Demo data stays separate from your own." → closes demo DB, `mode=real`, → Welcome (or Home if real setup already done). [DERIVED] |
+| Try the demo (real mode only) | Same as Welcome "Try the demo": fresh demo database, `mode=demo`, → Home. Real data untouched. (M10-TRY-DEMO) |
 | About | S75 static. |

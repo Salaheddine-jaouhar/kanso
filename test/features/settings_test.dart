@@ -2,9 +2,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kanso/app/app_mode.dart';
 import 'package:kanso/core/money/money.dart';
+import 'package:kanso/core/widgets/kanso_bottom_bar.dart';
 import 'package:kanso/core/dates/period_math.dart';
 import 'package:kanso/data/repositories/periods_repository.dart';
 import 'package:kanso/data/repositories/settings_repository.dart';
+import 'package:kanso/data/repositories/transactions_repository.dart';
 import 'package:kanso/domain/models/budget_period.dart';
 import 'package:kanso/features/settings/settings_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,6 +17,11 @@ void main() {
   Finder inSettings(String text) => find.descendant(
     of: find.byType(SettingsScreen),
     matching: find.text(text),
+  );
+
+  Finder tab(String label) => find.descendant(
+    of: find.byType(KansoBottomBar),
+    matching: find.text(label),
   );
 
   Future<TestApp> openDemoSettings(WidgetTester tester) async {
@@ -181,6 +188,52 @@ void main() {
       find.textContaining('If you lose or reset this phone'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('real mode: Try the demo opens a fresh demo; Exit demo '
+      'returns to the real dashboard; real data untouched', (tester) async {
+    final app = TestApp(
+      flags: MemoryFlagsStore(activeMode: 'real', realSetupDone: true),
+    );
+    await app.pump(tester);
+    final real = app.databases[AppMode.real]!;
+    await tester.runAsync(() async {
+      await SettingsRepository(real).set(SettingKeys.userName, 'SJR');
+      await SettingsRepository(real).setInt(SettingKeys.monthStartDay, 1);
+      await PeriodsRepository(real).add(
+        BudgetPeriod(
+          id: 'p',
+          range: periodContaining(TestApp.realNow, 1),
+          baseBudget: const Money.lira(28000),
+          newMonthCardShown: true,
+        ),
+      );
+    });
+    await TestApp.settle(tester);
+    await TestApp.tap(tester, find.text('More'));
+    await TestApp.tap(tester, find.text('Settings'));
+    expect(inSettings('Exit demo'), findsNothing);
+    await TestApp.tap(tester, inSettings('Try the demo'));
+
+    expect(app.flags.activeMode, 'demo');
+    expect(find.textContaining('Salaheddine'), findsOneWidget);
+    await tester.runAsync(() async {
+      final demo = app.databases[AppMode.demo]!;
+      expect((await TransactionsRepository(demo).getAll()).length, 218);
+    });
+
+    await TestApp.tap(tester, tab('More'));
+    await TestApp.tap(tester, find.text('Settings'));
+    expect(inSettings('Try the demo'), findsNothing);
+    await TestApp.tap(tester, inSettings('Exit demo'));
+    await TestApp.tap(tester, find.text('Exit demo').last);
+
+    expect(app.flags.activeMode, 'real');
+    expect(find.textContaining('SJR'), findsOneWidget);
+    expect(find.text('₺28.000,00'), findsOneWidget);
+    await tester.runAsync(() async {
+      expect(await TransactionsRepository(real).getAll(), isEmpty);
+    });
   });
 
   testWidgets('Export my data writes every transaction to a CSV file', (

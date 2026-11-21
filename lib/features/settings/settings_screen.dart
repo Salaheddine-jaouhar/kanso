@@ -27,7 +27,9 @@ import 'widgets/settings_parts.dart';
 ///
 /// Not on the board, placed as Salaheddine chose (M9-SETTINGS, 20 Nov
 /// 2026): "Your name" first in GENERAL; "Exit demo" in its own card at
-/// the bottom (demo only). Reminders opens a small sheet; "Your data stays
+/// the bottom (demo only). In real mode the same card holds "Try the
+/// demo" (Salaheddine, 21 Nov 2026: a way back into the demo after
+/// setup; Welcome is no longer shown then). Reminders opens a small sheet; "Your data stays
 /// on this device" opens Privacy; "Export my data" writes every
 /// transaction to a CSV file (M9-EXPORT).
 class SettingsScreen extends ConsumerWidget {
@@ -147,19 +149,20 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          if (demo) ...[
-            const SizedBox(height: KansoSpacing.sectionGap),
-            SettingsCard(
-              children: [
+          const SizedBox(height: KansoSpacing.sectionGap),
+          SettingsCard(
+            children: [
+              if (demo)
                 SettingsRow(
                   first: true,
                   icon: KansoIcons.back,
                   title: l10n.exitDemo,
                   onTap: () => _confirmExit(context, ref),
-                ),
-              ],
-            ),
-          ],
+                )
+              else
+                const _TryDemoRow(),
+            ],
+          ),
         ],
       ),
     );
@@ -195,4 +198,33 @@ class SettingsScreen extends ConsumerWidget {
     final next = await ref.read(onboardingActionsProvider).exitDemo();
     if (context.mounted) context.go(next);
   }
+}
+
+/// Real mode: "Try the demo" opens a fresh demo, exactly like Welcome's
+/// button. The demo has its own database, so the user's data is not
+/// touched; "Exit demo" brings them back to their own dashboard.
+class _TryDemoRow extends ConsumerStatefulWidget {
+  const _TryDemoRow();
+
+  @override
+  ConsumerState<_TryDemoRow> createState() => _TryDemoRowState();
+}
+
+class _TryDemoRowState extends ConsumerState<_TryDemoRow> {
+  /// Loading the demo takes a moment; a second tap must not load it twice.
+  bool _busy = false;
+
+  Future<void> _open() async {
+    setState(() => _busy = true);
+    final next = await ref.read(onboardingActionsProvider).tryDemo();
+    if (mounted) context.go(next);
+  }
+
+  @override
+  Widget build(BuildContext context) => SettingsRow(
+    first: true,
+    icon: KansoIcons.eye,
+    title: AppLocalizations.of(context).welcomeTryDemo,
+    onTap: _busy ? null : _open,
+  );
 }
