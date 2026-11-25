@@ -18,6 +18,7 @@ import '../../core/widgets/pressable.dart';
 import '../../core/widgets/toggle_row.dart';
 import '../../domain/models/category.dart';
 import '../dashboard/dashboard_providers.dart';
+import '../../core/icons/icon_library.dart';
 
 /// What "Apply" chose: the category, and whether to remember it for this
 /// item name (DATA_MODEL §2.7).
@@ -113,7 +114,7 @@ class _ChooseCategorySheetState extends ConsumerState<_ChooseCategorySheet> {
       for (final cat in categories)
         tile(
           icon: CategoryIcon(
-            icon: KansoIcons.byName[cat.icon] ?? KansoIcons.otherDots,
+            icon: iconNamed(cat.icon) ?? KansoIcons.otherDots,
             color: KansoPalette.byKey(cat.colorKey),
             size: KansoScanSizes.categoryCircle,
             selected: cat.id == _selected,

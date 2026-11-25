@@ -13,6 +13,7 @@ import '../../../core/widgets/kanso_notes.dart';
 import '../../../core/widgets/list_row.dart';
 import '../../../core/widgets/progress_bar.dart';
 import '../../../domain/budget/budget_engine.dart';
+import '../../../core/icons/icon_library.dart';
 
 /// One category with a limit: icon, name (+ Near limit), "₺2.900 /
 /// ₺4.500" and a bar [DESIGN: Main, Budget]. Used on the dashboard and
@@ -43,7 +44,7 @@ class LimitRow extends StatelessWidget {
           ? KansoBadge(text: l10n.badgeNearLimit)
           : null,
       leading: CategoryIcon(
-        icon: KansoIcons.byName[row.category.icon] ?? KansoIcons.otherDots,
+        icon: iconNamed(row.category.icon) ?? KansoIcons.otherDots,
         color: colour,
         size: icon,
       ),

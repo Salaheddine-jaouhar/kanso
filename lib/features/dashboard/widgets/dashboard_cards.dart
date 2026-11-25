@@ -22,6 +22,7 @@ import '../../recurring/mark_paid_sheet.dart';
 import '../../shared/recurring_icon.dart';
 import '../../shared/transaction_row.dart';
 import '../dashboard_providers.dart';
+import '../../../core/icons/icon_library.dart';
 
 /// Card title row: Fraunces 21 title + optional link, optional sub line.
 class DashboardCard extends StatelessWidget {
@@ -163,7 +164,7 @@ class BudgetByCategoryCard extends StatelessWidget {
               title: category.name,
               showDivider: i > 0,
               leading: CategoryIcon(
-                icon: KansoIcons.byName[category.icon] ?? KansoIcons.otherDots,
+                icon: iconNamed(category.icon) ?? KansoIcons.otherDots,
                 color: KansoPalette.byKey(category.colorKey),
                 size: _icon,
               ),

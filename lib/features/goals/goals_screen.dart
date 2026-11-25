@@ -24,6 +24,7 @@ import '../../core/widgets/progress_bar.dart';
 import '../../core/widgets/round_icon_button.dart';
 import '../../domain/budget/budget_engine.dart';
 import '../dashboard/dashboard_providers.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S54 Savings goals and S55 empty [DESIGN: Goals, EmptyGoals].
 class GoalsScreen extends ConsumerWidget {
@@ -75,7 +76,7 @@ class GoalsScreen extends ConsumerWidget {
                   ])
                     KansoChip(
                       label: name,
-                      icon: KansoIcons.byName[icon],
+                      icon: iconNamed(icon),
                       selected: false,
                       onTap: () => context.push(newGoal(name, icon)),
                     ),
@@ -191,7 +192,7 @@ class _GoalCard extends StatelessWidget {
             Row(
               children: [
                 CategoryIcon(
-                  icon: KansoIcons.byName[g.icon] ?? KansoIcons.target,
+                  icon: iconNamed(g.icon) ?? KansoIcons.target,
                   style: CategoryIconStyle.neutral,
                   size: iconSize,
                 ),

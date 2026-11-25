@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kanso/app/app_mode.dart';
 import 'package:kanso/app/kanso_app.dart';
@@ -14,6 +15,8 @@ import 'package:kanso/features/scan/scan_services.dart';
 
 import 'pump_kanso.dart';
 import 'test_database.dart';
+
+import 'package:kanso/core/icons/icon_library.dart';
 
 /// The whole app, as on the phone, but with in-memory databases (one per
 /// mode), in-memory app flags and fixed clocks.
@@ -45,6 +48,8 @@ class TestApp {
   static final DateTime realNow = DateTime(2026, 11, 19, 10);
 
   Future<void> pump(WidgetTester tester) async {
+    // As in main.dart: the wallet icon library is read before the app.
+    await tester.runAsync(() => IconLibrary.load(rootBundle));
     tester.view.physicalSize = phoneSize * tester.view.devicePixelRatio;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(() async {

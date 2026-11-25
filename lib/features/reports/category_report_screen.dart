@@ -19,6 +19,7 @@ import '../../domain/models/category.dart';
 import 'reports_providers.dart';
 import 'widgets/chart_labels.dart';
 import 'widgets/report_parts.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S68 Category report [DESIGN: CategoryReport / …Dark]: spent this month
 /// vs the limit, the last 6 months with a dashed limit line, and "Inside
@@ -87,7 +88,7 @@ class _CategoryReportScreenState extends ConsumerState<CategoryReportScreen> {
             child: Row(
               children: [
                 CategoryIcon(
-                  icon: KansoIcons.byName[cat.icon] ?? KansoIcons.otherDots,
+                  icon: iconNamed(cat.icon) ?? KansoIcons.otherDots,
                   color: color,
                   style: CategoryIconStyle.filled,
                   size: KansoChartSizes.summaryIcon,

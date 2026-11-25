@@ -30,6 +30,7 @@ import '../../domain/models/category.dart';
 import '../../domain/models/transaction.dart';
 import '../dashboard/dashboard_providers.dart';
 import '../scan/scan_services.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S31 Transaction detail and S32 Delete [DESIGN: TransactionDetail,
 /// DeleteTransaction].
@@ -406,7 +407,7 @@ class _Describe {
       );
     }
     return CategoryIcon(
-      icon: KansoIcons.byName[c.icon] ?? KansoIcons.otherDots,
+      icon: iconNamed(c.icon) ?? KansoIcons.otherDots,
       color: KansoPalette.byKey(c.colorKey),
       size: size,
     );

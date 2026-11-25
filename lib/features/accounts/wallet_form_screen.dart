@@ -19,6 +19,7 @@ import '../../core/widgets/amount_input.dart';
 import '../../core/widgets/confirm_sheet.dart';
 import '../../core/widgets/glass_card.dart';
 import '../../core/widgets/icon_choice_row.dart';
+import '../../core/widgets/icon_search_sheet.dart';
 import '../../core/widgets/kanso_bottom_sheet.dart';
 import '../../core/widgets/kanso_buttons.dart';
 import '../../core/widgets/kanso_fields.dart';
@@ -248,6 +249,14 @@ class _WalletFormScreenState extends ConsumerState<WalletFormScreen> {
             icons: icons,
             selected: _icon,
             onSelected: (k) => setState(() => _icon = k),
+            moreLabel: l10n.iconMore,
+            onMore: () async {
+              final key = await showIconSearchSheet(
+                context: context,
+                selected: _icon,
+              );
+              if (key != null && mounted) setState(() => _icon = key);
+            },
           ),
           const SizedBox(height: KansoSpacing.l),
           if (_isEdit)

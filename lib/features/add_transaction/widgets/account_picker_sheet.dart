@@ -14,6 +14,7 @@ import '../../../core/widgets/kanso_notes.dart';
 import '../../../core/widgets/selectable_row.dart';
 import '../../../domain/budget/budget_engine.dart';
 import '../../../domain/models/account.dart';
+import '../../../core/icons/icon_library.dart';
 
 /// Which sections the picker lists (FINANCIAL_LOGIC §7.1–7.3).
 enum AccountPickerKind {
@@ -50,8 +51,7 @@ String accountDetail(AppLocalizations l10n, Account a, BudgetEngine engine) =>
       _ => MoneyFormat.whole(engine.balanceOf(a.id)),
     };
 
-KansoIconData accountIcon(Account a) =>
-    KansoIcons.byName[a.icon] ?? KansoIcons.bank;
+KansoIconData accountIcon(Account a) => iconNamed(a.icon) ?? KansoIcons.bank;
 
 /// S17 / S18 Choose account. Returns the chosen account id.
 Future<String?> showAccountPicker({

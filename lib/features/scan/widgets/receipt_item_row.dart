@@ -14,6 +14,7 @@ import '../../../domain/models/category.dart';
 import '../../../domain/models/transaction.dart';
 import '../../../domain/receipts/receipt_draft.dart';
 import 'confidence_chip.dart';
+import '../../../core/icons/icon_library.dart';
 
 /// One line on Review receipt [DESIGN: Receipt]: icon, name, category +
 /// confidence chip, price. A line without a category is highlighted and
@@ -116,7 +117,7 @@ class ReceiptItemRow extends StatelessWidget {
                 size: KansoScanSizes.itemIcon,
               )
             : CategoryIcon(
-                icon: KansoIcons.byName[cat.icon] ?? KansoIcons.otherDots,
+                icon: iconNamed(cat.icon) ?? KansoIcons.otherDots,
                 color: KansoPalette.byKey(cat.colorKey),
                 size: KansoScanSizes.itemIcon,
               ),

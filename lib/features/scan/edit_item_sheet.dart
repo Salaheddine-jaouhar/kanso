@@ -19,6 +19,7 @@ import '../../core/widgets/kanso_fields.dart';
 import '../../core/widgets/pressable.dart';
 import '../dashboard/dashboard_providers.dart';
 import 'choose_category_sheet.dart';
+import '../../core/icons/icon_library.dart';
 
 /// What the Edit item sheet decided. [delete] = "Delete item".
 typedef ItemEdit = ({
@@ -129,7 +130,7 @@ class _EditItemSheetState extends ConsumerState<_EditItemSheet> {
           children: [
             if (cat != null) ...[
               CategoryIcon(
-                icon: KansoIcons.byName[cat.icon] ?? KansoIcons.otherDots,
+                icon: iconNamed(cat.icon) ?? KansoIcons.otherDots,
                 color: KansoPalette.byKey(cat.colorKey),
                 size: KansoSizes.icon + KansoSpacing.sm,
               ),

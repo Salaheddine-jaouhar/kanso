@@ -904,6 +904,22 @@
   "screenEditWallet": "Edit Wallet",
   "fieldWalletBudget": "Wallet budget",
   "fieldIcon": "Icon",
+  "iconMore": "More icons",
+  "@iconMore": {
+    "description": "[DERIVED] a11y label of the search button in the wallet icon row (feedback 25 Nov 2026)."
+  },
+  "iconSearchTitle": "Choose an icon",
+  "@iconSearchTitle": {
+    "description": "[DERIVED] title of the icon library sheet."
+  },
+  "iconSearchPlaceholder": "Search icons",
+  "@iconSearchPlaceholder": {
+    "description": "[DERIVED] search box of the icon library sheet."
+  },
+  "iconSearchEmpty": "No icons found",
+  "@iconSearchEmpty": {
+    "description": "[DERIVED] icon search without results."
+  },
   "takeBudgetFrom": "Take the budget from",
   "buttonCreateWallet": "Create Wallet",
   "cantEditHere": "Can't be edited here",

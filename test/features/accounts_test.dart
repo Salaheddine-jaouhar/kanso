@@ -3,7 +3,9 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kanso/app/app_mode.dart';
 import 'package:kanso/core/widgets/kanso_bottom_bar.dart';
+import 'package:kanso/data/repositories/accounts_repository.dart';
 import 'package:kanso/features/accounts/accounts_screen.dart';
 import 'package:kanso/features/dashboard/dashboard_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -104,5 +106,28 @@ void main() {
     await TestApp.settle(tester, rounds: 3);
     await TestApp.tap(tester, find.text('Save changes'));
     expect(find.text('₺2.000,00', findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('wallet icon: search the library in Turkish, pick, saved and '
+      'shown (feedback 25 Nov 2026)', (tester) async {
+    final app = TestApp();
+    await app.pump(tester);
+    await TestApp.tap(tester, find.text('Try the demo'));
+    await go(tester, '/wallets/new');
+    await tester.enterText(find.byType(TextField).first, 'Bike fund');
+    await tester.enterText(find.byType(TextField).at(1), '500');
+    await TestApp.tap(tester, find.bySemanticsLabel('More icons'));
+    expect(find.text('Choose an icon'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'bisiklet');
+    await TestApp.settle(tester, rounds: 3);
+    await TestApp.tap(tester, find.bySemanticsLabel('bike').first);
+    // Back on the form: the chosen icon took the last place of the row.
+    expect(find.text('Choose an icon'), findsNothing);
+    expect(find.bySemanticsLabel('lucide:bike'), findsOneWidget);
+    await TestApp.tap(tester, find.text('Create Wallet'));
+    final saved = await tester.runAsync(
+      () => AccountsRepository(app.databases[AppMode.demo]!).getAll(),
+    );
+    expect(saved!.firstWhere((a) => a.name == 'Bike fund').icon, 'lucide:bike');
   });
 }

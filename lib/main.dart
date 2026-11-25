@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app_mode.dart';
 import 'app/kanso_app.dart';
 import 'core/frame_stats.dart';
+import 'core/icons/icon_library.dart';
 import 'core/temp_cleanup.dart';
 
 /// Where the app starts.
@@ -18,6 +21,13 @@ import 'core/temp_cleanup.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final flags = await SharedPrefsFlagsStore.load();
+  // The wallet icon library (Lucide, ISC): stored icons draw at once.
+  await IconLibrary.load(rootBundle);
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const [
+      'Lucide icons',
+    ], await rootBundle.loadString(IconLibrary.licenseAsset));
+  });
   FrameStats.start();
   // In the background: the first screen does not wait for it.
   unawaited(cleanOldCameraPhotos());

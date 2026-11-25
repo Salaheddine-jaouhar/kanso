@@ -1140,6 +1140,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fieldIcon => 'Simge';
 
   @override
+  String get iconMore => 'Daha fazla simge';
+
+  @override
+  String get iconSearchTitle => 'Simge seç';
+
+  @override
+  String get iconSearchPlaceholder => 'Simge ara';
+
+  @override
+  String get iconSearchEmpty => 'Simge bulunamadı';
+
+  @override
   String get takeBudgetFrom => 'Bütçeyi şuradan al';
 
   @override

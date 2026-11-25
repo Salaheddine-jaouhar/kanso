@@ -31,6 +31,7 @@ import '../../domain/models/recurring.dart';
 import '../dashboard/dashboard_providers.dart';
 import 'mark_paid_sheet.dart';
 import 'recurring_actions.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S51 New recurring and S52 Edit recurring [DESIGN: NewRecurring].
 /// Weekly asks for a weekday, Yearly for a month and day [DERIVED].
@@ -227,7 +228,7 @@ class _RecurringFormState extends ConsumerState<RecurringFormScreen> {
           m.id,
           m.name,
           CategoryIcon(
-            icon: KansoIcons.byName[m.icon] ?? KansoIcons.otherDots,
+            icon: iconNamed(m.icon) ?? KansoIcons.otherDots,
             color: KansoPalette.byKey(m.colorKey),
           ),
         ),

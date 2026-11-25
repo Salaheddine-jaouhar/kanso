@@ -18,6 +18,7 @@ import '../../../data/data_providers.dart';
 import '../../../domain/models/account.dart';
 import '../setup_controller.dart';
 import '../widgets/setup_layout.dart';
+import '../../../core/icons/icon_library.dart';
 
 // derived, not designed (DEC-9)
 
@@ -110,7 +111,7 @@ class _SetupBalancesScreenState extends ConsumerState<SetupBalancesScreen> {
                 if (accounts[id] case final account?)
                   ListRow(
                     leading: CategoryIcon(
-                      icon: KansoIcons.byName[account.icon] ?? KansoIcons.bank,
+                      icon: iconNamed(account.icon) ?? KansoIcons.bank,
                       style: CategoryIconStyle.neutral,
                     ),
                     title: account.name,

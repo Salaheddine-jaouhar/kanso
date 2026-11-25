@@ -1969,6 +1969,30 @@ abstract class AppLocalizations {
   /// **'Icon'**
   String get fieldIcon;
 
+  /// [DERIVED] a11y label of the search button in the wallet icon row (feedback 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'More icons'**
+  String get iconMore;
+
+  /// [DERIVED] title of the icon library sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an icon'**
+  String get iconSearchTitle;
+
+  /// [DERIVED] search box of the icon library sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Search icons'**
+  String get iconSearchPlaceholder;
+
+  /// [DERIVED] icon search without results.
+  ///
+  /// In en, this message translates to:
+  /// **'No icons found'**
+  String get iconSearchEmpty;
+
   /// No description provided for @takeBudgetFrom.
   ///
   /// In en, this message translates to:

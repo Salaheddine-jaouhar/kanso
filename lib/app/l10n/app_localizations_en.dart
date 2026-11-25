@@ -1183,6 +1183,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldIcon => 'Icon';
 
   @override
+  String get iconMore => 'More icons';
+
+  @override
+  String get iconSearchTitle => 'Choose an icon';
+
+  @override
+  String get iconSearchPlaceholder => 'Search icons';
+
+  @override
+  String get iconSearchEmpty => 'No icons found';
+
+  @override
   String get takeBudgetFrom => 'Take the budget from';
 
   @override

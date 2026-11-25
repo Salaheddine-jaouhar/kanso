@@ -23,6 +23,7 @@ import '../../core/widgets/round_icon_button.dart';
 import '../../domain/models/account.dart';
 import '../dashboard/dashboard_providers.dart';
 import '../dashboard/widgets/dashboard_cards.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S41 Accounts & wallets [DESIGN: Accounts / AccountsDark].
 class AccountsScreen extends ConsumerWidget {
@@ -124,7 +125,7 @@ class AccountsScreen extends ConsumerWidget {
                 ListRow(
                   showDivider: i > 0,
                   leading: CategoryIcon(
-                    icon: KansoIcons.byName[a.icon] ?? KansoIcons.bank,
+                    icon: iconNamed(a.icon) ?? KansoIcons.bank,
                     style: CategoryIconStyle.neutral,
                   ),
                   title: a.name,
@@ -157,7 +158,7 @@ class AccountsScreen extends ConsumerWidget {
                     return ListRow(
                       showDivider: i > 0,
                       leading: CategoryIcon(
-                        icon: KansoIcons.byName[g.icon] ?? KansoIcons.target,
+                        icon: iconNamed(g.icon) ?? KansoIcons.target,
                         style: CategoryIconStyle.neutral,
                       ),
                       title: g.name,
@@ -204,7 +205,7 @@ class AccountsScreen extends ConsumerWidget {
                   return ListRow(
                     showDivider: i > 0,
                     leading: CategoryIcon(
-                      icon: KansoIcons.byName[w.icon] ?? KansoIcons.robotWallet,
+                      icon: iconNamed(w.icon) ?? KansoIcons.robotWallet,
                       style: CategoryIconStyle.neutral,
                     ),
                     title: w.name,

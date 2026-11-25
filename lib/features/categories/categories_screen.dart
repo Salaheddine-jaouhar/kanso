@@ -24,6 +24,7 @@ import '../../data/data_providers.dart';
 import '../../data/db/database_provider.dart';
 import '../../data/repositories/categories_repository.dart';
 import '../../domain/models/category.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S47 Categories [DESIGN: Categories / CategoriesDark]: Expense / Income,
 /// rows with filled colour icons, expandable subcategories, drag to
@@ -198,9 +199,7 @@ class _CategoryCard extends StatelessWidget {
                   child: Row(
                     children: [
                       CategoryIcon(
-                        icon:
-                            KansoIcons.byName[category.icon] ??
-                            KansoIcons.otherDots,
+                        icon: iconNamed(category.icon) ?? KansoIcons.otherDots,
                         color: colour,
                         style: CategoryIconStyle.filled,
                       ),

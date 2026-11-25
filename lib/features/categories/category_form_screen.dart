@@ -30,6 +30,7 @@ import '../../data/data_providers.dart';
 import '../../data/db/database_provider.dart';
 import '../../data/repositories/categories_repository.dart';
 import '../../domain/models/category.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S48 Edit category and S49 New category [DESIGN: EditCategory,
 /// NewCategory]. A subcategory takes its parent's colour (DESIGN_SYSTEM
@@ -207,7 +208,7 @@ class _CategoryFormState extends ConsumerState<CategoryFormScreen> {
                 padding: const EdgeInsets.only(top: KansoSpacing.xs),
                 child: SelectableRow(
                   leading: CategoryIcon(
-                    icon: KansoIcons.byName[m.icon] ?? KansoIcons.otherDots,
+                    icon: iconNamed(m.icon) ?? KansoIcons.otherDots,
                     color: KansoPalette.byKey(m.colorKey),
                   ),
                   title: m.name,
@@ -255,7 +256,7 @@ class _CategoryFormState extends ConsumerState<CategoryFormScreen> {
         children: [
           Center(
             child: CategoryIcon(
-              icon: KansoIcons.byName[iconKey ?? ''] ?? KansoIcons.otherDots,
+              icon: iconNamed(iconKey ?? '') ?? KansoIcons.otherDots,
               color: colour,
               style: colour == null
                   ? CategoryIconStyle.neutral
@@ -327,7 +328,7 @@ class _CategoryFormState extends ConsumerState<CategoryFormScreen> {
                       label: key,
                       onTap: () => setState(() => _icon = key),
                       child: KansoIcon(
-                        KansoIcons.byName[key] ?? KansoIcons.otherDots,
+                        iconNamed(key) ?? KansoIcons.otherDots,
                         color: key == _icon ? c.onPrimary : c.iconNeutralFg,
                         size: KansoSizes.iconSmall,
                       ),

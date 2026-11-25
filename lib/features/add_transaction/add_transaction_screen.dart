@@ -38,6 +38,7 @@ import '../../domain/models/category.dart';
 import '../dashboard/dashboard_providers.dart';
 import 'add_form.dart';
 import 'widgets/account_picker_sheet.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S11–S16 Add transaction (Expense, Income, Transfer and its variants)
 /// and S33 Edit transaction [DESIGN: AddTransaction, AddIncome, Transfer,
@@ -259,7 +260,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         items: [
           for (final c in tiles)
             CategoryGridItem(
-              icon: KansoIcons.byName[c.icon] ?? KansoIcons.otherDots,
+              icon: iconNamed(c.icon) ?? KansoIcons.otherDots,
               label: c.name,
               color: KansoPalette.byKey(c.colorKey),
             ),
@@ -344,7 +345,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
               items: [
                 for (final c in categories)
                   CategoryGridItem(
-                    icon: KansoIcons.byName[c.icon] ?? KansoIcons.otherDots,
+                    icon: iconNamed(c.icon) ?? KansoIcons.otherDots,
                     label: c.name,
                     color: KansoPalette.byKey(c.colorKey),
                   ),

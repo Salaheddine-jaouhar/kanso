@@ -16,6 +16,7 @@ import '../../domain/budget/budget_data.dart';
 import '../../domain/models/account.dart';
 import '../../domain/models/category.dart';
 import '../../domain/models/transaction.dart';
+import '../../core/icons/icon_library.dart';
 
 /// How a transaction reads in a list (Dashboard Recent, Activity):
 /// title, sub line, icon and a signed amount [DESIGN: Main, Activity].
@@ -77,7 +78,7 @@ class TransactionRow extends StatelessWidget {
         _neutral(
           category == null
               ? KansoIcons.incomeArrow
-              : KansoIcons.byName[category.icon] ?? KansoIcons.incomeArrow,
+              : iconNamed(category.icon) ?? KansoIcons.incomeArrow,
         ),
       ),
       TxnKind.openingBalance => (
@@ -197,7 +198,7 @@ class TransactionRow extends StatelessWidget {
   Widget _categoryIcon(Category? c) => c == null
       ? _neutral(KansoIcons.expenseArrow)
       : CategoryIcon(
-          icon: KansoIcons.byName[c.icon] ?? KansoIcons.otherDots,
+          icon: iconNamed(c.icon) ?? KansoIcons.otherDots,
           color: KansoPalette.byKey(c.colorKey),
         );
 

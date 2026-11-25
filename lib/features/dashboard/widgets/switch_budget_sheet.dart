@@ -11,6 +11,7 @@ import '../../../core/widgets/category_icon.dart';
 import '../../../core/widgets/kanso_bottom_sheet.dart';
 import '../../../core/widgets/selectable_row.dart';
 import '../dashboard_providers.dart';
+import '../../../core/icons/icon_library.dart';
 
 /// S09 Switch budget [DESIGN: SwitchBudget]: Main budget, every wallet,
 /// and "+ New wallet". Choosing a wallet switches the dashboard to that
@@ -60,7 +61,7 @@ class _SwitchBudgetSheet extends ConsumerWidget {
             final figures = view.engine.wallet(w.id);
             return SelectableRow(
               leading: CategoryIcon(
-                icon: KansoIcons.byName[w.icon] ?? KansoIcons.robotWallet,
+                icon: iconNamed(w.icon) ?? KansoIcons.robotWallet,
                 style: CategoryIconStyle.neutral,
               ),
               title: w.name,

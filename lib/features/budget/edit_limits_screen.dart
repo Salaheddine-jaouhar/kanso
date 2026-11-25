@@ -26,6 +26,7 @@ import '../../data/db/database_provider.dart';
 import '../../data/repositories/categories_repository.dart';
 import '../../domain/models/category.dart';
 import '../dashboard/dashboard_providers.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S39 Edit category limits: one field per main expense category (empty =
 /// "No limit"); "Not assigned" updates live; over-assigning is allowed but
@@ -160,7 +161,7 @@ class _EditLimitsScreenState extends ConsumerState<EditLimitsScreen> {
                   ListRow(
                     showDivider: i > 0,
                     leading: CategoryIcon(
-                      icon: KansoIcons.byName[cat.icon] ?? KansoIcons.otherDots,
+                      icon: iconNamed(cat.icon) ?? KansoIcons.otherDots,
                       color: KansoPalette.byKey(cat.colorKey),
                       size: 40,
                     ),

@@ -24,6 +24,7 @@ import '../dashboard/dashboard_providers.dart';
 import '../dashboard/widgets/dashboard_cards.dart';
 import 'debt_view.dart';
 import 'pay_debt_sheet.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S63 Debt detail [DESIGN: DebtDetail].
 class DebtDetailScreen extends ConsumerWidget {
@@ -82,7 +83,7 @@ class DebtDetailScreen extends ConsumerWidget {
             child: Column(
               children: [
                 CategoryIcon(
-                  icon: KansoIcons.byName[debt.icon] ?? KansoIcons.person,
+                  icon: iconNamed(debt.icon) ?? KansoIcons.person,
                   style: CategoryIconStyle.neutral,
                   size: _icon,
                 ),

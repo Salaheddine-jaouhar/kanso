@@ -27,6 +27,7 @@ import 'export_sheet.dart';
 import 'reports_providers.dart';
 import 'widgets/chart_labels.dart';
 import 'widgets/report_parts.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S67 Reports [DESIGN: Reports / ReportsDark]: month switcher, three
 /// tiles, Cash flow (6 months), where income came from, where it went,
@@ -227,7 +228,7 @@ class _IncomeCard extends StatelessWidget {
           () {
             final cat = view.data.categoriesById[e.key];
             return (
-              KansoIcons.byName[cat?.icon] ?? KansoIcons.banknote,
+              iconNamed(cat?.icon) ?? KansoIcons.banknote,
               cat == null
                   ? KansoPalette.uncategorized
                   : KansoPalette.byKey(cat.colorKey),

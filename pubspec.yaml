@@ -74,6 +74,10 @@ flutter:
     # Demo data loaded by "Try the demo" (DATA_MODEL.md §4). Copied from
     # docs/demo/ — regenerate it there with generate_demo.py, never edit it here.
     - assets/demo/demo_dataset.json
+    # Wallet icon library: Lucide line icons (ISC), one path per icon,
+    # built by tool/generate_icon_library.py. Its licence ships with it.
+    - assets/icons/lucide.json
+    - assets/icons/LUCIDE_LICENSE
 
   # Fonts are bundled so the app works offline (CLAUDE.md §8).
   # Fraunces and Inter are "variable" fonts: one file contains every weight.

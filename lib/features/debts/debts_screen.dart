@@ -30,6 +30,7 @@ import '../../domain/models/debt.dart';
 import '../../domain/models/transaction.dart';
 import '../dashboard/dashboard_providers.dart';
 import 'debt_view.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S59–S62 Debts: I owe / Owed to me, with empty states
 /// [DESIGN: Debts, DebtsOwed, EmptyDebts].
@@ -279,7 +280,7 @@ class _DebtCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CategoryIcon(
-                  icon: KansoIcons.byName[d.icon] ?? KansoIcons.person,
+                  icon: iconNamed(d.icon) ?? KansoIcons.person,
                   style: CategoryIconStyle.neutral,
                   size: _icon,
                 ),

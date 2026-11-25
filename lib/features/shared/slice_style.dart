@@ -4,6 +4,7 @@ import '../../core/icons/kanso_icon.dart';
 import '../../core/icons/kanso_icon_data.dart';
 import '../../domain/budget/budget_data.dart';
 import '../../domain/budget/slices.dart';
+import '../../core/icons/icon_library.dart';
 
 /// How a slice of "used" looks in the donut and its list: name, icon and
 /// colour (FINANCIAL_LOGIC §10, DESIGN_SYSTEM §2.4–2.5, DEC-3).
@@ -52,7 +53,7 @@ class SliceStyle {
           }
           return SliceStyle(
             c.name,
-            KansoIcons.byName[c.icon] ?? KansoIcons.otherDots,
+            iconNamed(c.icon) ?? KansoIcons.otherDots,
             KansoPalette.byKey(c.colorKey),
           );
         }(),
