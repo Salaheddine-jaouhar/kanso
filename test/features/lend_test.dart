@@ -172,4 +172,90 @@ void main() {
     expect(edited.debtId, lend.debtId);
     expect(edited.amount, const Money.lira(1600));
   });
+
+  // Feedback 25 Nov 2026: payments of a debt are deleted, never edited
+  // (Edit could change their type), and deleting one puts back what is
+  // owed and its budget effect.
+
+  Future<void> openPage(WidgetTester tester, String location) async {
+    unawaited(
+      GoRouter.of(tester.element(find.byType(Navigator).last)).push(location),
+    );
+    await TestApp.settle(tester);
+  }
+
+  Future<Txn> newest(TestApp app, WidgetTester tester, TxnKind kind) async {
+    final (e, _) = await state(app, tester);
+    return e.data.transactions
+        .where((t) => t.kind == kind)
+        .reduce((a, b) => a.date.isAfter(b.date) ? a : b);
+  }
+
+  testWidgets('Money back: no Edit, only Delete; deleting it gives back '
+      'Owed to me and the budget (Ahmet paid off → open again)', (
+    tester,
+  ) async {
+    final app = await openDemo(tester);
+    await go(tester, '/debts/d3');
+    await TestApp.tap(tester, find.text('Record payment'));
+    await tester.enterText(find.byType(TextField).last, '1500');
+    await TestApp.settle(tester, rounds: 3);
+    await TestApp.tap(tester, find.text('Confirm payment'));
+    var (e, f) = await state(app, tester);
+    expect(f.budget, const Money.lira(29500));
+    expect(e.debtSums.owedToYou, const Money.lira(600));
+    expect(e.data.debts.singleWhere((d) => d.id == 'd3').closedAt, isNotNull);
+
+    final back = await newest(app, tester, TxnKind.debtReceive);
+    await openPage(tester, '/transaction/${back.id}');
+    expect(find.textContaining('Money back'), findsWidgets);
+    expect(find.text('Edit'), findsNothing);
+    await TestApp.tap(tester, find.text('Delete'));
+    await TestApp.tap(tester, find.text('Delete transaction'));
+
+    (e, f) = await state(app, tester);
+    expect(f.budget, const Money.lira(28000));
+    expect(f.remaining, const Money.lira(6800));
+    expect(e.debtSums.owedToYou, const Money.lira(2100));
+    final ahmet = e.data.debts.singleWhere((d) => d.id == 'd3');
+    expect(ahmet.closedAt, isNull);
+    expect(e.debt(ahmet).remaining, const Money.lira(1500));
+  });
+
+  testWidgets('Pay back: no Edit; deleting it gives back the debt and the '
+      'spending (T13 undone)', (tester) async {
+    final app = await openDemo(tester);
+    await go(tester, '/debts/d2');
+    await TestApp.tap(tester, find.text('Record payment'));
+    await tester.enterText(find.byType(TextField).last, '1000');
+    await TestApp.settle(tester, rounds: 3);
+    await TestApp.tap(tester, find.text('Confirm payment'));
+    var (e, f) = await state(app, tester);
+    expect(f.remaining, const Money.lira(5800));
+
+    final paid = await newest(app, tester, TxnKind.debtPay);
+    await openPage(tester, '/transaction/${paid.id}');
+    expect(find.text('Edit'), findsNothing);
+    await TestApp.tap(tester, find.text('Delete'));
+    await TestApp.tap(tester, find.text('Delete transaction'));
+
+    (e, f) = await state(app, tester);
+    expect(f.remaining, const Money.lira(6800));
+    final brother = e.data.debts.singleWhere((d) => d.id == 'd2');
+    expect(e.debt(brother).remaining, const Money.lira(3000));
+  });
+
+  testWidgets("editing never changes a transaction's type, even when the "
+      'edit page is opened directly', (tester) async {
+    final app = await openDemo(tester);
+    // Yusuf's money back (October), opened on the Add page by its link.
+    await go(tester, '/add?edit=t0202');
+    await tester.enterText(find.byType(TextField).first, '450');
+    await TestApp.settle(tester, rounds: 3);
+    await TestApp.tap(tester, find.text('Save changes'));
+    final (e, _) = await state(app, tester);
+    final t = e.data.transactions.singleWhere((t) => t.id == 't0202');
+    expect(t.kind, TxnKind.debtReceive);
+    expect(t.debtId, 'd4');
+  });
 }

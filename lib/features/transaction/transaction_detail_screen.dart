@@ -31,6 +31,7 @@ import '../../domain/models/transaction.dart';
 import '../dashboard/dashboard_providers.dart';
 import '../scan/scan_services.dart';
 import '../../core/icons/icon_library.dart';
+import '../debts/debt_actions.dart';
 
 /// S31 Transaction detail and S32 Delete [DESIGN: TransactionDetail,
 /// DeleteTransaction].
@@ -115,21 +116,26 @@ class TransactionDetailScreen extends ConsumerWidget {
           ? null
           : Row(
               children: [
-                Expanded(
-                  child: PrimaryButton(
-                    label: l10n.linkEdit,
-                    icon: KansoIcons.pencil,
-                    size: KansoButtonSize.sheet,
-                    interLabel: true,
-                    // Receipts are edited on Review receipt (S33, M8).
-                    onPressed: () => context.push(
-                      t.items.isNotEmpty
-                          ? '${AppRoutes.scanReview}?edit=${t.id}'
-                          : AppRoutes.transactionEdit(t.id),
+                // Money back / Pay back: payments of a debt have no type on
+                // Add transaction and the debt page edits the debt, not its
+                // payments, so they can only be deleted (25 Nov 2026).
+                if (!_paymentOfDebt(t)) ...[
+                  Expanded(
+                    child: PrimaryButton(
+                      label: l10n.linkEdit,
+                      icon: KansoIcons.pencil,
+                      size: KansoButtonSize.sheet,
+                      interLabel: true,
+                      // Receipts are edited on Review receipt (S33, M8).
+                      onPressed: () => context.push(
+                        t.items.isNotEmpty
+                            ? '${AppRoutes.scanReview}?edit=${t.id}'
+                            : AppRoutes.transactionEdit(t.id),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: KansoSpacing.ml),
+                  const SizedBox(width: KansoSpacing.ml),
+                ],
                 Expanded(
                   child: DangerButton(
                     label: l10n.buttonDelete,
@@ -246,6 +252,11 @@ class TransactionDetailScreen extends ConsumerWidget {
     final photo = await TransactionsRepository(ref.read(databaseProvider))
         .delete(t.id);
     await photos.remove(photo);
+    // A debt's lend or payment: what is left changes, so the debt may be
+    // open again (Owed to me / I owe follow from the amounts).
+    if (t.debtId != null) {
+      await ref.read(debtActionsProvider).refreshClosed(t.debtId!);
+    }
     if (context.mounted) context.pop();
   }
 }
@@ -439,3 +450,7 @@ class _Describe {
     }
   }
 }
+
+/// A payment of a debt: "Money back" (Owed to me) or "Pay back" (I owe).
+bool _paymentOfDebt(Txn t) =>
+    t.kind == TxnKind.debtReceive || t.kind == TxnKind.debtPay;

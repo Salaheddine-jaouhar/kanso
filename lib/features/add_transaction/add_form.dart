@@ -275,6 +275,8 @@ class AddFormController extends Notifier<AddForm> {
       if (debt != null && debt.person != t.title) {
         await debts.update(debt.copyWith(person: t.title));
       }
+      // A new amount may settle the loan or open it again.
+      if (t.debtId != null) await debts.refreshClosed(t.debtId!);
       return;
     }
     if (state.isEdit) {
@@ -399,12 +401,15 @@ final addPreviewProvider = Provider.autoDispose.family<AddPreview?, AddArgs>((
   final amount = form.amount ?? Money.zero;
   final txn = Txn(
     id: form.editId ?? const Uuid().v4(),
-    kind: switch (form.type) {
-      TransactionType.expense => TxnKind.expense,
-      TransactionType.income => TxnKind.income,
-      TransactionType.transfer => TxnKind.transfer,
-      TransactionType.lend => TxnKind.lend,
-    },
+    // Editing never changes a transaction's type (25 Nov 2026).
+    kind:
+        original?.kind ??
+        switch (form.type) {
+          TransactionType.expense => TxnKind.expense,
+          TransactionType.income => TxnKind.income,
+          TransactionType.transfer => TxnKind.transfer,
+          TransactionType.lend => TxnKind.lend,
+        },
     amount: amount,
     date: date,
     fromAccountId: income

@@ -90,6 +90,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     super.initState();
     _person = TextEditingController(text: ref.read(_formProvider).person);
   }
+
   bool _saving = false;
 
   @override
