@@ -58,6 +58,7 @@ class SettingsRow extends StatelessWidget {
     required this.onTap,
     this.value,
     this.first = false,
+    this.action = false,
   });
 
   final KansoIconData icon;
@@ -68,12 +69,16 @@ class SettingsRow extends StatelessWidget {
   /// No line above the first row of a card.
   final bool first;
 
+  /// The row does something (Exit demo, Try the demo) instead of opening a
+  /// page: no "›" on the right (feedback 25 Nov 2026).
+  final bool action;
+
   @override
   Widget build(BuildContext context) => ListRow(
     leading: CategoryIcon(icon: icon, style: CategoryIconStyle.neutral),
     title: title,
     trailing: value == null ? null : RowValue(value!, tone: RowValueTone.muted),
-    chevron: true,
+    chevron: !action,
     showDivider: !first,
     onTap: onTap,
   );

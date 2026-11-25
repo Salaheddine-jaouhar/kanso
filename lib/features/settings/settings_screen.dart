@@ -155,6 +155,7 @@ class SettingsScreen extends ConsumerWidget {
               if (demo)
                 SettingsRow(
                   first: true,
+                  action: true,
                   icon: KansoIcons.back,
                   title: l10n.exitDemo,
                   onTap: () => _confirmExit(context, ref),
@@ -226,6 +227,7 @@ class _TryDemoRowState extends ConsumerState<_TryDemoRow> {
   @override
   Widget build(BuildContext context) => SettingsRow(
     first: true,
+    action: true,
     icon: KansoIcons.eye,
     title: AppLocalizations.of(context).welcomeTryDemo,
     onTap: _busy ? null : _open,

@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kanso/app/app_mode.dart';
 import 'package:kanso/core/money/money.dart';
+import 'package:kanso/core/widgets/amount_field.dart';
 import 'package:kanso/data/repositories/transactions_repository.dart';
 import 'package:kanso/domain/models/transaction.dart';
 import 'package:kanso/features/dashboard/dashboard_screen.dart';
@@ -194,5 +195,69 @@ void main() {
     await TestApp.tap(tester, find.bySemanticsLabel('Back'));
     await TestApp.tap(tester, find.text('Discard'));
     expect(find.byType(DashboardScreen), findsOneWidget);
+  });
+
+  // Feedback 25 Nov 2026: no prompt when nothing was changed.
+  for (final type in ['expense', 'income', 'transfer']) {
+    testWidgets('$type opened and left without changes closes silently', (
+      tester,
+    ) async {
+      await openDemo(tester);
+      await go(tester, '/add?type=$type');
+      await TestApp.tap(tester, find.bySemanticsLabel('Back'));
+      expect(find.text('Discard changes?'), findsNothing);
+      expect(find.byType(DashboardScreen), findsOneWidget);
+    });
+  }
+
+  testWidgets('a change undone, or only the type switched, is no change', (
+    tester,
+  ) async {
+    await openDemo(tester);
+    await go(tester, '/add?type=expense');
+    await amount(tester, '42');
+    await amount(tester, '');
+    await TestApp.tap(tester, find.text('Income'));
+    await TestApp.tap(tester, find.text('Expense'));
+    await TestApp.tap(tester, find.bySemanticsLabel('Back'));
+    expect(find.text('Discard changes?'), findsNothing);
+    expect(find.byType(DashboardScreen), findsOneWidget);
+  });
+
+  testWidgets('the amount keyboard opens again after it was closed', (
+    tester,
+  ) async {
+    await openDemo(tester);
+    await go(tester, '/add?type=expense');
+    // Opens by itself on a new transaction.
+    expect(tester.testTextInput.isVisible, isTrue);
+    // Closed with the phone's back / hide button: the field keeps focus.
+    tester.testTextInput.hide();
+    await tester.pump();
+    expect(tester.testTextInput.isVisible, isFalse);
+    await tester.tap(find.byType(AmountField));
+    await tester.pump();
+    expect(tester.testTextInput.isVisible, isTrue);
+  });
+
+  testWidgets('a past day is saved at the time of saving; editing other '
+      'fields keeps the original moment', (tester) async {
+    final app = await openDemo(tester);
+    // Electricity, 12 Nov 19:00 in the demo.
+    final before = await tester.runAsync(
+      () => TransactionsRepository(app.databases[AppMode.demo]!).getAll(),
+    );
+    final electricity = before!.firstWhere(
+      (t) => t.date == DateTime(2026, 11, 12, 19),
+    );
+    await go(tester, '/add?edit=${electricity.id}');
+    await amount(tester, '1100');
+    await TestApp.tap(tester, find.text('Save changes'));
+    final after = await tester.runAsync(
+      () => TransactionsRepository(app.databases[AppMode.demo]!).getAll(),
+    );
+    final edited = after!.firstWhere((t) => t.id == electricity.id);
+    expect(edited.amount, const Money.lira(1100));
+    expect(edited.date, DateTime(2026, 11, 12, 19));
   });
 }

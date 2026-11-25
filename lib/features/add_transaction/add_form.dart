@@ -52,10 +52,26 @@ class AddForm {
   /// Set in edit mode (S33).
   final String? editId;
 
-  /// Something was changed (back asks "Discard changes?").
+  /// Something differs from how the screen opened (back asks "Discard
+  /// changes?"). Opening and leaving without a change closes silently,
+  /// even if a value was set back to what it was (feedback 25 Nov 2026).
   final bool dirty;
 
   bool get isEdit => editId != null;
+
+  /// Same values as [other] (dirty flag aside). The note is compared
+  /// without outer spaces: a space alone is not a change. The type alone
+  /// is not a change either: switching Expense / Income / Transfer loses
+  /// nothing the user typed.
+  bool sameValues(AddForm other) =>
+      amount == other.amount &&
+      categoryId == other.categoryId &&
+      accountId == other.accountId &&
+      fromId == other.fromId &&
+      toId == other.toId &&
+      budgetSwitch == other.budgetSwitch &&
+      date == other.date &&
+      note.trim() == other.note.trim();
 
   AddForm copyWith({
     TransactionType? type,
@@ -70,6 +86,7 @@ class AddForm {
     bool clearSwitch = false,
     DateTime? date,
     String? note,
+    bool? dirty,
   }) => AddForm(
     type: type ?? this.type,
     amount: clearAmount ? null : amount ?? this.amount,
@@ -81,7 +98,7 @@ class AddForm {
     date: date ?? this.date,
     note: note ?? this.note,
     editId: editId,
-    dirty: true,
+    dirty: dirty ?? this.dirty,
   );
 }
 
@@ -95,13 +112,19 @@ class AddFormController extends Notifier<AddForm> {
 
   final AddArgs args;
 
+  /// The form as the screen opened; "dirty" means "differs from this".
+  late AddForm _start;
+
   @override
-  AddForm build() => _initial(
+  AddForm build() => _start = _initial(
     type: args.type,
     from: args.from,
     to: args.to,
     editId: args.editId,
   );
+
+  void _set(AddForm next) =>
+      state = next.copyWith(dirty: !next.sameValues(_start));
 
   AddForm _initial({String? type, String? from, String? to, String? editId}) {
     final today = dateOnly(ref.read(clockProvider).now());
@@ -159,47 +182,53 @@ class AddFormController extends Notifier<AddForm> {
   /// back to their defaults (INTERACTIONS §3).
   void setType(TransactionType type) {
     if (state.isEdit) return; // locked when editing (S33)
-    state = state.copyWith(
-      type: type,
-      clearCategory: true,
-      clearSwitch: true,
-      accountId: Account.mainId,
-      fromId: Account.mainId,
-      toId: Account.savingsId,
+    _set(
+      state.copyWith(
+        type: type,
+        clearCategory: true,
+        clearSwitch: true,
+        accountId: Account.mainId,
+        fromId: Account.mainId,
+        toId: Account.savingsId,
+      ),
     );
   }
 
-  void setAmount(Money? amount) => state = amount == null
-      ? state.copyWith(clearAmount: true)
-      : state.copyWith(amount: amount);
+  void setAmount(Money? amount) => _set(
+    amount == null
+        ? state.copyWith(clearAmount: true)
+        : state.copyWith(amount: amount),
+  );
 
   void setCategory(String id) =>
-      state = state.copyWith(categoryId: id, clearSwitch: true);
+      _set(state.copyWith(categoryId: id, clearSwitch: true));
 
   void setAccount(String id) =>
-      state = state.copyWith(accountId: id, clearSwitch: true);
+      _set(state.copyWith(accountId: id, clearSwitch: true));
 
   /// Choosing the account already on the other side swaps them
   /// (INTERACTIONS §3).
-  void setFrom(String id) => state = id == state.toId
-      ? state.copyWith(fromId: id, toId: state.fromId, clearSwitch: true)
-      : state.copyWith(fromId: id, clearSwitch: true);
-
-  void setTo(String id) => state = id == state.fromId
-      ? state.copyWith(toId: id, fromId: state.toId, clearSwitch: true)
-      : state.copyWith(toId: id, clearSwitch: true);
-
-  void swap() => state = state.copyWith(
-    fromId: state.toId,
-    toId: state.fromId,
-    clearSwitch: true,
+  void setFrom(String id) => _set(
+    id == state.toId
+        ? state.copyWith(fromId: id, toId: state.fromId, clearSwitch: true)
+        : state.copyWith(fromId: id, clearSwitch: true),
   );
 
-  void setBudgetSwitch(bool on) => state = state.copyWith(budgetSwitch: on);
+  void setTo(String id) => _set(
+    id == state.fromId
+        ? state.copyWith(toId: id, fromId: state.toId, clearSwitch: true)
+        : state.copyWith(toId: id, clearSwitch: true),
+  );
 
-  void setDate(DateTime day) => state = state.copyWith(date: dateOnly(day));
+  void swap() => _set(
+    state.copyWith(fromId: state.toId, toId: state.fromId, clearSwitch: true),
+  );
 
-  void setNote(String note) => state = state.copyWith(note: note);
+  void setBudgetSwitch(bool on) => _set(state.copyWith(budgetSwitch: on));
+
+  void setDate(DateTime day) => _set(state.copyWith(date: dateOnly(day)));
+
+  void setNote(String note) => _set(state.copyWith(note: note));
 
   /// Saves (add or edit) — one transaction, one database write.
   /// [preview] is this form's [addPreviewProvider] value (read by the
@@ -314,14 +343,15 @@ final addPreviewProvider = Provider.autoDispose.family<AddPreview?, AddArgs>((
       : true;
   final switchOn = switchShown && (form.budgetSwitch ?? defaultOn);
 
-  // Same calendar day as chosen; today keeps the current time, so the
-  // new row sorts as the newest.
+  // Same calendar day as chosen, at the time of saving, so the new row
+  // sorts as the newest of its day. An edit that keeps the day keeps the
+  // original moment (its place in the list does not change).
   final day = form.date;
-  final date = day == dateOnly(now)
-      ? now
-      : DateTime(day.year, day.month, day.day, 12);
-  final amount = form.amount ?? Money.zero;
   final original = data.transactionsById[form.editId];
+  final date = original != null && dateOnly(original.date) == day
+      ? original.date
+      : onDayAtTimeOf(day, now);
+  final amount = form.amount ?? Money.zero;
   final txn = Txn(
     id: form.editId ?? const Uuid().v4(),
     kind: switch (form.type) {

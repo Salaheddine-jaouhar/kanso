@@ -61,6 +61,17 @@ class _AmountInputState extends State<AmountInput> {
     widget.onChanged(MoneyInput.valueOfTyping(value));
   }
 
+  /// Tap on the card. Closing the keyboard (phone's back / hide button)
+  /// keeps the field focused, so asking for focus again would do nothing:
+  /// in that case the keyboard is asked to show itself.
+  void _open() {
+    if (_focus.hasFocus) {
+      SystemChannels.textInput.invokeMethod<void>('TextInput.show');
+    } else {
+      _focus.requestFocus();
+    }
+  }
+
   void _clear() {
     _text.clear();
     _changed('');
@@ -107,7 +118,7 @@ class _AmountInputState extends State<AmountInput> {
           helperText: widget.helperText,
           clearLabel: widget.clearLabel,
           size: widget.size,
-          onTap: _focus.requestFocus,
+          onTap: _open,
           onClear: _text.text.isEmpty ? null : _clear,
         ),
       ],

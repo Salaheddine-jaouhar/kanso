@@ -207,13 +207,8 @@ class DebtActions {
     }
   }
 
-  /// A past day keeps 12:00; today keeps the current time.
-  DateTime _dated(DateTime day) {
-    final now = _now;
-    return dateOnly(day) == dateOnly(now)
-        ? now
-        : DateTime(day.year, day.month, day.day, 12);
-  }
+  /// The chosen day at the current time (newest of its day).
+  DateTime _dated(DateTime day) => onDayAtTimeOf(day, _now);
 
   /// Which accounts a lend / payment may use: Main, Cash, Savings, goals
   /// and Other — not wallets (FINANCIAL_LOGIC §7.5–§7.6).

@@ -73,9 +73,7 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
           occurrence: widget.occurrence,
           amount: _amount!,
           fromAccountId: _from,
-          date: _date == dateOnly(ref.read(clockProvider).now())
-              ? ref.read(clockProvider).now()
-              : DateTime(_date.year, _date.month, _date.day, 12),
+          date: onDayAtTimeOf(_date, ref.read(clockProvider).now()),
         );
     await KansoHaptics.saved();
     if (mounted) Navigator.of(context).pop();

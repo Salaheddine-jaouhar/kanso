@@ -9,6 +9,21 @@ library;
 DateTime dateOnly(DateTime moment) =>
     DateTime(moment.year, moment.month, moment.day);
 
+/// The calendar [day] at the time of day of [now]: what a saved
+/// transaction stores. Lists sort by this moment, so rows entered later
+/// for the same day sort above earlier ones (feedback 25 Nov 2026; a past
+/// day used to get a fixed 12:00, which left same-day rows unordered).
+DateTime onDayAtTimeOf(DateTime day, DateTime now) => DateTime(
+  day.year,
+  day.month,
+  day.day,
+  now.hour,
+  now.minute,
+  now.second,
+  now.millisecond,
+  now.microsecond,
+);
+
 /// Number of days in [month] of [year] (handles leap years).
 int daysInMonth(int year, int month) => DateTime(year, month + 1, 0).day;
 
