@@ -1,4 +1,5 @@
 import '../../core/money/money.dart';
+import '../../core/text_search.dart';
 import '../models/debt.dart';
 import '../models/transaction.dart';
 import 'budget_data.dart';
@@ -73,4 +74,44 @@ bool isValidDebtPayment(DebtFigures debt, Money amount) =>
     }
   }
   return (youOwe: owe, owedToYou: owed);
+}
+
+/// One person in "Owed to me": what they still have to give back over
+/// all their open loans (feedback 25 Nov 2026: totals per person).
+class PersonOwed {
+  const PersonOwed({
+    required this.person,
+    required this.remaining,
+    required this.loans,
+  });
+
+  /// As first written (e.g. "Ahmet").
+  final String person;
+  final Money remaining;
+
+  /// Open loans of this person.
+  final int loans;
+}
+
+/// "Owed to me" per person, open loans only, in the order people were
+/// first lent to. Names match without case or outer spaces
+/// ("ahmet " = "Ahmet"), Turkish-aware.
+List<PersonOwed> owedByPerson(BudgetData data) {
+  final byKey = <String, PersonOwed>{};
+  final debts = [
+    for (final d in data.debts)
+      if (d.deletedAt == null && d.kind == DebtKind.owed) d,
+  ]..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+  for (final d in debts) {
+    final left = computeDebtFigures(data, d).remaining;
+    if (!left.isPositive) continue;
+    final key = foldForSearch(d.person);
+    final before = byKey[key];
+    byKey[key] = PersonOwed(
+      person: before?.person ?? d.person.trim(),
+      remaining: (before?.remaining ?? Money.zero) + left,
+      loans: (before?.loans ?? 0) + 1,
+    );
+  }
+  return byKey.values.toList();
 }
