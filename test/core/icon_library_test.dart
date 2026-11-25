@@ -26,6 +26,9 @@ void main() {
     expect(IconLibrary.search('KİTAP').map((i) => i.name), contains('book'));
     expect(IconLibrary.search('ışık'), isA<List<LibraryIcon>>());
     expect(IconLibrary.search(''), hasLength(2119));
+    // Before typing, everyday icons come first.
+    expect(IconLibrary.search('').take(10).every((i) => i.common), isTrue);
+    expect(IconLibrary.search('').map((i) => i.name), contains('wallet'));
     expect(IconLibrary.search('zzzqqq'), isEmpty);
   });
 

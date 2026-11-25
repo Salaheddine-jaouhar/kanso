@@ -20,6 +20,7 @@ abstract final class IconLibrary {
   static const String prefix = 'lucide:';
 
   static List<LibraryIcon> _all = const [];
+  static List<LibraryIcon> _browse = const [];
   static Map<String, LibraryIcon> _byKey = const {};
 
   /// Every library icon, A to Z (empty until [load] has run).
@@ -36,6 +37,10 @@ abstract final class IconLibrary {
         LibraryIcon._(row as List<dynamic>),
     ];
     _byKey = {for (final i in _all) i.key: i};
+    // Before typing: everyday icons (the ones with Turkish words: wallet,
+    // car, house…) first, then the rest A to Z. A to Z alone opened on
+    // text-alignment icons (seen on the phone, 25 Nov 2026).
+    _browse = [..._all.where((i) => i.common), ..._all.where((i) => !i.common)];
   }
 
   /// The library icon stored as [key] (`lucide:<name>`), if any.
@@ -45,7 +50,7 @@ abstract final class IconLibrary {
   /// (Turkish-aware). Exact name matches come first.
   static List<LibraryIcon> search(String query) {
     final q = foldForSearch(query);
-    if (q.isEmpty) return _all;
+    if (q.isEmpty) return _browse;
     final first = <LibraryIcon>[];
     final rest = <LibraryIcon>[];
     for (final i in _all) {
@@ -64,12 +69,16 @@ class LibraryIcon {
   LibraryIcon._(List<dynamic> row)
     : name = row[0] as String,
       data = KansoIconData('${IconLibrary.prefix}${row[0]}', row[1] as String),
+      common = (row[3] as String).isNotEmpty,
       _words = foldForSearch(
         '${(row[0] as String).replaceAll('-', ' ')} ${row[2]} ${row[3]}',
       );
 
   /// Lucide's name ("piggy-bank").
   final String name;
+
+  /// An everyday icon (has Turkish search words): shown first.
+  final bool common;
 
   /// The shape, drawn like any Kanso icon. `data.name` is the stored key.
   final KansoIconData data;

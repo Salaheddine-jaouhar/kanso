@@ -41,7 +41,7 @@ class _IconSearchSheetState extends State<_IconSearchSheet> {
   static const double _gridShare = .5;
   static const double _gridMin = _tile * 2;
 
-  List<LibraryIcon> _found = IconLibrary.all;
+  List<LibraryIcon> _found = IconLibrary.search('');
 
   @override
   Widget build(BuildContext context) {
