@@ -60,6 +60,9 @@ class SegmentedPills<T> extends StatelessWidget {
   static const double _glassHeight = 44;
   static const double _insetDepth = 6;
 
+  /// Space kept between a choice's content and its edges.
+  static const double _segmentInset = KansoSpacing.s;
+
   double get _itemHeight => switch (style) {
     SegmentedStyle.large => KansoSizes.segmentLarge,
     SegmentedStyle.small => KansoSizes.segmentSmall,
@@ -161,38 +164,43 @@ class SegmentedPills<T> extends StatelessWidget {
             },
       child: SizedBox(
         height: _itemHeight,
-        child: ExcludeSemantics(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (item.icon != null) ...[
-                AnimatedSwitcher(
-                  duration: context.motion.fast,
-                  child: KansoIcon(
-                    item.icon!,
-                    key: ValueKey(isSelected),
-                    size: KansoSizes.iconSmall,
-                    color:
-                        (isSelected
-                            ? item.iconColorSelected
-                            : item.iconColor) ??
-                        textColour,
-                  ),
-                ),
-                const SizedBox(width: KansoSpacing.sm),
-              ],
-              Flexible(
-                child: AnimatedDefaultTextStyle(
-                  duration: context.motion.fast,
-                  style: textStyle.copyWith(color: textColour),
-                  child: Text(
-                    item.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+        // A small margin inside each choice, and the content shrinks a
+        // little when it does not fit: with four choices (Lend, 25 Nov
+        // 2026) "Transfer" used to run into the next pill.
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: _segmentInset),
+          child: ExcludeSemantics(
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (item.icon != null) ...[
+                      AnimatedSwitcher(
+                        duration: context.motion.fast,
+                        child: KansoIcon(
+                          item.icon!,
+                          key: ValueKey(isSelected),
+                          size: KansoSizes.iconSmall,
+                          color:
+                              (isSelected
+                                  ? item.iconColorSelected
+                                  : item.iconColor) ??
+                              textColour,
+                        ),
+                      ),
+                      const SizedBox(width: KansoSpacing.sm),
+                    ],
+                    AnimatedDefaultTextStyle(
+                      duration: context.motion.fast,
+                      style: textStyle.copyWith(color: textColour),
+                      child: Text(item.label, maxLines: 1),
+                    ),
+                  ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
