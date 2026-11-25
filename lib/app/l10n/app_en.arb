@@ -2010,7 +2010,7 @@
     "description": "[DERIVED copy]"
   },
   "settingsExport": "Export my data",
-  "settingsExportValue": "CSV",
+  "settingsExportValue": "PDF · CSV",
   "@settingsExportValue": {
     "description": "[M9-EXPORT] board said 'CSV, PDF'; only CSV exists."
   },
@@ -2147,5 +2147,96 @@
   "@lockPinWait": {
     "description": "[DERIVED] After 5 wrong Kanso PINs.",
     "placeholders": {"seconds": {"type": "int"}}
+  },
+  "exportWhat": "What to export",
+  "@exportWhat": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportAll": "Everything",
+  "@exportAll": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportMonth": "A month",
+  "@exportMonth": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportRange": "Date range",
+  "@exportRange": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportWeek": "A week",
+  "@exportWeek": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportMonthField": "Month",
+  "@exportMonthField": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportFrom": "From",
+  "@exportFrom": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportTo": "To",
+  "@exportTo": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportWeekField": "Week",
+  "@exportWeekField": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportFormat": "Format",
+  "@exportFormat": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportPdfSub": "To read or print",
+  "@exportPdfSub": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportCsvSub": "For Excel and other spreadsheets",
+  "@exportCsvSub": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "buttonShare": "Share",
+  "@buttonShare": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "exportAllLabel": "All transactions",
+  "@exportAllLabel": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "pdfTitle": "Transactions",
+  "@pdfTitle": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "pdfMoneyIn": "Money in",
+  "@pdfMoneyIn": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "pdfMoneyOut": "Money out",
+  "@pdfMoneyOut": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "pdfCount": "Transactions",
+  "@pdfCount": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "pdfAccount": "Account",
+  "@pdfAccount": {
+    "description": "[DERIVED] Export my data (Part B item 7, 25 Nov 2026)."
+  },
+  "pdfCreated": "Created {date}",
+  "@pdfCreated": {
+    "description": "[DERIVED] PDF export header.",
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "pdfPage": "Page {page} of {pages}",
+  "@pdfPage": {
+    "description": "[DERIVED] PDF export footer.",
+    "placeholders": {"page": {"type": "int"}, "pages": {"type": "int"}}
+  },
+  "exportWeekLabel": "Week of {date}",
+  "@exportWeekLabel": {
+    "description": "[DERIVED] Export scope label in the PDF.",
+    "placeholders": {"date": {"type": "String"}}
   }
 }

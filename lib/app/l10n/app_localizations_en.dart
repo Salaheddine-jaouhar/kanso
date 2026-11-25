@@ -2265,7 +2265,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsExport => 'Export my data';
 
   @override
-  String get settingsExportValue => 'CSV';
+  String get settingsExportValue => 'PDF · CSV';
 
   @override
   String get sectionAbout => 'About';
@@ -2430,5 +2430,74 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String lockPinWait(int seconds) {
     return 'Too many tries. Try again in $seconds s.';
+  }
+
+  @override
+  String get exportWhat => 'What to export';
+
+  @override
+  String get exportAll => 'Everything';
+
+  @override
+  String get exportMonth => 'A month';
+
+  @override
+  String get exportRange => 'Date range';
+
+  @override
+  String get exportWeek => 'A week';
+
+  @override
+  String get exportMonthField => 'Month';
+
+  @override
+  String get exportFrom => 'From';
+
+  @override
+  String get exportTo => 'To';
+
+  @override
+  String get exportWeekField => 'Week';
+
+  @override
+  String get exportPdfSub => 'To read or print';
+
+  @override
+  String get exportCsvSub => 'For Excel and other spreadsheets';
+
+  @override
+  String get buttonShare => 'Share';
+
+  @override
+  String get exportAllLabel => 'All transactions';
+
+  @override
+  String get pdfTitle => 'Transactions';
+
+  @override
+  String get pdfMoneyIn => 'Money in';
+
+  @override
+  String get pdfMoneyOut => 'Money out';
+
+  @override
+  String get pdfCount => 'Transactions';
+
+  @override
+  String get pdfAccount => 'Account';
+
+  @override
+  String pdfCreated(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String pdfPage(int page, int pages) {
+    return 'Page $page of $pages';
+  }
+
+  @override
+  String exportWeekLabel(String date) {
+    return 'Week of $date';
   }
 }

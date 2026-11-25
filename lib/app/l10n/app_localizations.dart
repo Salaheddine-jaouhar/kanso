@@ -3469,7 +3469,7 @@ abstract class AppLocalizations {
   /// **'Export'**
   String get exportTitle;
 
-  /// No description provided for @exportFormat.
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
   ///
   /// In en, this message translates to:
   /// **'Format'**
@@ -3736,7 +3736,7 @@ abstract class AppLocalizations {
   /// [M9-EXPORT] board said 'CSV, PDF'; only CSV exists.
   ///
   /// In en, this message translates to:
-  /// **'CSV'**
+  /// **'PDF · CSV'**
   String get settingsExportValue;
 
   /// No description provided for @sectionAbout.
@@ -4044,6 +4044,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many tries. Try again in {seconds} s.'**
   String lockPinWait(int seconds);
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'What to export'**
+  String get exportWhat;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get exportAll;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'A month'**
+  String get exportMonth;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get exportRange;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'A week'**
+  String get exportWeek;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get exportMonthField;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get exportFrom;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get exportTo;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get exportWeekField;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'To read or print'**
+  String get exportPdfSub;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'For Excel and other spreadsheets'**
+  String get exportCsvSub;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get buttonShare;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'All transactions'**
+  String get exportAllLabel;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get pdfTitle;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Money in'**
+  String get pdfMoneyIn;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Money out'**
+  String get pdfMoneyOut;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get pdfCount;
+
+  /// [DERIVED] Export my data (Part B item 7, 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get pdfAccount;
+
+  /// [DERIVED] PDF export header.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date}'**
+  String pdfCreated(String date);
+
+  /// [DERIVED] PDF export footer.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages}'**
+  String pdfPage(int page, int pages);
+
+  /// [DERIVED] Export scope label in the PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}'**
+  String exportWeekLabel(String date);
 }
 
 class _AppLocalizationsDelegate

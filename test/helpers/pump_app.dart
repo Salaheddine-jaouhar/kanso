@@ -18,6 +18,7 @@ import 'test_database.dart';
 
 import 'package:kanso/core/icons/icon_library.dart';
 import 'package:kanso/app/app_lock/app_lock.dart';
+import 'package:kanso/features/reports/export/file_sharer.dart';
 
 /// The whole app, as on the phone, but with in-memory databases (one per
 /// mode), in-memory app flags and fixed clocks.
@@ -58,6 +59,9 @@ class TestApp {
 
   /// Files the fake file saver wrote: name → text (CSV export).
   final Map<String, String> savedFiles = {};
+
+  /// Files handed to the fake share sheet (Export my data), in order.
+  final List<({String name, List<int> bytes, String mime})> sharedFiles = [];
   final Map<AppMode, AppDatabase> databases = {};
 
   /// "Today" in real mode.
@@ -99,6 +103,7 @@ class TestApp {
           galleryPickerProvider.overrideWithValue(_FakeGallery(this)),
           receiptPhotosProvider.overrideWithValue(_FakePhotos(this)),
           fileSaverProvider.overrideWithValue(_FakeSaver(this)),
+          fileSharerProvider.overrideWithValue(_FakeSharer(this)),
         ],
         child: const KansoApp(),
       ),
@@ -226,4 +231,18 @@ class FakePinHasher implements PinHasher {
   @override
   Future<Uint8List> hash(String pin, Uint8List salt) async =>
       Uint8List.fromList([...salt, ...pin.codeUnits].reversed.toList());
+}
+
+/// The phone's share sheet in tests: remembers what was shared.
+class _FakeSharer implements FileSharer {
+  _FakeSharer(this.app);
+
+  final TestApp app;
+
+  @override
+  Future<void> share({
+    required String name,
+    required List<int> bytes,
+    required String mime,
+  }) async => app.sharedFiles.add((name: name, bytes: bytes, mime: mime));
 }

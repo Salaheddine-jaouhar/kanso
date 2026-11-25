@@ -40,6 +40,7 @@ import '../../features/reports/category_report_screen.dart';
 import '../../features/reports/reports_screen.dart';
 import '../../features/settings/about_screen.dart';
 import '../../features/settings/backup_screen.dart';
+import '../../features/settings/export_screen.dart';
 import '../../features/settings/privacy_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/transaction/transaction_detail_screen.dart';
@@ -376,6 +377,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         (AppRoutes.settingsBackup, BackupScreen()),
         (AppRoutes.settingsPrivacy, PrivacyScreen()),
         (AppRoutes.settingsAbout, AboutScreen()),
+        (AppRoutes.settingsExport, ExportScreen()),
       ])
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,

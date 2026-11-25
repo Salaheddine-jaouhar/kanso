@@ -34,4 +34,11 @@ void main() {
       'REMAINING BUDGET',
     );
   });
+
+  test('without a context (PDF export): by language code', () {
+    expect('Tarih'.toUpperCaseIn('tr'), 'TARİH');
+    expect('Kategori'.toUpperCaseIn('tr_TR'), 'KATEGORİ');
+    expect('Date'.toUpperCaseIn('en'), 'DATE');
+    expect('Kategori'.toUpperCaseIn('en_US'), 'KATEGORI');
+  });
 }

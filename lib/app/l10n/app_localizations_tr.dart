@@ -2161,7 +2161,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsExport => 'Verilerimi dışa aktar';
 
   @override
-  String get settingsExportValue => 'CSV';
+  String get settingsExportValue => 'PDF · CSV';
 
   @override
   String get sectionAbout => 'Hakkında';
@@ -2329,5 +2329,74 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String lockPinWait(int seconds) {
     return 'Çok fazla deneme. $seconds sn sonra tekrar dene.';
+  }
+
+  @override
+  String get exportWhat => 'Neler dışa aktarılsın';
+
+  @override
+  String get exportAll => 'Her şey';
+
+  @override
+  String get exportMonth => 'Bir ay';
+
+  @override
+  String get exportRange => 'Tarih aralığı';
+
+  @override
+  String get exportWeek => 'Bir hafta';
+
+  @override
+  String get exportMonthField => 'Ay';
+
+  @override
+  String get exportFrom => 'Başlangıç';
+
+  @override
+  String get exportTo => 'Bitiş';
+
+  @override
+  String get exportWeekField => 'Hafta';
+
+  @override
+  String get exportPdfSub => 'Okumak veya yazdırmak için';
+
+  @override
+  String get exportCsvSub => 'Excel ve diğer tablolar için';
+
+  @override
+  String get buttonShare => 'Paylaş';
+
+  @override
+  String get exportAllLabel => 'Tüm işlemler';
+
+  @override
+  String get pdfTitle => 'İşlemler';
+
+  @override
+  String get pdfMoneyIn => 'Giren';
+
+  @override
+  String get pdfMoneyOut => 'Çıkan';
+
+  @override
+  String get pdfCount => 'İşlem sayısı';
+
+  @override
+  String get pdfAccount => 'Hesap';
+
+  @override
+  String pdfCreated(String date) {
+    return 'Oluşturulma: $date';
+  }
+
+  @override
+  String pdfPage(int page, int pages) {
+    return 'Sayfa $page / $pages';
+  }
+
+  @override
+  String exportWeekLabel(String date) {
+    return '$date haftası';
   }
 }

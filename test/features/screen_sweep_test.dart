@@ -56,6 +56,7 @@ final List<String> _routes = [
   AppRoutes.settingsBackup,
   AppRoutes.settingsPrivacy,
   AppRoutes.settingsAbout,
+  AppRoutes.settingsExport,
 ];
 
 /// English words that must not appear on a Turkish screen ("Transfer"

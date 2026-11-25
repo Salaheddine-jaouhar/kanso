@@ -62,9 +62,9 @@ class TransactionsCsv {
       out.write(
         _line([
           _date(t.date),
-          _type(t.kind),
-          t.title ?? _categoryText(t) ?? _type(t.kind),
-          _categoryText(t) ?? '',
+          typeLabel(t.kind),
+          t.title ?? categoryText(t) ?? typeLabel(t.kind),
+          categoryText(t) ?? '',
           data.accountsById[t.fromAccountId]?.name ?? '',
           data.accountsById[t.toAccountId]?.name ?? '',
           _amount(t),
@@ -101,7 +101,8 @@ class TransactionsCsv {
     return '${signed < 0 ? '-' : ''}${k ~/ 100},${_two(k % 100)}';
   }
 
-  String _type(TxnKind kind) => switch (kind) {
+  /// The type column ("Expense", "Money back"…); the PDF uses it too.
+  String typeLabel(TxnKind kind) => switch (kind) {
     TxnKind.expense => l10n.typeExpense,
     TxnKind.income => l10n.typeIncome,
     TxnKind.transfer => l10n.typeTransfer,
@@ -113,8 +114,8 @@ class TransactionsCsv {
     TxnKind.adjustment => l10n.csvTypeAdjustment,
   };
 
-  /// "Food / Groceries"; a receipt lists each category once.
-  String? _categoryText(Txn t) {
+  /// "Food / Groceries"; a receipt lists each category once (CSV and PDF).
+  String? categoryText(Txn t) {
     final ids = t.items.isEmpty
         ? [?t.categoryId]
         : {for (final i in t.items) i.categoryId}.toList();

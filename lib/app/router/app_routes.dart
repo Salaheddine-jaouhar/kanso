@@ -51,6 +51,7 @@ abstract final class AppRoutes {
   static const String settingsBackup = '/settings/backup';
   static const String settingsPrivacy = '/settings/privacy';
   static const String settingsAbout = '/settings/about';
+  static const String settingsExport = '/settings/export';
 
   // Debug-only developer tools.
   static const String devGallery = '/dev/gallery';

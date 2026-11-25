@@ -1,4 +1,6 @@
 // S70–S76 Settings, pickers, Backup, Privacy, About (INTERACTIONS §11).
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kanso/app/app_mode.dart';
 import 'package:kanso/core/money/money.dart';
@@ -51,7 +53,7 @@ void main() {
       'Phone language',
       'DATA AND SECURITY',
       'App lock off',
-      'CSV',
+      'PDF · CSV',
       'ABOUT',
       '1.0.0',
       'Your data stays on this device',
@@ -242,18 +244,20 @@ void main() {
     });
   });
 
-  testWidgets('Export my data writes every transaction to a CSV file', (
+  testWidgets('Export my data: everything as CSV to the share sheet', (
     tester,
   ) async {
     final app = await openDemoSettings(tester);
-    await tester.tap(inSettings('Export my data'));
+    await TestApp.tap(tester, inSettings('Export my data'));
+    await TestApp.tap(tester, find.text('Everything'));
+    await TestApp.tap(tester, find.text('CSV'));
+    await TestApp.tap(tester, find.text('Share'));
     await TestApp.settle(tester, rounds: 8);
-    expect(app.savedFiles.keys.single, startsWith('kanso_demo_all_'));
-    final csv = app.savedFiles.values.single;
+    final f = app.sharedFiles.single;
+    expect(f.name, startsWith('kanso_demo_all_'));
+    final csv = utf8.decode(f.bytes);
     expect(csv, contains('.03.2026;')); // March, the first month
     expect(csv, contains('.11.2026;'));
-    expect(find.textContaining('Saved in Download/Kanso/'), findsOneWidget);
-    await TestApp.settle(tester);
   });
 
   testWidgets('About: version, data line, made by', (tester) async {

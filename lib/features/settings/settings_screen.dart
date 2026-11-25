@@ -20,7 +20,6 @@ import '../../core/widgets/segmented_pills.dart';
 import '../../data/data_providers.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../onboarding/onboarding_actions.dart';
-import '../reports/export/export_actions.dart';
 import 'settings_sheets.dart';
 import 'widgets/settings_parts.dart';
 import '../../core/icons/icon_library.dart';
@@ -134,7 +133,7 @@ class SettingsScreen extends ConsumerWidget {
                 icon: KansoIcons.fileExport,
                 title: l10n.settingsExport,
                 value: l10n.settingsExportValue,
-                onTap: () => ref.read(exportActionsProvider).exportCsv(context),
+                onTap: () => context.push(AppRoutes.settingsExport),
               ),
             ],
           ),
