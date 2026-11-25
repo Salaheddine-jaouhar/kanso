@@ -2112,6 +2112,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get valueOff => 'Kapalı';
 
   @override
+  String get valueComingSoon => 'Yakında';
+
+  @override
   String get sectionDataSecurity => 'Veri ve güvenlik';
 
   @override

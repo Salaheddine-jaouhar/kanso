@@ -3643,6 +3643,12 @@ abstract class AppLocalizations {
   /// **'Off'**
   String get valueOff;
 
+  /// Settings value of a feature that is not built yet (Backup, Reminders). Approved by Salaheddine 25 Nov 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get valueComingSoon;
+
   /// No description provided for @sectionDataSecurity.
   ///
   /// In en, this message translates to:

@@ -2216,6 +2216,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get valueOff => 'Off';
 
   @override
+  String get valueComingSoon => 'Coming soon';
+
+  @override
   String get sectionDataSecurity => 'Data and security';
 
   @override

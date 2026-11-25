@@ -1969,6 +1969,10 @@
   "settingsReminders": "Reminders",
   "valueOn": "On",
   "valueOff": "Off",
+  "valueComingSoon": "Coming soon",
+  "@valueComingSoon": {
+    "description": "Settings value of a feature that is not built yet (Backup, Reminders). Approved by Salaheddine 25 Nov 2026."
+  },
   "sectionDataSecurity": "Data and security",
   "settingsBackup": "Backup and restore",
   "backupToday": "Today",

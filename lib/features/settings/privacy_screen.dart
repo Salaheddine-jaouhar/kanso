@@ -14,6 +14,7 @@ import '../../data/data_providers.dart';
 import '../../data/repositories/settings_repository.dart';
 import 'settings_actions.dart';
 import 'widgets/settings_parts.dart';
+import '../../core/widgets/kanso_toast.dart';
 
 /// S74 Privacy [DESIGN: Privacy / PrivacyDark].
 ///
@@ -30,6 +31,8 @@ class PrivacyScreen extends ConsumerWidget {
     final s = ref.watch(settingsProvider).value ?? const {};
     final actions = ref.read(settingsActionsProvider);
     void flag(String key, bool v) => actions.setFlag(key, v);
+    void later() =>
+        KansoToast.show(context, l10n.toastLaterVersion, aboveBar: false);
 
     return KansoScaffold(
       header: BackHeader(title: l10n.screenPrivacy),
@@ -44,14 +47,15 @@ class PrivacyScreen extends ConsumerWidget {
                 icon: KansoIcons.lock,
                 title: l10n.lockApp,
                 subtitle: l10n.lockAppSub,
-                value: s.flag(SettingKeys.appLockDisplay),
-                onChanged: (v) => flag(SettingKeys.appLockDisplay, v),
+                // Not built yet: stays off, says so (feedback 25 Nov 2026).
+                value: false,
+                onChanged: (_) => later(),
               ),
               SettingsToggleRow(
                 icon: KansoIcons.phone,
                 title: l10n.useFingerprint,
-                value: s.flag(SettingKeys.fingerprintDisplay),
-                onChanged: (v) => flag(SettingKeys.fingerprintDisplay, v),
+                value: false,
+                onChanged: (_) => later(),
               ),
             ],
           ),

@@ -590,6 +590,7 @@
   "settingsReminders": "Hatırlatmalar",
   "valueOn": "Açık",
   "valueOff": "Kapalı",
+  "valueComingSoon": "Yakında",
   "sectionDataSecurity": "Veri ve güvenlik",
   "settingsBackup": "Yedekleme ve geri yükleme",
   "backupToday": "Bugün",

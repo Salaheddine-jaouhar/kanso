@@ -38,7 +38,8 @@ void main() {
         () => SettingsRepository(app.databases[AppMode.demo]!).getAll(),
       ))!;
 
-  testWidgets('demo Settings rows show the designed values', (tester) async {
+  testWidgets('demo Settings rows: the same true values as the real app '
+      '(feedback 25 Nov 2026)', (tester) async {
     await openDemoSettings(tester);
     for (final text in [
       'APPEARANCE',
@@ -48,10 +49,8 @@ void main() {
       'Turkish lira ₺',
       '1st',
       'Phone language',
-      'On', // Reminders
       'DATA AND SECURITY',
-      'Today', // Backup (demo: designed "has backup" state)
-      'App lock on',
+      'App lock off',
       'CSV',
       'ABOUT',
       '1.0.0',
@@ -60,6 +59,10 @@ void main() {
     ]) {
       expect(inSettings(text), findsOneWidget, reason: text);
     }
+    // Reminders and Backup are not built yet.
+    expect(inSettings('Coming soon'), findsNWidgets(2));
+    expect(inSettings('Today'), findsNothing);
+    expect(inSettings('On'), findsNothing);
   });
 
   testWidgets('Dark is applied at once and saved in the database', (
@@ -119,13 +122,15 @@ void main() {
     expect((await saved(tester, app))[SettingKeys.monthStartDay], '15');
   });
 
-  testWidgets('Reminders sheet remembers its toggle (display-only)', (
+  testWidgets('Reminders: no switch, a short "later version" toast', (
     tester,
   ) async {
-    final app = await openDemoSettings(tester);
-    await TestApp.tap(tester, inSettings('Reminders'));
-    await TestApp.tap(tester, find.text('Remind me before bills are due'));
-    expect((await saved(tester, app))[SettingKeys.remindersDisplay], 'false');
+    await openDemoSettings(tester);
+    await tester.tap(inSettings('Reminders'));
+    await TestApp.settle(tester, rounds: 5);
+    expect(find.text('Available in a later version'), findsOneWidget);
+    expect(find.text('Remind me before bills are due'), findsNothing);
+    await TestApp.settle(tester);
   });
 
   testWidgets('Privacy: Hide amounts works on the dashboard (DEC-H)', (
@@ -135,8 +140,11 @@ void main() {
     await TestApp.tap(tester, inSettings('Privacy and security'));
     expect(find.text('Hide in the recent apps view'), findsNothing);
     await TestApp.tap(tester, find.text('Hide amounts on the dashboard'));
-    await TestApp.tap(tester, find.text('Lock the app')); // display-only
-    // Back to Settings: the row follows the switch.
+    // Not built yet: the switch stays off and says so.
+    await tester.tap(find.text('Lock the app'));
+    await TestApp.settle(tester, rounds: 5);
+    expect(find.text('Available in a later version'), findsOneWidget);
+    await TestApp.settle(tester);
     await tester.binding.handlePopRoute();
     await TestApp.settle(tester);
     expect(inSettings('App lock off'), findsOneWidget);
@@ -146,13 +154,12 @@ void main() {
     expect(find.text('₺••••'), findsWidgets);
   });
 
-  testWidgets('Backup: demo shows the designed backup; buttons are '
+  testWidgets('Backup: the demo shows no backup either; buttons are '
       'display-only', (tester) async {
     await openDemoSettings(tester);
     await TestApp.tap(tester, inSettings('Backup and restore'));
-    expect(find.text('Last backup'), findsOneWidget);
-    expect(find.text('Today, 09:12'), findsOneWidget);
-    expect(find.textContaining('1,2 MB · '), findsOneWidget);
+    expect(find.text('No backup yet'), findsOneWidget);
+    expect(find.text('Today, 09:12'), findsNothing);
     await tester.tap(find.text('Back up now'));
     await TestApp.settle(tester, rounds: 5);
     expect(find.text('Available in a later version'), findsOneWidget);
@@ -179,7 +186,7 @@ void main() {
     await TestApp.settle(tester);
     await TestApp.tap(tester, find.text('More'));
     await TestApp.tap(tester, find.text('Settings'));
-    expect(inSettings('Never'), findsOneWidget);
+    expect(inSettings('Coming soon'), findsNWidgets(2));
     expect(inSettings('Exit demo'), findsNothing);
     expect(inSettings('Not set'), findsOneWidget);
     await TestApp.tap(tester, inSettings('Backup and restore'));

@@ -10,15 +10,11 @@ import '../../app/theme/kanso_spacing.dart';
 import '../../app/theme/kanso_theme.dart';
 import '../../app/theme/kanso_typography.dart';
 import '../../core/widgets/day_grid.dart';
-import '../../core/widgets/glass_card.dart';
 import '../../core/widgets/kanso_bottom_sheet.dart';
 import '../../core/widgets/kanso_buttons.dart';
 import '../../core/widgets/kanso_fields.dart';
 import '../../core/widgets/kanso_notes.dart';
 import '../../core/widgets/selectable_row.dart';
-import '../../core/widgets/toggle_row.dart';
-import '../../data/data_providers.dart';
-import '../../data/repositories/settings_repository.dart';
 import 'settings_actions.dart';
 
 /// Currency: Turkish lira only, with "More currencies later."
@@ -176,40 +172,3 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
     );
   }
 }
-
-/// Reminders (display-only, DEC-10, M9-REMINDERS): one toggle that is
-/// remembered, nothing is ever scheduled.
-Future<void> showRemindersSheet(BuildContext context) => showKansoSheet<void>(
-  context: context,
-  builder: (sheet) => Consumer(
-    builder: (sheet, ref, _) {
-      final l10n = AppLocalizations.of(sheet);
-      final on =
-          ref
-              .watch(settingsProvider)
-              .value
-              ?.flag(SettingKeys.remindersDisplay) ??
-          false;
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SheetTitle(title: l10n.settingsReminders),
-          GlassCard(
-            padding: const EdgeInsets.symmetric(
-              horizontal: KansoSpacing.cardPadding,
-            ),
-            child: ToggleRow(
-              title: l10n.remindersToggle,
-              value: on,
-              inCard: false,
-              onChanged: (v) => ref
-                  .read(settingsActionsProvider)
-                  .setFlag(SettingKeys.remindersDisplay, v),
-            ),
-          ),
-        ],
-      );
-    },
-  ),
-);

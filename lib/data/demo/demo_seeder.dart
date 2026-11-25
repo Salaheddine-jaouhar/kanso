@@ -94,16 +94,9 @@ class DemoSeeder {
     SettingKeys.currency: d.currency,
     SettingKeys.themeMode: 'system',
     SettingKeys.hideAmounts: '${d.hideAmounts}',
-    SettingKeys.appLockDisplay: '${d.appLockDisplay}',
-    SettingKeys.remindersDisplay: '${d.remindersDisplay}',
-    // As drawn on the Privacy and Backup boards (display only, DEC-10).
-    SettingKeys.fingerprintDisplay: 'true',
-    SettingKeys.lockAfterDisplay: '1',
-    SettingKeys.backupWeeklyDisplay: 'true',
-    SettingKeys.backupPasswordDisplay: 'true',
-    // reference.settings.backupLast "today (display only)" → Backup board
-    // "Today, 09:12 · 1,2 MB".
-    SettingKeys.backupLastDisplay: '2026-11-16T09:12',
-    SettingKeys.backupSizeDisplay: '1,2 MB',
+    // App lock, reminders and backup are not built yet. The demo used to
+    // show the boards' values ("App lock on", "Backup: Today"); it now
+    // shows the same as the real app, so it claims nothing that is not
+    // real (feedback 25 Nov 2026).
   };
 }

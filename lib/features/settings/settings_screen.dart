@@ -15,6 +15,7 @@ import '../../core/widgets/kanso_bottom_sheet.dart';
 import '../../core/widgets/kanso_buttons.dart';
 import '../../core/widgets/kanso_header.dart';
 import '../../core/widgets/kanso_scaffold.dart';
+import '../../core/widgets/kanso_toast.dart';
 import '../../core/widgets/segmented_pills.dart';
 import '../../data/data_providers.dart';
 import '../../data/repositories/settings_repository.dart';
@@ -22,6 +23,7 @@ import '../onboarding/onboarding_actions.dart';
 import '../reports/export/export_actions.dart';
 import 'settings_sheets.dart';
 import 'widgets/settings_parts.dart';
+import '../../core/icons/icon_library.dart';
 
 /// S70 Settings [DESIGN: Settings / SettingsDark].
 ///
@@ -97,10 +99,14 @@ class SettingsScreen extends ConsumerWidget {
               SettingsRow(
                 icon: KansoIcons.bell,
                 title: l10n.settingsReminders,
-                value: settings.flag(SettingKeys.remindersDisplay)
-                    ? l10n.valueOn
-                    : l10n.valueOff,
-                onTap: () => showRemindersSheet(context),
+                // Not built yet: no switch that saves and sends nothing
+                // (feedback 25 Nov 2026).
+                value: l10n.valueComingSoon,
+                onTap: () => KansoToast.show(
+                  context,
+                  l10n.toastLaterVersion,
+                  aboveBar: false,
+                ),
               ),
             ],
           ),
@@ -111,17 +117,14 @@ class SettingsScreen extends ConsumerWidget {
                 first: true,
                 icon: KansoIcons.cloud,
                 title: l10n.settingsBackup,
-                value: settings[SettingKeys.backupLastDisplay] == null
-                    ? l10n.backupNever
-                    : l10n.backupToday,
+                value: l10n.valueComingSoon,
                 onTap: () => context.push(AppRoutes.settingsBackup),
               ),
               SettingsRow(
                 icon: KansoIcons.lock,
                 title: l10n.settingsPrivacy,
-                value: settings.flag(SettingKeys.appLockDisplay)
-                    ? l10n.appLockOn
-                    : l10n.appLockOff,
+                // Off until the real lock exists (feedback 25 Nov 2026).
+                value: l10n.appLockOff,
                 onTap: () => context.push(AppRoutes.settingsPrivacy),
               ),
               SettingsRow(
@@ -156,7 +159,8 @@ class SettingsScreen extends ConsumerWidget {
                 SettingsRow(
                   first: true,
                   action: true,
-                  icon: KansoIcons.back,
+                  // Leaving, not going back (feedback 25 Nov 2026, B6).
+                  icon: iconNamed('lucide:log-out') ?? KansoIcons.back,
                   title: l10n.exitDemo,
                   onTap: () => _confirmExit(context, ref),
                 )
