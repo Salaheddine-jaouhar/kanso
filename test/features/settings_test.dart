@@ -140,11 +140,7 @@ void main() {
     await TestApp.tap(tester, inSettings('Privacy and security'));
     expect(find.text('Hide in the recent apps view'), findsNothing);
     await TestApp.tap(tester, find.text('Hide amounts on the dashboard'));
-    // Not built yet: the switch stays off and says so.
-    await tester.tap(find.text('Lock the app'));
-    await TestApp.settle(tester, rounds: 5);
-    expect(find.text('Available in a later version'), findsOneWidget);
-    await TestApp.settle(tester);
+    // The App lock is real (app_lock_test.dart); the row follows it.
     await tester.binding.handlePopRoute();
     await TestApp.settle(tester);
     expect(inSettings('App lock off'), findsOneWidget);

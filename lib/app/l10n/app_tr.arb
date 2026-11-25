@@ -643,5 +643,18 @@
   "hideAmountsSub": "Göstermek için dokun",
   "privacyInfo": "Verilerin yalnızca bu cihazda saklanır. Hiçbir yere gönderilmez ve hesap gerekmez.",
   "aboutVersion": "Sürüm {version}",
-  "aboutMadeBy": "Salaheddine tarafından yapıldı"
+  "aboutMadeBy": "Salaheddine tarafından yapıldı",
+  "lockScreenTitle": "Kanso kilitli",
+  "lockUnlock": "Kilidi aç",
+  "lockReasonUnlock": "Kanso'nun kilidini aç",
+  "lockReasonTurnOn": "Uygulama kilidini açmak için kimliğini doğrula",
+  "lockReasonTurnOff": "Uygulama kilidini kapatmak için kimliğini doğrula",
+  "lockPinChoose": "4 haneli bir PIN seç",
+  "lockPinRepeat": "Tekrar gir",
+  "lockPinMismatch": "PIN'ler eşleşmiyor. Tekrar dene.",
+  "lockPinEnter": "Kanso PIN'ini gir",
+  "lockPinWrong": "Yanlış PIN",
+  "lockPinNote": "Telefonunda ekran kilidi olmadığı için Kanso kendi PIN'ini kullanır. Unutursan Kanso bir daha açılamaz.",
+  "a11yDeleteDigit": "Rakamı sil",
+  "lockPinWait": "Çok fazla deneme. {seconds} sn sonra tekrar dene."
 }

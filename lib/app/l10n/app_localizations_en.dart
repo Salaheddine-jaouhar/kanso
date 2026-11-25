@@ -2389,4 +2389,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutMadeBy => 'Made by Salaheddine';
+
+  @override
+  String get lockScreenTitle => 'Kanso is locked';
+
+  @override
+  String get lockUnlock => 'Unlock';
+
+  @override
+  String get lockReasonUnlock => 'Unlock Kanso';
+
+  @override
+  String get lockReasonTurnOn => 'Confirm it\'s you to turn on App lock';
+
+  @override
+  String get lockReasonTurnOff => 'Confirm it\'s you to turn off App lock';
+
+  @override
+  String get lockPinChoose => 'Choose a 4-digit PIN';
+
+  @override
+  String get lockPinRepeat => 'Enter it again';
+
+  @override
+  String get lockPinMismatch => 'The PINs don\'t match. Try again.';
+
+  @override
+  String get lockPinEnter => 'Enter your Kanso PIN';
+
+  @override
+  String get lockPinWrong => 'Wrong PIN';
+
+  @override
+  String get lockPinNote =>
+      'Your phone has no screen lock, so Kanso uses its own PIN. If you forget it, Kanso can\'t be opened again.';
+
+  @override
+  String get a11yDeleteDigit => 'Delete digit';
+
+  @override
+  String lockPinWait(int seconds) {
+    return 'Too many tries. Try again in $seconds s.';
+  }
 }

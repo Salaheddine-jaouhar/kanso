@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/app_lock/app_lock.dart';
+import '../../app/app_lock/pin_sheets.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/kanso_spacing.dart';
 import '../../app/theme/kanso_theme.dart';
@@ -14,25 +16,59 @@ import '../../data/data_providers.dart';
 import '../../data/repositories/settings_repository.dart';
 import 'settings_actions.dart';
 import 'widgets/settings_parts.dart';
-import '../../core/widgets/kanso_toast.dart';
 
 /// S74 Privacy [DESIGN: Privacy / PrivacyDark].
 ///
-/// App lock rows are display-only (DEC-10): they remember their value and
-/// nothing locks. "Hide amounts on the dashboard" works (DEC-H). The
-/// board's "Hide in the recent apps view" row is removed (DEC-H).
-class PrivacyScreen extends ConsumerWidget {
+/// App lock is real (Part B item 5, 25 Nov 2026): turning it on asks the
+/// phone's lock (or, on a phone without one, a new Kanso PIN); turning it
+/// off asks again. "Lock after" sets when Kanso locks after leaving. The
+/// board's "Use fingerprint" row is gone: Android's prompt uses the
+/// fingerprint whenever the phone has one, with the phone's PIN as
+/// fallback. "Hide amounts on the dashboard" works (DEC-H). The board's
+/// "Hide in the recent apps view" row is removed (DEC-H).
+class PrivacyScreen extends ConsumerStatefulWidget {
   const PrivacyScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PrivacyScreen> createState() => _PrivacyScreenState();
+}
+
+class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
+  bool _busy = false;
+
+  Future<void> _toggleLock(bool on) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final l10n = AppLocalizations.of(context);
+    final lock = ref.read(appLockProvider.notifier);
+    try {
+      if (on) {
+        if (await lock.phoneHasScreenLock()) {
+          await lock.enableWithDevice(l10n.lockReasonTurnOn);
+        } else if (mounted) {
+          final pin = await showChoosePinSheet(context);
+          if (pin != null) await lock.enableWithPin(pin);
+        }
+      } else {
+        final method = ref.read(appLockProvider).method;
+        final ok = method == LockMethod.pin
+            ? mounted && await showConfirmPinSheet(context)
+            : await lock.confirmOwner(reason: l10n.lockReasonTurnOff);
+        if (ok) await lock.disable();
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.kanso.colors;
     final s = ref.watch(settingsProvider).value ?? const {};
     final actions = ref.read(settingsActionsProvider);
+    final lock = ref.watch(appLockProvider);
     void flag(String key, bool v) => actions.setFlag(key, v);
-    void later() =>
-        KansoToast.show(context, l10n.toastLaterVersion, aboveBar: false);
 
     return KansoScaffold(
       header: BackHeader(title: l10n.screenPrivacy),
@@ -47,15 +83,8 @@ class PrivacyScreen extends ConsumerWidget {
                 icon: KansoIcons.lock,
                 title: l10n.lockApp,
                 subtitle: l10n.lockAppSub,
-                // Not built yet: stays off, says so (feedback 25 Nov 2026).
-                value: false,
-                onChanged: (_) => later(),
-              ),
-              SettingsToggleRow(
-                icon: KansoIcons.phone,
-                title: l10n.useFingerprint,
-                value: false,
-                onChanged: (_) => later(),
+                value: lock.enabled,
+                onChanged: _toggleLock,
               ),
             ],
           ),
@@ -71,14 +100,17 @@ class PrivacyScreen extends ConsumerWidget {
               style: KansoTypography.label.copyWith(color: c.textPrimary),
             ),
           ),
-          SegmentedPills<String>(
+          SegmentedPills<LockAfter>(
             items: [
-              SegmentItem(value: 'now', label: l10n.lockAtOnce),
-              SegmentItem(value: '1', label: l10n.lockOneMin),
-              SegmentItem(value: '5', label: l10n.lockFiveMin),
+              SegmentItem(value: LockAfter.now, label: l10n.lockAtOnce),
+              SegmentItem(value: LockAfter.oneMinute, label: l10n.lockOneMin),
+              SegmentItem(
+                value: LockAfter.fiveMinutes,
+                label: l10n.lockFiveMin,
+              ),
             ],
-            selected: s[SettingKeys.lockAfterDisplay] ?? 'now',
-            onChanged: (v) => actions.setText(SettingKeys.lockAfterDisplay, v),
+            selected: lock.after,
+            onChanged: ref.read(appLockProvider.notifier).setAfter,
           ),
           SectionLabel(l10n.sectionHideNumbers),
           SettingsCard(

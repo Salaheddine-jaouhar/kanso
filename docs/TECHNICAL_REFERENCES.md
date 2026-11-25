@@ -35,10 +35,13 @@ Since Flutter 3.47 the Material and Cupertino libraries are published as standal
 | `image_picker` | Gallery button | — | uses the Android Photo Picker; check notes for Android 13+ |
 | `path_provider` | app documents folder for receipt images | — | |
 | `uuid` | TEXT ids | — | |
+| `local_auth` | App lock: Android's biometric / screen-lock prompt | 3.0.2 (flutter.dev, BSD-3) | **Approved by Salaheddine 25 Nov 2026.** Needs `FlutterFragmentActivity`, `USE_BIOMETRIC` (added by the plugin, + `USE_FINGERPRINT` for Android < 9) and an AppCompat `LaunchTheme` (Android ≤ 8). SDK 24+. https://pub.dev/packages/local_auth_android#setup |
+| `pdf` | Export my data as PDF (bundled font, Turkish letters) | 3.13.1 (nfet.net, Apache-2.0) | **Approved 25 Nov 2026.** Pure Dart; no permission. |
+| `share_plus` | Export: the phone's share sheet | 13.3.1 (Flutter Community, BSD-3) | **Approved 25 Nov 2026.** Shares through Android's FileProvider; no permission, no network. |
 
 **Dev dependencies:** `drift_dev`, `build_runner` (Drift code generation only), `flutter_lints` (or `very_good_analysis` if Salaheddine agrees), `flutter_test`, `test`.
 
-**Not approved (ask first):** any chart package, `google_fonts` (fonts are bundled instead), permission_handler, local_auth (App lock is display-only), notifications packages (Reminders display-only), file sharing/export packages (Export display-only), any network, analytics or crash-reporting package, Isar / Hive / ObjectBox.
+**Not approved (ask first):** any chart package, `google_fonts` (fonts are bundled instead), permission_handler, notifications packages (Reminders display-only), any network, analytics or crash-reporting package, Isar / Hive / ObjectBox.
 
 ## 4. Fonts (bundled, offline)
 | Font | Use | Source | Licence |

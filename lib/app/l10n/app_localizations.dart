@@ -3966,6 +3966,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Made by Salaheddine'**
   String get aboutMadeBy;
+
+  /// [DERIVED] App lock screen title (25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Kanso is locked'**
+  String get lockScreenTitle;
+
+  /// [DERIVED] App lock screen button: opens the phone's prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get lockUnlock;
+
+  /// [DERIVED] Text in Android's fingerprint / PIN prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Kanso'**
+  String get lockReasonUnlock;
+
+  /// [DERIVED] Android prompt when turning the lock on.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you to turn on App lock'**
+  String get lockReasonTurnOn;
+
+  /// [DERIVED] Android prompt when turning the lock off.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you to turn off App lock'**
+  String get lockReasonTurnOff;
+
+  /// [DERIVED] Kanso PIN setup (phone without a screen lock).
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a 4-digit PIN'**
+  String get lockPinChoose;
+
+  /// [DERIVED] Kanso PIN setup, second time.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it again'**
+  String get lockPinRepeat;
+
+  /// [DERIVED]
+  ///
+  /// In en, this message translates to:
+  /// **'The PINs don\'t match. Try again.'**
+  String get lockPinMismatch;
+
+  /// [DERIVED] Lock screen / turning off with a Kanso PIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your Kanso PIN'**
+  String get lockPinEnter;
+
+  /// [DERIVED]
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN'**
+  String get lockPinWrong;
+
+  /// [DERIVED] Shown when choosing a Kanso PIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone has no screen lock, so Kanso uses its own PIN. If you forget it, Kanso can\'t be opened again.'**
+  String get lockPinNote;
+
+  /// [DERIVED] PIN pad backspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete digit'**
+  String get a11yDeleteDigit;
+
+  /// [DERIVED] After 5 wrong Kanso PINs.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Try again in {seconds} s.'**
+  String lockPinWait(int seconds);
 }
 
 class _AppLocalizationsDelegate

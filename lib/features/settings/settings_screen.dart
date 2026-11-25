@@ -24,6 +24,7 @@ import '../reports/export/export_actions.dart';
 import 'settings_sheets.dart';
 import 'widgets/settings_parts.dart';
 import '../../core/icons/icon_library.dart';
+import '../../app/app_lock/app_lock.dart';
 
 /// S70 Settings [DESIGN: Settings / SettingsDark].
 ///
@@ -123,8 +124,10 @@ class SettingsScreen extends ConsumerWidget {
               SettingsRow(
                 icon: KansoIcons.lock,
                 title: l10n.settingsPrivacy,
-                // Off until the real lock exists (feedback 25 Nov 2026).
-                value: l10n.appLockOff,
+                // The real state of the App lock (Part B item 5).
+                value: ref.watch(appLockProvider).enabled
+                    ? l10n.appLockOn
+                    : l10n.appLockOff,
                 onTap: () => context.push(AppRoutes.settingsPrivacy),
               ),
               SettingsRow(

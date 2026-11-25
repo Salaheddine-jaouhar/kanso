@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'app_lock/lock_gate.dart';
 import 'app_preferences.dart';
 import 'demo_language.dart';
 import 'l10n/app_localizations.dart';
@@ -48,12 +49,14 @@ class KansoApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       locale: locale,
       builder: (context, child) {
-        if (textScale == null) return child!;
+        // App lock: covers everything while locked (Part B item 5).
+        final locked = LockGate(child: child!);
+        if (textScale == null) return locked;
         // Gallery-only: preview a larger text size.
         return MediaQuery(
           data: MediaQuery.of(context)
               .copyWith(textScaler: TextScaler.linear(textScale)),
-          child: child!,
+          child: locked,
         );
       },
     );

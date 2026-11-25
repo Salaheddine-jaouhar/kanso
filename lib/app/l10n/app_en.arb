@@ -2094,5 +2094,58 @@
   "aboutMadeBy": "Made by Salaheddine",
   "@aboutMadeBy": {
     "description": "[DERIVED, O-21] quiet line on About."
+  },
+  "lockScreenTitle": "Kanso is locked",
+  "@lockScreenTitle": {
+    "description": "[DERIVED] App lock screen title (25 Nov 2026)."
+  },
+  "lockUnlock": "Unlock",
+  "@lockUnlock": {
+    "description": "[DERIVED] App lock screen button: opens the phone's prompt."
+  },
+  "lockReasonUnlock": "Unlock Kanso",
+  "@lockReasonUnlock": {
+    "description": "[DERIVED] Text in Android's fingerprint / PIN prompt."
+  },
+  "lockReasonTurnOn": "Confirm it's you to turn on App lock",
+  "@lockReasonTurnOn": {
+    "description": "[DERIVED] Android prompt when turning the lock on."
+  },
+  "lockReasonTurnOff": "Confirm it's you to turn off App lock",
+  "@lockReasonTurnOff": {
+    "description": "[DERIVED] Android prompt when turning the lock off."
+  },
+  "lockPinChoose": "Choose a 4-digit PIN",
+  "@lockPinChoose": {
+    "description": "[DERIVED] Kanso PIN setup (phone without a screen lock)."
+  },
+  "lockPinRepeat": "Enter it again",
+  "@lockPinRepeat": {
+    "description": "[DERIVED] Kanso PIN setup, second time."
+  },
+  "lockPinMismatch": "The PINs don't match. Try again.",
+  "@lockPinMismatch": {
+    "description": "[DERIVED]"
+  },
+  "lockPinEnter": "Enter your Kanso PIN",
+  "@lockPinEnter": {
+    "description": "[DERIVED] Lock screen / turning off with a Kanso PIN."
+  },
+  "lockPinWrong": "Wrong PIN",
+  "@lockPinWrong": {
+    "description": "[DERIVED]"
+  },
+  "lockPinNote": "Your phone has no screen lock, so Kanso uses its own PIN. If you forget it, Kanso can't be opened again.",
+  "@lockPinNote": {
+    "description": "[DERIVED] Shown when choosing a Kanso PIN."
+  },
+  "a11yDeleteDigit": "Delete digit",
+  "@a11yDeleteDigit": {
+    "description": "[DERIVED] PIN pad backspace."
+  },
+  "lockPinWait": "Too many tries. Try again in {seconds} s.",
+  "@lockPinWait": {
+    "description": "[DERIVED] After 5 wrong Kanso PINs.",
+    "placeholders": {"seconds": {"type": "int"}}
   }
 }

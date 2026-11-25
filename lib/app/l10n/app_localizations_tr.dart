@@ -2286,4 +2286,48 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aboutMadeBy => 'Salaheddine tarafından yapıldı';
+
+  @override
+  String get lockScreenTitle => 'Kanso kilitli';
+
+  @override
+  String get lockUnlock => 'Kilidi aç';
+
+  @override
+  String get lockReasonUnlock => 'Kanso\'nun kilidini aç';
+
+  @override
+  String get lockReasonTurnOn =>
+      'Uygulama kilidini açmak için kimliğini doğrula';
+
+  @override
+  String get lockReasonTurnOff =>
+      'Uygulama kilidini kapatmak için kimliğini doğrula';
+
+  @override
+  String get lockPinChoose => '4 haneli bir PIN seç';
+
+  @override
+  String get lockPinRepeat => 'Tekrar gir';
+
+  @override
+  String get lockPinMismatch => 'PIN\'ler eşleşmiyor. Tekrar dene.';
+
+  @override
+  String get lockPinEnter => 'Kanso PIN\'ini gir';
+
+  @override
+  String get lockPinWrong => 'Yanlış PIN';
+
+  @override
+  String get lockPinNote =>
+      'Telefonunda ekran kilidi olmadığı için Kanso kendi PIN\'ini kullanır. Unutursan Kanso bir daha açılamaz.';
+
+  @override
+  String get a11yDeleteDigit => 'Rakamı sil';
+
+  @override
+  String lockPinWait(int seconds) {
+    return 'Çok fazla deneme. $seconds sn sonra tekrar dene.';
+  }
 }

@@ -17,14 +17,30 @@ import 'pump_kanso.dart';
 import 'test_database.dart';
 
 import 'package:kanso/core/icons/icon_library.dart';
+import 'package:kanso/app/app_lock/app_lock.dart';
 
 /// The whole app, as on the phone, but with in-memory databases (one per
 /// mode), in-memory app flags and fixed clocks.
 class TestApp {
-  TestApp({MemoryFlagsStore? flags, this.ocrText, this.galleryPhoto})
-    : flags = flags ?? MemoryFlagsStore();
+  TestApp({
+    MemoryFlagsStore? flags,
+    MemoryLockStore? lock,
+    this.ocrText,
+    this.galleryPhoto,
+  }) : flags = flags ?? MemoryFlagsStore(),
+       lock = lock ?? MemoryLockStore();
 
   final MemoryFlagsStore flags;
+
+  /// App lock settings (off unless a test turns it on).
+  final MemoryLockStore lock;
+
+  /// The fake phone lock: what its prompt answers, and whether the phone
+  /// has a screen lock at all.
+  final FakeDeviceAuth deviceAuth = FakeDeviceAuth();
+
+  /// The real-time clock of the App lock (tests move it forward).
+  DateTime lockNow = DateTime(2026, 11, 25, 12);
 
   /// What the fake OCR "reads" from any photo, one row per line
   /// (ML Kit does not run in widget tests). Null reads nothing.
@@ -63,6 +79,10 @@ class TestApp {
       ProviderScope(
         overrides: [
           appFlagsProvider.overrideWithValue(flags),
+          appLockStoreProvider.overrideWithValue(lock),
+          deviceAuthProvider.overrideWithValue(deviceAuth),
+          pinHasherProvider.overrideWithValue(const FakePinHasher()),
+          lockNowProvider.overrideWithValue(() => lockNow),
           clockProvider.overrideWith(
             (ref) => ref.watch(appModeProvider) == AppMode.demo
                 ? FixedClock.demo
@@ -173,4 +193,37 @@ class _FakeSaver implements FileSaver {
     app.savedFiles[name] = utf8.decode(bytes);
     return 'Download/Kanso/$name';
   }
+}
+
+/// The phone's lock in tests: answers what [next] says.
+class FakeDeviceAuth implements DeviceAuth {
+  bool screenLock = true;
+  DeviceAuthResult next = DeviceAuthResult.success;
+
+  /// Reasons the prompt was opened with, in order.
+  final List<String> prompts = [];
+
+  /// Runs while the prompt is open (e.g. Kanso going to the background,
+  /// as with the phone's PIN screen).
+  void Function()? during;
+
+  @override
+  Future<bool> hasScreenLock() async => screenLock;
+
+  @override
+  Future<DeviceAuthResult> authenticate(String reason) async {
+    prompts.add(reason);
+    during?.call();
+    return next;
+  }
+}
+
+/// A stand-in for Android's PBKDF2: salt + PIN, reversed (only the
+/// comparison logic is under test here).
+class FakePinHasher implements PinHasher {
+  const FakePinHasher();
+
+  @override
+  Future<Uint8List> hash(String pin, Uint8List salt) async =>
+      Uint8List.fromList([...salt, ...pin.codeUnits].reversed.toList());
 }

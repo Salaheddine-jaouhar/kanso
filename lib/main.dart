@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'app/app_lock/app_lock.dart';
 import 'app/app_mode.dart';
 import 'app/kanso_app.dart';
 import 'core/frame_stats.dart';
@@ -21,6 +22,7 @@ import 'core/temp_cleanup.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final flags = await SharedPrefsFlagsStore.load();
+  final lock = await SharedPrefsLockStore.load();
   // The wallet icon library (Lucide, ISC): stored icons draw at once.
   await IconLibrary.load(rootBundle);
   LicenseRegistry.addLicense(() async* {
@@ -33,7 +35,10 @@ Future<void> main() async {
   unawaited(cleanOldCameraPhotos());
   runApp(
     ProviderScope(
-      overrides: [appFlagsProvider.overrideWithValue(flags)],
+      overrides: [
+        appFlagsProvider.overrideWithValue(flags),
+        appLockStoreProvider.overrideWithValue(lock),
+      ],
       child: const KansoApp(),
     ),
   );

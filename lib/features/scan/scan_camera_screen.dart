@@ -21,6 +21,7 @@ import 'scan_controller.dart';
 import 'scan_navigation.dart';
 import 'scan_services.dart';
 import 'widgets/receipt_paper.dart';
+import '../../app/app_lock/app_lock.dart';
 
 /// S20 Scan Receipt — camera [DESIGN: Capture (dark), CaptureLight].
 ///
@@ -220,7 +221,10 @@ class _ScanCameraScreenState extends ConsumerState<ScanCameraScreen>
 
   Future<void> _gallery() async {
     if (_busy) return;
-    final path = await ref.read(galleryPickerProvider).pick();
+    // Time in the phone's gallery is not "away" for the App lock.
+    final path = await ref
+        .read(appLockProvider.notifier)
+        .whileOutside(ref.read(galleryPickerProvider).pick);
     if (path == null || !mounted) return;
     ref.read(scanControllerProvider.notifier).usePhoto(path);
     await _read();
