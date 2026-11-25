@@ -143,7 +143,8 @@ class ActivityFilter {
   ) {
     // Type chips.
     final kindType = switch (t.kind) {
-      TxnKind.income || TxnKind.debtReceive => TypeFilter.income,
+      TxnKind.income => TypeFilter.income,
+      // Money back is not Income (25 Nov 2026): shown under "All".
       TxnKind.expense || TxnKind.lend || TxnKind.debtPay => TypeFilter.expense,
       TxnKind.transfer || TxnKind.monthEnd => TypeFilter.transfer,
       // Starting balances only appear under "All".

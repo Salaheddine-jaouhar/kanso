@@ -336,7 +336,10 @@ class _Describe {
       };
 
   String get typeLabel => switch (t.kind) {
-    TxnKind.income || TxnKind.debtReceive => l10n.typeIncome,
+    TxnKind.income => l10n.typeIncome,
+    // Their own types (feedback 25 Nov 2026).
+    TxnKind.debtReceive => l10n.typeMoneyBack,
+    TxnKind.lend => l10n.typeLend,
     TxnKind.transfer || TxnKind.monthEnd => l10n.typeTransfer,
     TxnKind.openingBalance => l10n.txnStartingBalance,
     _ => l10n.typeExpense,

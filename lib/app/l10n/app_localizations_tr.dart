@@ -66,6 +66,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get typeTransfer => 'Transfer';
 
   @override
+  String get typeLend => 'Borç ver';
+
+  @override
+  String get typeMoneyBack => 'Geri alınan';
+
+  @override
+  String get buttonAddLoan => 'Borç ver';
+
+  @override
+  String get noteLendOutside => 'Bütçen değişmez.';
+
+  @override
+  String personToGetBack(String person, String amount) {
+    return '$person · $amount alacak';
+  }
+
+  @override
+  String moreDebtsOwed(String amount) {
+    return 'Alacaklarım $amount';
+  }
+
+  @override
   String get heroRemainingBudget => 'Kalan bütçe';
 
   @override

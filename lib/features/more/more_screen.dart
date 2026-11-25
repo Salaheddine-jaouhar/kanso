@@ -16,7 +16,10 @@ import '../../core/widgets/kanso_scaffold.dart';
 import '../../core/widgets/list_row.dart';
 import '../../core/widgets/pressable.dart';
 import '../../data/data_providers.dart';
+import '../../core/money/money.dart';
+import '../../core/money/money_format.dart';
 import '../../domain/models/account.dart';
+import '../dashboard/dashboard_providers.dart';
 
 /// S40 More [DESIGN: More / MoreDark].
 class MoreScreen extends ConsumerWidget {
@@ -39,6 +42,9 @@ class MoreScreen extends ConsumerWidget {
         )
         .length;
     final walletCount = live.where((a) => a.type == AccountType.wallet).length;
+    // Debts row value: what people still owe you (feedback 25 Nov 2026).
+    final owedToYou =
+        ref.watch(dashboardProvider)?.engine.debtSums.owedToYou ?? Money.zero;
 
     final rows = <(KansoIconData, String, String, String)>[
       (
@@ -148,6 +154,12 @@ class MoreScreen extends ConsumerWidget {
                       ),
                       title: title,
                       subtitle: sub,
+                      trailing: route == AppRoutes.debts && owedToYou.isPositive
+                          ? RowValue(
+                              l10n.moreDebtsOwed(MoneyFormat.whole(owedToYou)),
+                              tone: RowValueTone.muted,
+                            )
+                          : null,
                       chevron: true,
                       onTap: () => context.push(route),
                     ),

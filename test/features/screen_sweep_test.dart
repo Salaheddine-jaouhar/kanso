@@ -24,6 +24,7 @@ final List<String> _routes = [
   '${AppRoutes.add}?type=expense',
   '${AppRoutes.add}?type=income',
   '${AppRoutes.add}?type=transfer',
+  '${AppRoutes.add}?type=lend',
   AppRoutes.transaction('t0198'),
   AppRoutes.transactionEdit('t0198'),
   AppRoutes.transaction('stress'),

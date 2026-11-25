@@ -74,7 +74,9 @@ class TransactionRow extends StatelessWidget {
       ),
       TxnKind.income || TxnKind.debtReceive => (
         t.title ?? category?.name ?? l10n.typeIncome,
-        '${l10n.typeIncome} · ${account(t.toAccountId)}',
+        // Money back is its own type, never Income (25 Nov 2026).
+        '${t.kind == TxnKind.debtReceive ? l10n.typeMoneyBack : l10n.typeIncome}'
+            ' · ${account(t.toAccountId)}',
         _neutral(
           category == null
               ? KansoIcons.incomeArrow

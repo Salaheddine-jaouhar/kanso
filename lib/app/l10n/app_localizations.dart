@@ -206,6 +206,42 @@ abstract class AppLocalizations {
   /// **'Transfer'**
   String get typeTransfer;
 
+  /// 4th choice on Add transaction: money lent to someone (approved by Salaheddine 25 Nov 2026; label wording [DERIVED]).
+  ///
+  /// In en, this message translates to:
+  /// **'Lend'**
+  String get typeLend;
+
+  /// Type of a repayment of money lent: counted in the budget, never as Income (25 Nov 2026). Same word as the CSV export.
+  ///
+  /// In en, this message translates to:
+  /// **'Money back'**
+  String get typeMoneyBack;
+
+  /// [DERIVED] primary button of Add transaction with Lend chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Loan'**
+  String get buttonAddLoan;
+
+  /// [DERIVED] Lend from Savings, a goal or Other (FINANCIAL_LOGIC §7.6).
+  ///
+  /// In en, this message translates to:
+  /// **'Your budget doesn\'t change.'**
+  String get noteLendOutside;
+
+  /// [DERIVED] Owed to me: total of a person with several open loans.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} · {amount} to get back'**
+  String personToGetBack(String person, String amount);
+
+  /// More → Debts row value when someone owes you money (approved by Salaheddine 25 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to me {amount}'**
+  String moreDebtsOwed(String amount);
+
   /// Hero overline, shown in capitals (O-16).
   ///
   /// In en, this message translates to:

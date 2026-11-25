@@ -38,6 +38,32 @@
   "typeIncome": "Income",
   "typeExpense": "Expense",
   "typeTransfer": "Transfer",
+  "typeLend": "Lend",
+  "@typeLend": {
+    "description": "4th choice on Add transaction: money lent to someone (approved by Salaheddine 25 Nov 2026; label wording [DERIVED])."
+  },
+  "typeMoneyBack": "Money back",
+  "@typeMoneyBack": {
+    "description": "Type of a repayment of money lent: counted in the budget, never as Income (25 Nov 2026). Same word as the CSV export."
+  },
+  "buttonAddLoan": "Add Loan",
+  "@buttonAddLoan": {
+    "description": "[DERIVED] primary button of Add transaction with Lend chosen."
+  },
+  "noteLendOutside": "Your budget doesn't change.",
+  "@noteLendOutside": {
+    "description": "[DERIVED] Lend from Savings, a goal or Other (FINANCIAL_LOGIC §7.6)."
+  },
+  "personToGetBack": "{person} · {amount} to get back",
+  "@personToGetBack": {
+    "description": "[DERIVED] Owed to me: total of a person with several open loans.",
+    "placeholders": {"person": {"type": "String"}, "amount": {"type": "String"}}
+  },
+  "moreDebtsOwed": "Owed to me {amount}",
+  "@moreDebtsOwed": {
+    "description": "More → Debts row value when someone owes you money (approved by Salaheddine 25 Nov 2026).",
+    "placeholders": {"amount": {"type": "String"}}
+  },
   "heroRemainingBudget": "Remaining budget",
   "@heroRemainingBudget": {
     "description": "Hero overline, shown in capitals (O-16)."

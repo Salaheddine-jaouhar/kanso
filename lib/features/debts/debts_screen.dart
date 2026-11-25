@@ -25,7 +25,9 @@ import '../../core/widgets/pressable.dart';
 import '../../core/widgets/progress_bar.dart';
 import '../../core/widgets/round_icon_button.dart';
 import '../../core/widgets/segmented_pills.dart';
+import '../../core/text_search.dart';
 import '../../domain/budget/budget_data.dart';
+import '../../domain/budget/debt_math.dart';
 import '../../domain/models/debt.dart';
 import '../../domain/models/transaction.dart';
 import '../dashboard/dashboard_providers.dart';
@@ -81,6 +83,34 @@ class _DebtsScreenState extends ConsumerState<DebtsScreen> {
         if (!d.paidOff) d,
     ];
     final total = Money.sum([for (final d in open) d.remaining]);
+
+    // Owed to me (feedback 25 Nov 2026): loans grouped by person; a person
+    // with several open loans gets a total line above them.
+    final people = owe ? const <PersonOwed>[] : owedByPerson(view.data);
+    final cards = <({DebtView debt, String? header})>[];
+    if (owe) {
+      for (final d in debts) {
+        cards.add((debt: d, header: null));
+      }
+    } else {
+      for (final p in people) {
+        final theirs = [
+          for (final d in open)
+            if (foldForSearch(d.debt.person) == foldForSearch(p.person)) d,
+        ];
+        for (final (i, d) in theirs.indexed) {
+          cards.add((
+            debt: d,
+            header: i == 0 && p.loans > 1
+                ? l10n.personToGetBack(p.person, MoneyFormat.whole(p.remaining))
+                : null,
+          ));
+        }
+      }
+      for (final d in debts) {
+        if (d.paidOff) cards.add((debt: d, header: null));
+      }
+    }
 
     // Hero line on the right: next installment / nearest expected payback.
     String? heroRight;
@@ -178,7 +208,7 @@ class _DebtsScreenState extends ConsumerState<DebtsScreen> {
                         child: Text(
                           owe
                               ? l10n.debtsCount(open.length)
-                              : l10n.peopleCount(open.length),
+                              : l10n.peopleCount(people.length),
                           style: KansoTypography.label.copyWith(
                             color: KansoHeroColors.muted,
                           ),
@@ -200,10 +230,23 @@ class _DebtsScreenState extends ConsumerState<DebtsScreen> {
                 ],
               ),
             ),
-            for (final d in debts) ...[
+            for (final card in cards) ...[
               const SizedBox(height: KansoSpacing.blockGap),
+              if (card.header != null)
+                Padding(
+                  padding: const EdgeInsets.only(
+                    left: KansoSpacing.ml,
+                    bottom: KansoSpacing.sm,
+                  ),
+                  child: Text(
+                    card.header!,
+                    style: KansoTypography.label.copyWith(
+                      color: c.textSecondary,
+                    ),
+                  ),
+                ),
               _DebtCard(
-                view: d,
+                view: card.debt,
                 data: view.engine.data,
                 textMuted: c.textSecondary,
               ),

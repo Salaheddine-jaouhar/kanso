@@ -349,3 +349,10 @@ Start state = the demo data (§ DATA_MODEL "Demo dataset"): budget 28.000, fixed
 | T25 | Wallet Move money out more than remaining | rejected |
 | T26 | New wallet ₺5.000 taken from Main | spent 11.400 ("Wallets" 5.000) · remaining 1.800 (design ✓) |
 | T27 | Closed period: used 21.200 + month-end leftover 6.800 | Cash flow Used bar = 21.200 · Reports Used tile for that period = 28.000 **[DEC-K]** |
+| T28 | Fresh: Main 10.000, Savings 20.000, budget 8.000. Lend 1.500 from Main, repaid into Main the same month (switch ON) | remaining 8.000 → 6.500 → 8.000 · Income 0 **[25 Nov 2026]** |
+| T29 | Lend 1.500 from Main on 28 Nov, repaid 3 Dec into Main | Nov remaining 6.500 · Dec budget and remaining 9.500 |
+| T30 | Lend 2.000 from Savings; repaid into Main | budget untouched by the loan · remaining +2.000 · Savings 18.000 |
+| T31 | Lend from Savings, repaid into Savings | budget never changes |
+| T32 | Lend 1.500 from Main, repaid into Savings | spent stays 1.500 · Savings +1.500 · budget not restored |
+| T33 | Repayments 500 + 1.000 on a 1.500 loan | owed 1.500 → 1.000 → 0 · per person: loans to the same name add up |
+| T34 | Money back into Main | never in Income totals, reports or the Income filter ("Money back" is its own type) |

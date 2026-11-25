@@ -143,6 +143,7 @@ class _SwitchesDemoState extends State<_SwitchesDemo> {
           incomeLabel: l10n.typeIncome,
           expenseLabel: l10n.typeExpense,
           transferLabel: l10n.typeTransfer,
+          lendLabel: l10n.typeLend,
         ),
         const SizedBox(height: KansoSpacing.ml),
         SegmentedPills<int>(

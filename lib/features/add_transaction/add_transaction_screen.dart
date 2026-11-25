@@ -67,6 +67,7 @@ class AddTransactionScreen extends ConsumerStatefulWidget {
 class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   static const int _gridSlots = 9; // + "More" = 2 rows of 5 (board)
   static const int _noteMax = 80;
+  static const int _personMax = 30; // same as the debt form
 
   /// The route's values; they pick this screen's own form.
   late final AddArgs _args = (
@@ -80,11 +81,21 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   late final TextEditingController _note = TextEditingController(
     text: ref.read(_formProvider).note,
   );
+  // Created at once (not on first use): dispose() must never be the
+  // first to touch it, when reading the form is no longer allowed.
+  late final TextEditingController _person;
+
+  @override
+  void initState() {
+    super.initState();
+    _person = TextEditingController(text: ref.read(_formProvider).person);
+  }
   bool _saving = false;
 
   @override
   void dispose() {
     _note.dispose();
+    _person.dispose();
     super.dispose();
   }
 
@@ -178,6 +189,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                   TransactionType.expense => l10n.buttonAddExpense,
                   TransactionType.income => l10n.buttonAddIncome,
                   TransactionType.transfer => l10n.buttonAddTransfer,
+                  TransactionType.lend => l10n.buttonAddLoan,
                 },
           onPressed: (preview?.canSave ?? false) && !_saving ? _save : null,
         ),
@@ -192,6 +204,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                     incomeLabel: l10n.typeIncome,
                     expenseLabel: l10n.typeExpense,
                     transferLabel: l10n.typeTransfer,
+                    lendLabel: l10n.typeLend,
                   ),
                   const SizedBox(height: KansoSpacing.l),
                   AmountInput(
@@ -209,6 +222,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                   const SizedBox(height: KansoSpacing.xxl),
                   if (type == TransactionType.transfer)
                     ..._transferSection(l10n, form, preview, view)
+                  else if (type == TransactionType.lend)
+                    ..._lendSection(l10n, form, view)
                   else
                     ..._categorySection(l10n, form, preview, view),
                   ..._notes(l10n, form, preview, view),
@@ -360,6 +375,48 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     if (id != null) ref.read(_formProvider.notifier).setCategory(id);
   }
 
+  // ── Lend ───────────────────────────────────────────────────────────────
+
+  /// Lend (feedback 25 Nov 2026): who, and the account the money leaves.
+  /// Saved as a loan in Debts → Owed to me (FINANCIAL_LOGIC §7.6).
+  List<Widget> _lendSection(
+    AppLocalizations l10n,
+    AddForm form,
+    DashboardView view,
+  ) {
+    final setter = ref.read(_formProvider.notifier);
+    final data = view.data;
+    final account = data.accountsById[form.accountId];
+    return [
+      KansoTextField(
+        label: l10n.fieldWho,
+        controller: _person,
+        maxLength: _personMax,
+        textInputAction: TextInputAction.next,
+        onChanged: setter.setPerson,
+      ),
+      const SizedBox(height: KansoSpacing.xxl),
+      _SectionTitle(title: l10n.lentFrom),
+      if (account != null)
+        AccountSelector(
+          icon: accountIcon(account),
+          name: account.name,
+          detail: accountDetail(l10n, account, view.engine),
+          onTap: () async {
+            final id = await showAccountPicker(
+              context: context,
+              // Accounts, goals and Other; not wallets (§7.6).
+              kind: AccountPickerKind.walletSource,
+              accounts: data.accounts.toList(),
+              engine: view.engine,
+              selectedId: form.accountId,
+            );
+            if (id != null) setter.setAccount(id);
+          },
+        ),
+    ];
+  }
+
   // ── Transfer ───────────────────────────────────────────────────────────
 
   List<Widget> _transferSection(
@@ -470,6 +527,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         info(l10n.noteFromOther);
       case TransferNote.between:
         info(l10n.noteBetweenAccounts);
+      case TransferNote.lentOutside:
+        info(l10n.noteLendOutside);
       case null:
         break;
     }

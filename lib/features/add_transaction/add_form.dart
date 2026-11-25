@@ -3,6 +3,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../core/clock.dart';
 import '../../core/dates/period_math.dart';
+import '../../core/icons/kanso_icon_data.dart';
 import '../../core/money/money.dart';
 import '../../core/widgets/type_switch.dart';
 import '../../data/db/database_provider.dart';
@@ -12,6 +13,7 @@ import '../../domain/models/account.dart';
 import '../../domain/models/category.dart';
 import '../../domain/models/transaction.dart';
 import '../dashboard/dashboard_providers.dart';
+import '../debts/debt_actions.dart';
 
 /// Everything typed on the Add screen (S11–S16, S33). Kept in memory until
 /// the primary button is pressed (INTERACTIONS §0).
@@ -26,6 +28,7 @@ class AddForm {
     this.toId = Account.savingsId,
     this.budgetSwitch,
     this.note = '',
+    this.person = '',
     this.editId,
     this.dirty = false,
   });
@@ -49,6 +52,9 @@ class AddForm {
   final DateTime date;
   final String note;
 
+  /// Lend: who the money goes to ("Lent to Ahmet").
+  final String person;
+
   /// Set in edit mode (S33).
   final String? editId;
 
@@ -71,7 +77,8 @@ class AddForm {
       toId == other.toId &&
       budgetSwitch == other.budgetSwitch &&
       date == other.date &&
-      note.trim() == other.note.trim();
+      note.trim() == other.note.trim() &&
+      person.trim() == other.person.trim();
 
   AddForm copyWith({
     TransactionType? type,
@@ -86,6 +93,7 @@ class AddForm {
     bool clearSwitch = false,
     DateTime? date,
     String? note,
+    String? person,
     bool? dirty,
   }) => AddForm(
     type: type ?? this.type,
@@ -97,6 +105,7 @@ class AddForm {
     budgetSwitch: clearSwitch ? null : budgetSwitch ?? this.budgetSwitch,
     date: date ?? this.date,
     note: note ?? this.note,
+    person: person ?? this.person,
     editId: editId,
     dirty: dirty ?? this.dirty,
   );
@@ -135,6 +144,7 @@ class AddFormController extends Notifier<AddForm> {
         type: switch (original.kind) {
           TxnKind.income => TransactionType.income,
           TxnKind.transfer => TransactionType.transfer,
+          TxnKind.lend => TransactionType.lend,
           _ => TransactionType.expense,
         },
         amount: original.amount,
@@ -149,6 +159,7 @@ class AddFormController extends Notifier<AddForm> {
         budgetSwitch: original.countInBudget,
         date: dateOnly(original.date),
         note: original.note ?? '',
+        person: original.kind == TxnKind.lend ? original.title ?? '' : '',
         editId: original.id,
       );
     }
@@ -230,16 +241,46 @@ class AddFormController extends Notifier<AddForm> {
 
   void setNote(String note) => _set(state.copyWith(note: note));
 
+  void setPerson(String person) => _set(state.copyWith(person: person));
+
   /// Saves (add or edit) — one transaction, one database write.
   /// [preview] is this form's [addPreviewProvider] value (read by the
   /// screen: the preview depends on the form, so the form cannot read it).
   Future<void> save(AddPreview? preview) async {
     if (preview == null || !preview.canSave) return;
     final repo = TransactionsRepository(ref.read(databaseProvider));
+    final t = preview.txn;
+    if (state.type == TransactionType.lend) {
+      final debts = ref.read(debtActionsProvider);
+      if (!state.isEdit) {
+        // A new loan in Debts → Owed to me, with its `lend` transaction.
+        await debts.createOwed(
+          person: state.person,
+          icon: KansoIcons.person.name,
+          amount: t.amount,
+          fromAccountId: t.fromAccountId!,
+          dateLent: t.date,
+          note: t.note,
+        );
+        return;
+      }
+      await repo.update(t);
+      // The loan carries the person's name too.
+      final debt = ref
+          .read(dashboardProvider)
+          ?.data
+          .debts
+          .where((d) => d.id == t.debtId)
+          .firstOrNull;
+      if (debt != null && debt.person != t.title) {
+        await debts.update(debt.copyWith(person: t.title));
+      }
+      return;
+    }
     if (state.isEdit) {
-      await repo.update(preview.txn);
+      await repo.update(t);
     } else {
-      await repo.add(preview.txn);
+      await repo.add(t);
     }
   }
 }
@@ -266,6 +307,9 @@ enum TransferNote {
 
   /// No budget effect.
   between,
+
+  /// Lend from Savings, a goal or Other: the budget doesn't change.
+  lentOutside,
 }
 
 /// The live result of the form: the transaction it would save and the
@@ -324,7 +368,8 @@ final addPreviewProvider = Provider.autoDispose.family<AddPreview?, AddArgs>((
     for (final c in data.categories)
       if (c.type == type && c.isMain && !c.isDeleted && !c.isUncategorized) c,
   ]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
-  final category = form.type == TransactionType.transfer
+  final lend = form.type == TransactionType.lend;
+  final category = form.type == TransactionType.transfer || lend
       ? null
       : data.categoriesById[form.categoryId] ?? categories.firstOrNull;
 
@@ -358,6 +403,7 @@ final addPreviewProvider = Provider.autoDispose.family<AddPreview?, AddArgs>((
       TransactionType.expense => TxnKind.expense,
       TransactionType.income => TxnKind.income,
       TransactionType.transfer => TxnKind.transfer,
+      TransactionType.lend => TxnKind.lend,
     },
     amount: amount,
     date: date,
@@ -377,7 +423,7 @@ final addPreviewProvider = Provider.autoDispose.family<AddPreview?, AddArgs>((
                   data.mainCategoryOf(form.categoryId!) == category!.id
               ? form.categoryId
               : category!.id),
-    title: original?.title,
+    title: lend ? form.person.trim() : original?.title,
     note: form.note.trim().isEmpty ? null : form.note.trim(),
     countInBudget: switchShown ? switchOn : null,
     occurrenceId: original?.occurrenceId,
@@ -398,6 +444,13 @@ final addPreviewProvider = Provider.autoDispose.family<AddPreview?, AddArgs>((
 
   TransferNote? note;
   Money? walletLeft;
+  if (lend) {
+    // The account decides (FINANCIAL_LOGIC §7.6): from Main/Cash it is
+    // spent ("Sent out"); from Savings, a goal or Other nothing changes.
+    note = isBudget(form.accountId)
+        ? TransferNote.sentOut
+        : TransferNote.lentOutside;
+  }
   if (transfer) {
     final from = form.fromId;
     final to = form.toId;
@@ -433,7 +486,10 @@ final addPreviewProvider = Provider.autoDispose.family<AddPreview?, AddArgs>((
     before: before,
     after: after,
     balancesAfter: afterEngine.balances,
-    canSave: validAmount && validTransfer && (transfer || category != null),
+    canSave:
+        validAmount &&
+        validTransfer &&
+        (lend ? form.person.trim().isNotEmpty : transfer || category != null),
     switchShown: switchShown,
     switchOn: switchOn,
     transferNote: note,

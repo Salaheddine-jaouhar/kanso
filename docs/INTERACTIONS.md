@@ -60,6 +60,7 @@
 | Trigger | Effect |
 |---|---|
 | Type switch | Changes form; amount is kept; category resets to default; account defaults: Expense → Main bank, Income → Main bank, Transfer → From Main bank / To Savings. [DERIVED] |
+| Lend (4th type, 25 Nov 2026) | Who + Lent from (accounts, goals, Other; not wallets) + date + note → "Add Loan" creates a loan in Debts → Owed to me with its `lend` transaction (FINANCIAL_LOGIC §7.6). Note: from Main/Cash the "Sent out" note with live numbers; otherwise "Your budget doesn't change." Editing a lend keeps it a loan. |
 | Category tile | Selects (one only). "More" → full category sheet (all categories incl. subcategories, grouped). "Edit" → S47. |
 | Subcategory | If the chosen category has subcategories, a chip row appears under the grid: "All {Category}" (default) + subcategory chips. [DERIVED] |
 | Account row (Expense/Income) | Opens S18 (Accounts + Wallets). Income allows Accounts only (Main bank, Cash, Savings). [DERIVED from money model] |

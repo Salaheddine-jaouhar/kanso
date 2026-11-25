@@ -4,9 +4,18 @@ import '../../app/theme/kanso_colors.dart';
 import '../../app/theme/kanso_theme.dart';
 import '../icons/kanso_icon_data.dart';
 import 'segmented_pills.dart';
+import '../icons/icon_library.dart';
 
 /// The three kinds of transaction on the Add screen.
-enum TransactionType { income, expense, transfer }
+enum TransactionType {
+  income,
+  expense,
+  transfer,
+
+  /// Money lent to someone (feedback 25 Nov 2026): saved as a loan in
+  /// Debts → Owed to me.
+  lend,
+}
 
 /// Income / Expense / Transfer switch at the top of the Add screen
 /// (DESIGN_SYSTEM.md §8 TypeSwitch). Each icon keeps its own colour.
@@ -20,6 +29,7 @@ class TypeSwitch extends StatelessWidget {
     required this.incomeLabel,
     required this.expenseLabel,
     required this.transferLabel,
+    required this.lendLabel,
   });
 
   final TransactionType selected;
@@ -29,6 +39,7 @@ class TypeSwitch extends StatelessWidget {
   final String incomeLabel;
   final String expenseLabel;
   final String transferLabel;
+  final String lendLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +67,14 @@ class TypeSwitch extends StatelessWidget {
           value: TransactionType.transfer,
           label: transferLabel,
           icon: KansoIcons.transfer,
+          iconColor: c.textSecondary,
+          iconColorSelected: KansoTypeSwitchColors.transferSelected,
+        ),
+        SegmentItem(
+          value: TransactionType.lend,
+          label: lendLabel,
+          // Lucide "hand-coins": money handed to someone.
+          icon: iconNamed('lucide:hand-coins') ?? KansoIcons.expenseArrow,
           iconColor: c.textSecondary,
           iconColorSelected: KansoTypeSwitchColors.transferSelected,
         ),

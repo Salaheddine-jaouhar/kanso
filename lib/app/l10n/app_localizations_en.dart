@@ -66,6 +66,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typeTransfer => 'Transfer';
 
   @override
+  String get typeLend => 'Lend';
+
+  @override
+  String get typeMoneyBack => 'Money back';
+
+  @override
+  String get buttonAddLoan => 'Add Loan';
+
+  @override
+  String get noteLendOutside => 'Your budget doesn\'t change.';
+
+  @override
+  String personToGetBack(String person, String amount) {
+    return '$person · $amount to get back';
+  }
+
+  @override
+  String moreDebtsOwed(String amount) {
+    return 'Owed to me $amount';
+  }
+
+  @override
   String get heroRemainingBudget => 'Remaining budget';
 
   @override
