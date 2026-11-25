@@ -256,8 +256,8 @@ void main() {
     final f = app.sharedFiles.single;
     expect(f.name, startsWith('kanso_demo_all_'));
     final csv = utf8.decode(f.bytes);
-    expect(csv, contains('.03.2026;')); // March, the first month
-    expect(csv, contains('.11.2026;'));
+    expect(csv, contains('2026-03-')); // March, the first month
+    expect(csv, contains('2026-11-'));
   });
 
   testWidgets('About: version, data line, made by', (tester) async {

@@ -46,6 +46,10 @@ class TransactionsPdf {
   static const double _smallSize = 8;
   static const double _gap = 12;
 
+  /// Wide enough for "30 Kas 2026" on one line (seen wrapping on the
+  /// phone at 58).
+  static const double _dateColumn = 70;
+
   static PdfColor _pdf(Color c) => PdfColor.fromInt(c.toARGB32());
   static final PdfColor _ink = _pdf(KansoColors.light.textPrimary);
   static final PdfColor _muted = _pdf(KansoColors.light.textSecondary);
@@ -165,7 +169,7 @@ class TransactionsPdf {
           pw.SizedBox(height: _gap * 1.5),
           pw.Table(
             columnWidths: const {
-              0: pw.FixedColumnWidth(58),
+              0: pw.FixedColumnWidth(_dateColumn),
               1: pw.FlexColumnWidth(3),
               2: pw.FlexColumnWidth(2.4),
               3: pw.FlexColumnWidth(2.4),

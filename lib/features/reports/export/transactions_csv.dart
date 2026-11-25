@@ -10,13 +10,16 @@ import '../../../domain/models/transaction.dart';
 /// first (M9-EXPORT, 20 Nov 2026 — replaces the display-only Export of
 /// DEC-10 for CSV; PDF stays display-only).
 ///
-/// Made to open straight in Excel set to Turkish:
-/// - `;` between columns (Turkish Excel's list separator, because `,` is
-///   the decimal mark);
-/// - UTF-8 with a byte-order mark, so "ş", "ğ" and "₺" show correctly;
-/// - amounts as plain numbers with a decimal comma and no thousands dots
-///   ("-642,80"), so Excel can add them up; money out is negative;
-/// - dates as 13.11.2026.
+/// Made to open straight in Excel. Excel splits a CSV with the PC's own
+/// regional settings, so the format follows the app's language
+/// (Salaheddine, 25 Nov 2026 — checked in Excel set to English):
+/// - Turkish: `;` between columns, decimal comma ("-642,80"), 13.11.2026
+///   (Turkish Excel);
+/// - English: `,` between columns, decimal point ("-642.80"), 2026-11-13
+///   (English Excel; ISO dates are read as dates);
+/// - always UTF-8 with a byte-order mark, so "ş", "ğ" and "₺" show
+///   correctly; amounts are plain numbers without thousands separators, so
+///   Excel can add them up; money out is negative.
 ///
 /// No money is calculated here: amounts are copied from the kuruş values.
 class TransactionsCsv {
@@ -25,7 +28,10 @@ class TransactionsCsv {
   final BudgetData data;
   final AppLocalizations l10n;
 
-  static const String _separator = ';';
+  /// Turkish Excel or English Excel conventions (see above).
+  late final bool _turkish = l10n.localeName.startsWith('tr');
+  late final String _separator = _turkish ? ';' : ',';
+  late final String _decimal = _turkish ? ',' : '.';
   static const String _newLine = '\r\n';
   static const String _bom = '﻿';
 
@@ -80,28 +86,35 @@ class TransactionsCsv {
 
   /// Quotes a cell that contains the separator, a quote or a line break
   /// (RFC 4180).
-  static String _escape(String cell) {
-    if (!cell.contains(RegExp('[;"\r\n]'))) return cell;
+  String _escape(String cell) {
+    // Separator, quote, carriage return (13) or line feed (10).
+    final special = [
+      _separator,
+      '"',
+      String.fromCharCode(13),
+      String.fromCharCode(10),
+    ];
+    if (!special.any(cell.contains)) return cell;
     return '"${cell.replaceAll('"', '""')}"';
   }
 
-  static String _date(DateTime d) =>
-      '${_two(d.day)}.${_two(d.month)}.${d.year}';
+  String _date(DateTime d) => _turkish
+      ? '${_two(d.day)}.${_two(d.month)}.${d.year}'
+      : '${d.year}-${_two(d.month)}-${_two(d.day)}';
 
   static String _two(int v) => v.toString().padLeft(2, '0');
 
-  /// "-642,80" for money out, "28000,00" for money in or moved.
-  static String _amount(Txn t) {
+  /// "-642,80" / "-642.80" for money out, "28000,00" for money in or moved.
+  String _amount(Txn t) {
     final out = switch (t.kind) {
       TxnKind.expense || TxnKind.lend || TxnKind.debtPay => true,
       _ => false,
     };
     final signed = out ? -t.amount.kurus : t.amount.kurus;
     final k = signed.abs();
-    return '${signed < 0 ? '-' : ''}${k ~/ 100},${_two(k % 100)}';
+    return '${signed < 0 ? '-' : ''}${k ~/ 100}$_decimal${_two(k % 100)}';
   }
 
-  /// The type column ("Expense", "Money back"…); the PDF uses it too.
   String typeLabel(TxnKind kind) => switch (kind) {
     TxnKind.expense => l10n.typeExpense,
     TxnKind.income => l10n.typeIncome,

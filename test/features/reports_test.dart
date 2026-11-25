@@ -107,13 +107,16 @@ void main() {
     await TestApp.settle(tester, rounds: 8);
     expect(app.savedFiles.keys, ['kanso_demo_2026-11.csv']);
     final csv = app.savedFiles.values.single;
-    expect(csv, startsWith('Date;Type;Description;')); // BOM dropped by decode
     expect(
       csv,
-      contains('03.11.2026;Expense;BİM;Food / Groceries;Cash;;-457,20;'),
+      startsWith('Date,Type,Description,'),
+    ); // English: commas (BOM dropped by decode)
+    expect(
+      csv,
+      contains('2026-11-03,Expense,BİM,Food / Groceries,Cash,,-457.20,'),
     );
-    expect(csv, contains(';-642,80;')); // Migros, 13 Nov
-    expect(csv, isNot(contains('.10.2026'))); // November only
+    expect(csv, contains(',-642.80,')); // Migros, 13 Nov
+    expect(csv, isNot(contains('2026-10-'))); // November only
     expect(
       find.text('Saved in Download/Kanso/kanso_demo_2026-11.csv'),
       findsOneWidget,
