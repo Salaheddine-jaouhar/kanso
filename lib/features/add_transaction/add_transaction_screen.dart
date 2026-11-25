@@ -499,12 +499,18 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         notes.add(KansoNote(text: text, kind: kind));
     final remainingFromTo = (w(p.before.remaining), w(p.after.remaining));
     String name(String id) => data.accountsById[id]?.name ?? '';
+    // Notes with live numbers wait for an amount: "from ₺6.800 to ₺6.800"
+    // says nothing (Salaheddine, 25 Nov 2026).
+    final hasAmount = (form.amount ?? Money.zero).isPositive;
+    void live(String text) {
+      if (hasAmount) info(text);
+    }
 
     switch (p.transferNote) {
       case TransferNote.saved:
-        info(l10n.noteSavedFromTo(remainingFromTo.$1, remainingFromTo.$2));
+        live(l10n.noteSavedFromTo(remainingFromTo.$1, remainingFromTo.$2));
       case TransferNote.wallet:
-        info(
+        live(
           l10n.noteWalletFromTo(
             name(form.fromId),
             remainingFromTo.$1,
@@ -512,18 +518,20 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
           ),
         );
       case TransferNote.sentOut:
-        info(l10n.noteSentOutFromTo(remainingFromTo.$1, remainingFromTo.$2));
+        live(l10n.noteSentOutFromTo(remainingFromTo.$1, remainingFromTo.$2));
       case TransferNote.intoBudget:
-        info(
-          p.switchOn
-              ? l10n.noteBudgetUp(
-                  w(p.before.budget),
-                  w(p.after.budget),
-                  remainingFromTo.$1,
-                  remainingFromTo.$2,
-                )
-              : l10n.noteStaysOutside(name(form.toId)),
-        );
+        if (p.switchOn) {
+          live(
+            l10n.noteBudgetUp(
+              w(p.before.budget),
+              w(p.after.budget),
+              remainingFromTo.$1,
+              remainingFromTo.$2,
+            ),
+          );
+        } else {
+          info(l10n.noteStaysOutside(name(form.toId)));
+        }
       case TransferNote.fromOther:
         info(l10n.noteFromOther);
       case TransferNote.between:

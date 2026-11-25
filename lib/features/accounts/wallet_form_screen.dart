@@ -279,8 +279,10 @@ class _WalletFormScreenState extends ConsumerState<WalletFormScreen> {
                   if (id != null) setState(() => _source = id);
                 },
               ),
-            const SizedBox(height: KansoSpacing.ml),
-            KansoNote(text: _sourceNote(l10n, view)),
+            if (_sourceNote(l10n, view) case final note?) ...[
+              const SizedBox(height: KansoSpacing.ml),
+              KansoNote(text: note),
+            ],
           ],
         ],
       ),
@@ -289,10 +291,13 @@ class _WalletFormScreenState extends ConsumerState<WalletFormScreen> {
 
   /// "The budget leaves Main bank now: your remaining goes from ₺6.800 to
   /// ₺1.800…" — live, from the engine (FINANCIAL_LOGIC §7.3).
-  String _sourceNote(AppLocalizations l10n, DashboardView view) {
+  /// Null until a budget is typed: live numbers need an amount
+  /// (25 Nov 2026).
+  String? _sourceNote(AppLocalizations l10n, DashboardView view) {
     final data = view.data;
     if (data.typeOf(_source) == AccountType.other) return l10n.noteFromOther;
     if (!data.isBudgetAccount(_source)) return l10n.noteBetweenAccounts;
+    if (!(_budget ?? Money.zero).isPositive) return null;
     final preview = BudgetEngine(
       data
           .withTransactions([

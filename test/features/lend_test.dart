@@ -258,4 +258,44 @@ void main() {
     expect(t.kind, TxnKind.debtReceive);
     expect(t.debtId, 'd4');
   });
+
+  testWidgets('notes with live numbers wait for an amount (Add, new wallet, '
+      'record payment)', (tester) async {
+    await openDemo(tester);
+    Finder fromTo() => find.textContaining('goes from');
+
+    await go(tester, '/add?type=lend');
+    expect(fromTo(), findsNothing);
+    await tester.enterText(find.byType(TextField).first, '500');
+    await TestApp.settle(tester, rounds: 3);
+    expect(fromTo(), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, '');
+    await TestApp.settle(tester, rounds: 3);
+    expect(fromTo(), findsNothing);
+    // Notes without numbers still show at once.
+    await TestApp.tap(tester, find.text('Main bank'));
+    await TestApp.tap(tester, find.text('Savings').last);
+    expect(find.text("Your budget doesn't change."), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await TestApp.settle(tester);
+    await TestApp.tap(tester, find.text('Discard'));
+
+    await go(tester, '/wallets/new');
+    expect(fromTo(), findsNothing);
+    await tester.enterText(find.byType(TextField).at(1), '5000');
+    await TestApp.settle(tester, rounds: 3);
+    expect(fromTo(), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await TestApp.settle(tester);
+    if (find.text('Discard').evaluate().isNotEmpty) {
+      await TestApp.tap(tester, find.text('Discard'));
+    }
+
+    await go(tester, '/debts/d2');
+    await TestApp.tap(tester, find.text('Record payment'));
+    expect(fromTo(), findsNothing);
+    await tester.enterText(find.byType(TextField).last, '1000');
+    await TestApp.settle(tester, rounds: 3);
+    expect(fromTo(), findsOneWidget);
+  });
 }

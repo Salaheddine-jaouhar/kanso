@@ -85,16 +85,22 @@ class _PayDebtSheetState extends ConsumerState<_PayDebtSheet> {
       ]),
     ).periodFigures(view.period, today: view.now);
     final before = view.figures;
-    final String note;
+    // Notes with live numbers wait for an amount (25 Nov 2026).
+    final hasAmount = amount.isPositive;
+    final String? note;
     if (_owe) {
-      note = data.isBudgetAccount(_account)
+      note = !hasAmount && data.isBudgetAccount(_account)
+          ? null
+          : data.isBudgetAccount(_account)
           ? l10n.debtPayBudgetNote(
               MoneyFormat.whole(before.remaining),
               MoneyFormat.whole(preview.remaining),
             )
           : l10n.debtPayOutsideNote;
     } else {
-      note = intoBudget && _addToBudget
+      note = !hasAmount && intoBudget && _addToBudget
+          ? null
+          : intoBudget && _addToBudget
           ? l10n.noteBudgetUp(
               MoneyFormat.whole(before.budget),
               MoneyFormat.whole(preview.budget),
@@ -206,8 +212,10 @@ class _PayDebtSheetState extends ConsumerState<_PayDebtSheet> {
             onChanged: (v) => setState(() => _addToBudget = v),
           ),
         ],
-        const SizedBox(height: KansoSpacing.ml),
-        KansoNote(text: note),
+        if (note != null) ...[
+          const SizedBox(height: KansoSpacing.ml),
+          KansoNote(text: note),
+        ],
         const SizedBox(height: KansoSpacing.xl),
         PrimaryButton(
           label: l10n.buttonConfirmPayment,
