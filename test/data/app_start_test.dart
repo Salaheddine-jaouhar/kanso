@@ -186,4 +186,32 @@ void main() {
       PeriodRange(DateTime(2027, 2, 28), DateTime(2027, 3, 31)),
     );
   });
+
+  test(
+    'start day changed 1 → 15 (M3-STARTDAY, O-8): the current period '
+    'keeps its dates; one short period 1–14 Dec; then 15th to 14th',
+    () async {
+      await setUp1Nov();
+      // In November the user changes "Month starts on" to the 15th.
+      await SettingsRepository(db).setInt(SettingKeys.monthStartDay, 15);
+      final same = await start.run(DateTime(2026, 11, 20));
+      expect(same.createdPeriods, isEmpty);
+      expect(
+        same.currentPeriod!.range,
+        PeriodRange(DateTime(2026, 11), DateTime(2026, 12)),
+      );
+
+      final dec = await start.run(DateTime(2026, 12, 2));
+      expect(
+        dec.createdPeriods.single.range,
+        PeriodRange(DateTime(2026, 12), DateTime(2026, 12, 15)),
+      );
+
+      final mid = await start.run(DateTime(2026, 12, 16));
+      expect(
+        mid.createdPeriods.single.range,
+        PeriodRange(DateTime(2026, 12, 15), DateTime(2027, 1, 15)),
+      );
+    },
+  );
 }
