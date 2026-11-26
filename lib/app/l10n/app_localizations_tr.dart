@@ -687,6 +687,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get a11yHiddenAmounts => 'Tutarlar gizli. Göstermek için dokun.';
 
   @override
+  String get a11yHideAmounts => 'Tutarları gizle';
+
+  @override
+  String get a11yShowAmounts => 'Tutarları göster';
+
+  @override
   String heroLastDay(String amount) {
     return 'Son gün · $amount kaldı';
   }

@@ -189,4 +189,24 @@ void main() {
       expect(nov.baseBudget, const Money.lira(20000));
     });
   });
+
+  testWidgets('the eye on the hero hides and shows the amounts, and '
+      'remembers it (26 Nov 2026)', (tester) async {
+    final app = await openDemo(tester);
+    Future<String?> saved() async => (await tester.runAsync(
+      () => SettingsRepository(app.databases[AppMode.demo]!).getAll(),
+    ))![SettingKeys.hideAmounts];
+
+    Finder amount() => find.textContaining('6.800', findRichText: true);
+    expect(amount(), findsWidgets); // hero amount visible
+    await TestApp.tap(tester, find.bySemanticsLabel('Hide amounts'));
+    expect(find.text('₺••••'), findsWidgets);
+    expect(amount(), findsNothing);
+    expect(await saved(), 'true');
+
+    await TestApp.tap(tester, find.bySemanticsLabel('Show amounts'));
+    expect(find.text('₺••••'), findsNothing);
+    expect(amount(), findsWidgets);
+    expect(await saved(), 'false');
+  });
 }

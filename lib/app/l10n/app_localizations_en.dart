@@ -698,6 +698,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get a11yHiddenAmounts => 'Amounts hidden. Tap to show.';
 
   @override
+  String get a11yHideAmounts => 'Hide amounts';
+
+  @override
+  String get a11yShowAmounts => 'Show amounts';
+
+  @override
   String heroLastDay(String amount) {
     return 'Last day · $amount left';
   }

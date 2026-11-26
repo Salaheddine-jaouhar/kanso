@@ -486,6 +486,14 @@
   },
   "buttonStartMonth": "Start the month",
   "a11yHiddenAmounts": "Amounts hidden. Tap to show.",
+  "a11yHideAmounts": "Hide amounts",
+  "@a11yHideAmounts": {
+    "description": "[DERIVED] Screen-reader label of the eye on the dashboard hero (26 Nov 2026)."
+  },
+  "a11yShowAmounts": "Show amounts",
+  "@a11yShowAmounts": {
+    "description": "[DERIVED] Same eye while amounts are hidden."
+  },
   "heroLastDay": "Last day · {amount} left",
   "@heroLastDay": {
     "description": "Hero day line on the period's last day (FINANCIAL_LOGIC §5.2: \"Last day\" + the full remaining amount). Derived wording.",

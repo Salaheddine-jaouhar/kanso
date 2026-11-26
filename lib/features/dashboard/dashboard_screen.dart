@@ -18,6 +18,8 @@ import 'widgets/dashboard_cards.dart';
 import 'widgets/dashboard_hero.dart';
 import 'widgets/new_month_sheet.dart';
 import 'widgets/switch_budget_sheet.dart';
+import '../settings/settings_actions.dart';
+import '../../data/repositories/settings_repository.dart';
 
 /// S06 Dashboard, with its states S07 over budget, S08 empty / first run,
 /// the S09 Switch budget sheet and the S10 New-month card
@@ -51,6 +53,15 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     if (view == null) return const KansoScaffold(body: SizedBox.shrink());
     final hidden = view.hideAmounts && !ref.watch(amountsRevealedProvider);
     void reveal() => ref.read(amountsRevealedProvider.notifier).reveal();
+    // The hero's eye: hides or shows the amounts and saves it, so the
+    // choice stays on the next open (same setting as Privacy).
+    Future<void> toggleHidden() async {
+      final hide = !hidden;
+      ref.read(amountsRevealedProvider.notifier).hideAgain();
+      await ref
+          .read(settingsActionsProvider)
+          .setFlag(SettingKeys.hideAmounts, hide);
+    }
 
     final wallet = view.isWalletView;
     final showStartHere = !wallet && !view.startHere.allDone;
@@ -89,6 +100,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     view: view,
                     hidden: hidden,
                     onReveal: reveal,
+                    onToggleHidden: toggleHidden,
                     onSpent: () => context.go(AppRoutes.activity),
                     onSaved: () => context.push(AppRoutes.goals),
                     onFixedBills: () => context.push(AppRoutes.recurring),

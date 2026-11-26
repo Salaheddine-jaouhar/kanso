@@ -185,6 +185,8 @@
   "newMonthFixedBills": "Bu ayın sabit giderleri: {amount}",
   "buttonStartMonth": "Aya başla",
   "a11yHiddenAmounts": "Tutarlar gizli. Göstermek için dokun.",
+  "a11yHideAmounts": "Tutarları gizle",
+  "a11yShowAmounts": "Tutarları göster",
   "heroLastDay": "Son gün · {amount} kaldı",
   "screenEditTransaction": "İşlemi düzenle",
   "amountTapToChange": "Tutarı değiştirmek için dokun",

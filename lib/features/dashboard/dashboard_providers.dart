@@ -197,6 +197,9 @@ class AmountsRevealedNotifier extends Notifier<bool> {
   }
 
   void reveal() => state = true;
+
+  /// Back to following the setting (the hero's eye was tapped).
+  void hideAgain() => state = false;
 }
 
 final amountsRevealedProvider = NotifierProvider<AmountsRevealedNotifier, bool>(

@@ -1208,6 +1208,18 @@ abstract class AppLocalizations {
   /// **'Amounts hidden. Tap to show.'**
   String get a11yHiddenAmounts;
 
+  /// [DERIVED] Screen-reader label of the eye on the dashboard hero (26 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amounts'**
+  String get a11yHideAmounts;
+
+  /// [DERIVED] Same eye while amounts are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Show amounts'**
+  String get a11yShowAmounts;
+
   /// Hero day line on the period's last day (FINANCIAL_LOGIC §5.2: "Last day" + the full remaining amount). Derived wording.
   ///
   /// In en, this message translates to:

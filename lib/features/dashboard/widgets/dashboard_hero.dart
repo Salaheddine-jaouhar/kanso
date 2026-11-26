@@ -4,6 +4,9 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/kanso_colors.dart';
 import '../../../app/theme/kanso_spacing.dart';
 import '../../../app/theme/kanso_typography.dart';
+import '../../../core/icons/icon_library.dart';
+import '../../../core/icons/kanso_icon.dart';
+import '../../../core/icons/kanso_icon_data.dart';
 import '../../../core/locale_case.dart';
 import '../../../core/money/money.dart';
 import '../../../core/money/money_format.dart';
@@ -27,6 +30,7 @@ class DashboardHero extends StatelessWidget {
     required this.view,
     required this.hidden,
     required this.onReveal,
+    this.onToggleHidden,
     this.onSpent,
     this.onSaved,
     this.onFixedBills,
@@ -37,6 +41,14 @@ class DashboardHero extends StatelessWidget {
   /// "Hide amounts" is on and not revealed yet (DEC-H).
   final bool hidden;
   final VoidCallback onReveal;
+
+  /// The eye in the corner (Salaheddine, 26 Nov 2026): hides or shows the
+  /// dashboard's amounts and remembers it (same setting as Privacy).
+  final VoidCallback? onToggleHidden;
+
+  /// The eye's tap area (minimum touch size) and icon.
+  static const double _eyeTarget = KansoSpacing.minTouch;
+  static const double _eyeIcon = KansoSizes.iconSmall;
   final VoidCallback? onSpent;
   final VoidCallback? onSaved;
   final VoidCallback? onFixedBills;
@@ -64,11 +76,44 @@ class DashboardHero extends StatelessWidget {
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          overline.toUpperCaseFor(context),
-          style: KansoTypography.overline.copyWith(
-            color: KansoHeroColors.muted,
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                overline.toUpperCaseFor(context),
+                style: KansoTypography.overline.copyWith(
+                  color: KansoHeroColors.muted,
+                ),
+              ),
+            ),
+            if (onToggleHidden != null)
+              // Sits on the overline's line without making it taller.
+              SizedBox.square(
+                dimension: _eyeIcon,
+                child: OverflowBox(
+                  maxWidth: _eyeTarget,
+                  maxHeight: _eyeTarget,
+                  child: Pressable(
+                    semanticLabel: hidden
+                        ? l10n.a11yShowAmounts
+                        : l10n.a11yHideAmounts,
+                    onTap: onToggleHidden,
+                    child: SizedBox.square(
+                      dimension: _eyeTarget,
+                      child: Center(
+                        child: KansoIcon(
+                          hidden
+                              ? iconNamed('lucide:eye-off') ?? KansoIcons.eye
+                              : KansoIcons.eye,
+                          color: KansoHeroColors.muted,
+                          size: _eyeIcon,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
         const SizedBox(height: KansoSpacing.s),
         CountingMoney(
