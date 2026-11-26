@@ -97,6 +97,9 @@ class DonutChart extends StatefulWidget {
   static const double discRadius = 68;
   static const double ringRadius = 84;
 
+  /// Space kept between the middle's text and the disc's edge.
+  static const double centerInset = 8;
+
   @override
   State<DonutChart> createState() => _DonutChartState();
 }
@@ -196,7 +199,12 @@ class _DonutChartState extends State<DonutChart>
                   ),
                 ),
               ),
-              widget.center,
+              // The middle stays inside the disc: a long amount
+              // ("₺245.600") used to reach the ring (seen 26 Nov 2026).
+              SizedBox(
+                width: 2 * (DonutChart.discRadius - DonutChart.centerInset),
+                child: widget.center,
+              ),
             ],
           ),
         ),

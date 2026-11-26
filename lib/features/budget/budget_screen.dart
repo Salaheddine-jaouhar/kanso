@@ -242,10 +242,13 @@ class _MovementCardState extends ConsumerState<_MovementCard> {
                     color: c.textSecondary,
                   ),
                 ),
-                Text(
-                  MoneyFormat.whole(centerAmount),
-                  style: KansoTypography.amountDonut.copyWith(
-                    color: c.textPrimary,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    MoneyFormat.whole(centerAmount),
+                    style: KansoTypography.amountDonut.copyWith(
+                      color: c.textPrimary,
+                    ),
                   ),
                 ),
                 Text(
