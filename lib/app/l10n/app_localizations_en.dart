@@ -2506,4 +2506,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String exportWeekLabel(String date) {
     return 'Week of $date';
   }
+
+  @override
+  String get screenReminders => 'Reminders';
+
+  @override
+  String get remindersToggleSub =>
+      '09:00 the day before, for each bill with Remind me on';
+
+  @override
+  String get remindersDemoNote =>
+      'Reminders come from your own data, never from the demo.';
+
+  @override
+  String get remindersInfo =>
+      'Turn Remind me on or off for each bill in Recurring. Reminders are made on this phone; nothing is sent anywhere.';
+
+  @override
+  String get remindersDenied =>
+      'Notifications are off for Kanso. Turn them on in your phone\'s settings.';
+
+  @override
+  String reminderDueTomorrow(String name, String amount) {
+    return '$name is due tomorrow · $amount';
+  }
+
+  @override
+  String reminderDueTomorrowHidden(String name) {
+    return '$name is due tomorrow';
+  }
+
+  @override
+  String get reminderChannel => 'Bill reminders';
 }

@@ -170,11 +170,11 @@
 | Month starts on | S71 — saved; applies from the next period. |
 | Language | English / Türkçe / phone language; app rebuilds in the new language immediately. [DEC-15] |
 | Your name | Text sheet; greeting updates. |
-| Reminders / App lock toggles | Persist only (DEC-10). |
+| Reminders / App lock toggles | Real (F26-REMINDERS, F25-LOCK). |
 | Hide amounts toggle | Works (DEC-H). |
 | Backup buttons | Toast (DEC-10). |
 | Export my data | Writes every transaction to a CSV file in Download/Kanso, toast "Saved in …" (M9-EXPORT). |
-| Your name / Reminders / "Your data stays on this device" | Name sheet · Reminders sheet (one display-only toggle) · opens Privacy (M9-SETTINGS). |
+| Your name / Reminders / "Your data stays on this device" | Name sheet · Reminders page (one real switch, F26-REMINDERS) · opens Privacy (M9-SETTINGS). |
 | Exit demo (demo mode only) | ConfirmSheet "Leave the demo? Demo data stays separate from your own." → closes demo DB, `mode=real`, → Welcome (or Home if real setup already done). [DERIVED] |
 | Try the demo (real mode only) | Same as Welcome "Try the demo": fresh demo database, `mode=demo`, → Home. Real data untouched. (M10-TRY-DEMO) |
 | About | S75 static. |

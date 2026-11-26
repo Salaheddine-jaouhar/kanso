@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reminders (26 Nov 2026): the small status-bar icon of a bill reminder.
+     Kanso's own Settings → Reminders bell (KansoIcons.bell, 1.8 stroke).
+     Android draws it in white, so only its shape matters. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+</vector>

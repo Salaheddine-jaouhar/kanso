@@ -15,7 +15,6 @@ import '../../core/widgets/kanso_bottom_sheet.dart';
 import '../../core/widgets/kanso_buttons.dart';
 import '../../core/widgets/kanso_header.dart';
 import '../../core/widgets/kanso_scaffold.dart';
-import '../../core/widgets/kanso_toast.dart';
 import '../../core/widgets/segmented_pills.dart';
 import '../../data/data_providers.dart';
 import '../../data/repositories/settings_repository.dart';
@@ -24,6 +23,7 @@ import 'settings_sheets.dart';
 import 'widgets/settings_parts.dart';
 import '../../core/icons/icon_library.dart';
 import '../../app/app_lock/app_lock.dart';
+import '../../app/reminders/reminders.dart';
 
 /// S70 Settings [DESIGN: Settings / SettingsDark].
 ///
@@ -31,7 +31,7 @@ import '../../app/app_lock/app_lock.dart';
 /// 2026): "Your name" first in GENERAL; "Exit demo" in its own card at
 /// the bottom (demo only). In real mode the same card holds "Try the
 /// demo" (Salaheddine, 21 Nov 2026: a way back into the demo after
-/// setup; Welcome is no longer shown then). Reminders opens a small sheet; "Your data stays
+/// setup; Welcome is no longer shown then). Reminders opens its page; "Your data stays
 /// on this device" opens Privacy; "Export my data" writes every
 /// transaction to a CSV file (M9-EXPORT).
 class SettingsScreen extends ConsumerWidget {
@@ -99,14 +99,11 @@ class SettingsScreen extends ConsumerWidget {
               SettingsRow(
                 icon: KansoIcons.bell,
                 title: l10n.settingsReminders,
-                // Not built yet: no switch that saves and sends nothing
-                // (feedback 25 Nov 2026).
-                value: l10n.valueComingSoon,
-                onTap: () => KansoToast.show(
-                  context,
-                  l10n.toastLaterVersion,
-                  aboveBar: false,
-                ),
+                // The real switch (Reminders, 26 Nov 2026).
+                value: ref.watch(remindersProvider)
+                    ? l10n.valueOn
+                    : l10n.valueOff,
+                onTap: () => context.push(AppRoutes.settingsReminders),
               ),
             ],
           ),

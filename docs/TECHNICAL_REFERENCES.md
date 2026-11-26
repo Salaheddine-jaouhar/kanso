@@ -38,6 +38,8 @@ Since Flutter 3.47 the Material and Cupertino libraries are published as standal
 | `local_auth` | App lock: Android's biometric / screen-lock prompt | 3.0.2 (flutter.dev, BSD-3) | **Approved by Salaheddine 25 Nov 2026.** Needs `FlutterFragmentActivity`, `USE_BIOMETRIC` (added by the plugin, + `USE_FINGERPRINT` for Android < 9) and an AppCompat `LaunchTheme` (Android ≤ 8). SDK 24+. https://pub.dev/packages/local_auth_android#setup |
 | `pdf` | Export my data as PDF (bundled font, Turkish letters) | 3.13.1 (nfet.net, Apache-2.0) | **Approved 25 Nov 2026.** Pure Dart; no permission. |
 | `share_plus` | Export: the phone's share sheet | 13.3.1 (Flutter Community, BSD-3) | **Approved 25 Nov 2026.** Shares through Android's FileProvider; no permission, no network. |
+| `flutter_local_notifications` | Reminders: scheduled bill notifications | 23.0.4 (BSD-3) | **Approved 26 Nov 2026.** Needs compileSdk 37 and core library desugaring; adds POST_NOTIFICATIONS, VIBRATE; Kanso adds RECEIVE_BOOT_COMPLETED + its two receivers. No network. |
+| `timezone` | Reminders: the time type the plugin schedules with | 0.11.2 (BSD-2) | **Approved 26 Nov 2026.** Only `tz.UTC` is used (no time-zone database loaded). |
 
 **Dev dependencies:** `drift_dev`, `build_runner` (Drift code generation only), `flutter_lints` (or `very_good_analysis` if Salaheddine agrees), `flutter_test`, `test`.
 

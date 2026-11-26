@@ -16,10 +16,15 @@ val keyProperties = Properties().apply {
 
 android {
     namespace = "com.salaheddine.kanso"
-    compileSdk = flutter.compileSdkVersion
+    // 37: flutter_local_notifications 23 (Reminders, 26 Nov 2026) is built
+    // against Android 37. Only the build tools change; targetSdk stays.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // flutter_local_notifications uses newer Java date APIs; this makes
+        // them work on older Android versions too.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -80,4 +85,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

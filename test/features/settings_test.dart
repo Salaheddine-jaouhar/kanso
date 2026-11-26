@@ -61,8 +61,9 @@ void main() {
     ]) {
       expect(inSettings(text), findsOneWidget, reason: text);
     }
-    // Reminders and Backup are not built yet.
-    expect(inSettings('Coming soon'), findsNWidgets(2));
+    // Backup is not built yet; Reminders is real (off).
+    expect(inSettings('Coming soon'), findsOneWidget);
+    expect(inSettings('Off'), findsOneWidget);
     expect(inSettings('Today'), findsNothing);
     expect(inSettings('On'), findsNothing);
   });
@@ -124,15 +125,13 @@ void main() {
     expect((await saved(tester, app))[SettingKeys.monthStartDay], '15');
   });
 
-  testWidgets('Reminders: no switch, a short "later version" toast', (
+  testWidgets('Reminders: real since 26 Nov 2026, opens its page', (
     tester,
   ) async {
     await openDemoSettings(tester);
-    await tester.tap(inSettings('Reminders'));
-    await TestApp.settle(tester, rounds: 5);
-    expect(find.text('Available in a later version'), findsOneWidget);
-    expect(find.text('Remind me before bills are due'), findsNothing);
-    await TestApp.settle(tester);
+    expect(inSettings('Off'), findsOneWidget);
+    await TestApp.tap(tester, inSettings('Reminders'));
+    expect(find.text('Remind me before bills are due'), findsOneWidget);
   });
 
   testWidgets('Privacy: Hide amounts works on the dashboard (DEC-H)', (
@@ -184,7 +183,7 @@ void main() {
     await TestApp.settle(tester);
     await TestApp.tap(tester, find.text('More'));
     await TestApp.tap(tester, find.text('Settings'));
-    expect(inSettings('Coming soon'), findsNWidgets(2));
+    expect(inSettings('Coming soon'), findsOneWidget);
     expect(inSettings('Exit demo'), findsNothing);
     expect(inSettings('Not set'), findsOneWidget);
     await TestApp.tap(tester, inSettings('Backup and restore'));

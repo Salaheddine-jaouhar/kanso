@@ -85,7 +85,7 @@ Priorities, in order:
 - Camera (with flash, gallery, manual), on-device OCR (Google ML Kit), reading steps, review with confidence labels, item editing, category choice with "Remember this", totals match/mismatch, "Not read" state, hidden demo receipt.
 
 ### Settings
-- Appearance (Light / Dark / System) · Your name · Currency (₺ only) · Month starts on · Language (EN/TR) · Reminders (display-only) · Backup and restore (display-only) · Privacy (App lock display-only; **Hide amounts on the dashboard works**) · Export (display-only) · About Kanso.
+- Appearance (Light / Dark / System) · Your name · Currency (₺ only) · Month starts on · Language (EN/TR) · Reminders (real since 26 Nov 2026, F26-REMINDERS) · Backup and restore (display-only) · Privacy (App lock display-only; **Hide amounts on the dashboard works**) · Export (display-only) · About Kanso.
 
 ### Onboarding
 - Logo/splash → Welcome (Get started · Try the demo · Restore from a backup) → Your balances (+ name) → Monthly budget (+ month start day) → Fixed bills → Dashboard (empty "Start here" state).

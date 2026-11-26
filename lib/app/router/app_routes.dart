@@ -51,6 +51,7 @@ abstract final class AppRoutes {
   static const String settingsBackup = '/settings/backup';
   static const String settingsPrivacy = '/settings/privacy';
   static const String settingsAbout = '/settings/about';
+  static const String settingsReminders = '/settings/reminders';
   static const String settingsExport = '/settings/export';
 
   /// Export my data with [month] chosen (from Reports).

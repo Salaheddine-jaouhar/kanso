@@ -2405,4 +2405,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String exportWeekLabel(String date) {
     return '$date haftası';
   }
+
+  @override
+  String get screenReminders => 'Hatırlatmalar';
+
+  @override
+  String get remindersToggleSub =>
+      'Bana hatırlat açık her fatura için, bir gün önce saat 09:00\'da';
+
+  @override
+  String get remindersDemoNote =>
+      'Hatırlatmalar demodan değil, yalnızca kendi verinden gelir.';
+
+  @override
+  String get remindersInfo =>
+      'Her fatura için Bana hatırlat\'ı Düzenli ödemeler\'den açıp kapatabilirsin. Hatırlatmalar bu telefonda oluşturulur; hiçbir yere gönderilmez.';
+
+  @override
+  String get remindersDenied =>
+      'Kanso için bildirimler kapalı. Telefonunun ayarlarından açabilirsin.';
+
+  @override
+  String reminderDueTomorrow(String name, String amount) {
+    return '$name yarın ödenecek · $amount';
+  }
+
+  @override
+  String reminderDueTomorrowHidden(String name) {
+    return '$name yarın ödenecek';
+  }
+
+  @override
+  String get reminderChannel => 'Fatura hatırlatmaları';
 }

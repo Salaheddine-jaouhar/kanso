@@ -3781,7 +3781,7 @@ abstract class AppLocalizations {
   /// **'The change starts with your next month.'**
   String get monthStartNextPeriod;
 
-  /// [DERIVED copy, M9-REMINDERS] display-only (DEC-10).
+  /// [DERIVED copy, M9-REMINDERS] The Reminders switch, real since 26 Nov 2026.
   ///
   /// In en, this message translates to:
   /// **'Remind me before bills are due'**
@@ -4182,6 +4182,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Week of {date}'**
   String exportWeekLabel(String date);
+
+  /// [DERIVED] Settings → Reminders page title (Reminders, 26 Nov 2026).
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get screenReminders;
+
+  /// [DERIVED] Under the Reminders switch.
+  ///
+  /// In en, this message translates to:
+  /// **'09:00 the day before, for each bill with Remind me on'**
+  String get remindersToggleSub;
+
+  /// [DERIVED] Reminders page note, shown in the demo only.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders come from your own data, never from the demo.'**
+  String get remindersDemoNote;
+
+  /// [DERIVED] Reminders page note.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn Remind me on or off for each bill in Recurring. Reminders are made on this phone; nothing is sent anywhere.'**
+  String get remindersInfo;
+
+  /// [DERIVED] Toast when Android refuses the notification permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Kanso. Turn them on in your phone\'s settings.'**
+  String get remindersDenied;
+
+  /// [Approved 26 Nov 2026] Bill reminder notification.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due tomorrow · {amount}'**
+  String reminderDueTomorrow(String name, String amount);
+
+  /// [Approved 26 Nov 2026] Bill reminder when Hide amounts is on.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due tomorrow'**
+  String reminderDueTomorrowHidden(String name);
+
+  /// [DERIVED] Notification group name in Android settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill reminders'**
+  String get reminderChannel;
 }
 
 class _AppLocalizationsDelegate

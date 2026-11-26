@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_lock/lock_gate.dart';
+import 'reminders/reminder_sync.dart';
 import 'app_preferences.dart';
 import 'demo_language.dart';
 import 'l10n/app_localizations.dart';
@@ -50,7 +51,8 @@ class KansoApp extends ConsumerWidget {
       locale: locale,
       builder: (context, child) {
         // App lock: covers everything while locked (Part B item 5).
-        final locked = LockGate(child: child!);
+        // Reminders: keeps the phone's bill reminders up to date.
+        final locked = LockGate(child: ReminderSync(child: child!));
         if (textScale == null) return locked;
         // Gallery-only: preview a larger text size.
         return MediaQuery(

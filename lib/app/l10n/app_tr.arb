@@ -680,5 +680,13 @@
   "pdfAccount": "Hesap",
   "pdfCreated": "Oluşturulma: {date}",
   "pdfPage": "Sayfa {page} / {pages}",
-  "exportWeekLabel": "{date} haftası"
+  "exportWeekLabel": "{date} haftası",
+  "screenReminders": "Hatırlatmalar",
+  "remindersToggleSub": "Bana hatırlat açık her fatura için, bir gün önce saat 09:00'da",
+  "remindersDemoNote": "Hatırlatmalar demodan değil, yalnızca kendi verinden gelir.",
+  "remindersInfo": "Her fatura için Bana hatırlat'ı Düzenli ödemeler'den açıp kapatabilirsin. Hatırlatmalar bu telefonda oluşturulur; hiçbir yere gönderilmez.",
+  "remindersDenied": "Kanso için bildirimler kapalı. Telefonunun ayarlarından açabilirsin.",
+  "reminderDueTomorrow": "{name} yarın ödenecek · {amount}",
+  "reminderDueTomorrowHidden": "{name} yarın ödenecek",
+  "reminderChannel": "Fatura hatırlatmaları"
 }

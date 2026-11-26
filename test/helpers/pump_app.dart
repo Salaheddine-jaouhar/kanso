@@ -16,6 +16,7 @@ import 'test_database.dart';
 import 'package:kanso/core/icons/icon_library.dart';
 import 'package:kanso/app/app_lock/app_lock.dart';
 import 'package:kanso/features/reports/export/file_sharer.dart';
+import 'package:kanso/app/reminders/reminders.dart';
 
 /// The whole app, as on the phone, but with in-memory databases (one per
 /// mode), in-memory app flags and fixed clocks.
@@ -23,15 +24,24 @@ class TestApp {
   TestApp({
     MemoryFlagsStore? flags,
     MemoryLockStore? lock,
+    MemoryRemindersStore? reminders,
     this.ocrText,
     this.galleryPhoto,
   }) : flags = flags ?? MemoryFlagsStore(),
-       lock = lock ?? MemoryLockStore();
+       lock = lock ?? MemoryLockStore(),
+       reminders = reminders ?? MemoryRemindersStore();
 
   final MemoryFlagsStore flags;
 
   /// App lock settings (off unless a test turns it on).
   final MemoryLockStore lock;
+
+  /// The Reminders switch (off unless a test turns it on).
+  final MemoryRemindersStore reminders;
+
+  /// The fake Android notifications: permission answer and what is
+  /// scheduled.
+  final FakeReminderPoster poster = FakeReminderPoster();
 
   /// The fake phone lock: what its prompt answers, and whether the phone
   /// has a screen lock at all.
@@ -81,6 +91,8 @@ class TestApp {
           deviceAuthProvider.overrideWithValue(deviceAuth),
           pinHasherProvider.overrideWithValue(const FakePinHasher()),
           lockNowProvider.overrideWithValue(() => lockNow),
+          remindersStoreProvider.overrideWithValue(reminders),
+          reminderPosterProvider.overrideWithValue(poster),
           clockProvider.overrideWith(
             (ref) => ref.watch(appModeProvider) == AppMode.demo
                 ? FixedClock.demo
@@ -222,4 +234,28 @@ class _FakeSharer implements FileSharer {
     required List<int> bytes,
     required String mime,
   }) async => app.sharedFiles.add((name: name, bytes: bytes, mime: mime));
+}
+
+/// Android's notifications in tests: answers the permission question with
+/// [allow] and remembers what is scheduled.
+class FakeReminderPoster implements ReminderPoster {
+  bool allow = true;
+  int permissionAsked = 0;
+  List<ScheduledNotice> scheduled = const [];
+  int replaced = 0;
+
+  @override
+  Future<bool> requestPermission() async {
+    permissionAsked++;
+    return allow;
+  }
+
+  @override
+  Future<void> replaceAll(
+    List<ScheduledNotice> notices, {
+    required String channelName,
+  }) async {
+    scheduled = notices;
+    replaced++;
+  }
 }

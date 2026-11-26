@@ -2035,7 +2035,7 @@
   },
   "remindersToggle": "Remind me before bills are due",
   "@remindersToggle": {
-    "description": "[DERIVED copy, M9-REMINDERS] display-only (DEC-10)."
+    "description": "[DERIVED copy, M9-REMINDERS] The Reminders switch, real since 26 Nov 2026."
   },
   "screenBackup": "Backup",
   "@screenBackup": {
@@ -2246,5 +2246,21 @@
   "@exportWeekLabel": {
     "description": "[DERIVED] Export scope label in the PDF.",
     "placeholders": {"date": {"type": "String"}}
-  }
+  },
+  "screenReminders": "Reminders",
+  "@screenReminders": {"description": "[DERIVED] Settings → Reminders page title (Reminders, 26 Nov 2026)."},
+  "remindersToggleSub": "09:00 the day before, for each bill with Remind me on",
+  "@remindersToggleSub": {"description": "[DERIVED] Under the Reminders switch."},
+  "remindersDemoNote": "Reminders come from your own data, never from the demo.",
+  "@remindersDemoNote": {"description": "[DERIVED] Reminders page note, shown in the demo only."},
+  "remindersInfo": "Turn Remind me on or off for each bill in Recurring. Reminders are made on this phone; nothing is sent anywhere.",
+  "@remindersInfo": {"description": "[DERIVED] Reminders page note."},
+  "remindersDenied": "Notifications are off for Kanso. Turn them on in your phone's settings.",
+  "@remindersDenied": {"description": "[DERIVED] Toast when Android refuses the notification permission."},
+  "reminderDueTomorrow": "{name} is due tomorrow · {amount}",
+  "@reminderDueTomorrow": {"description": "[Approved 26 Nov 2026] Bill reminder notification.", "placeholders": {"name": {"type": "String"}, "amount": {"type": "String"}}},
+  "reminderDueTomorrowHidden": "{name} is due tomorrow",
+  "@reminderDueTomorrowHidden": {"description": "[Approved 26 Nov 2026] Bill reminder when Hide amounts is on.", "placeholders": {"name": {"type": "String"}}},
+  "reminderChannel": "Bill reminders",
+  "@reminderChannel": {"description": "[DERIVED] Notification group name in Android settings."}
 }
