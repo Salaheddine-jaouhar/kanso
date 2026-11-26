@@ -6,6 +6,58 @@ import '../../app/theme/kanso_colors.dart';
 import '../../app/theme/kanso_motion.dart';
 import '../../app/theme/kanso_theme.dart';
 
+/// Small gap between segments (in ring fractions), like the boards.
+const double donutGap = .007;
+
+/// How far a round cap sticks out, in ring fractions.
+const double donutCapFraction =
+    (DonutChart.stroke / 2) / (2 * math.pi * DonutChart.ringRadius);
+
+/// The shares as drawn (26 Nov 2026, seen on the phone): a slice too small
+/// for an arc used to become a dot in the middle of its share, so tiny
+/// slices overlapped (Yearly) and small ones left holes around them
+/// (Monthly). Now every slice is at least one dot plus the gap long, and
+/// the bigger slices give up that room in proportion, so all slices sit
+/// side by side with the same gap. Only the drawing changes: the amounts
+/// and percentages in the rows stay exact.
+List<double> donutDisplayShares(List<double> shares) {
+  const minShare = donutGap + 2 * donutCapFraction;
+  final total = shares.fold<double>(0, (a, b) => a + b);
+  final shown = [
+    for (final s in shares)
+      if (s > 0) s,
+  ];
+  if (total <= 0 || shown.length * minShare >= total) {
+    // Too many slices to keep them apart: equal parts of what is drawn.
+    return [for (final s in shares) s > 0 ? total / shown.length : 0];
+  }
+  final out = [...shares];
+  final small = <int>{};
+  while (true) {
+    // Fix the small ones at the minimum; share the rest by size.
+    final big = [
+      for (var i = 0; i < out.length; i++)
+        if (shares[i] > 0 && !small.contains(i)) i,
+    ];
+    final room = total - small.length * minShare;
+    final bigSum = big.fold<double>(0, (a, i) => a + shares[i]);
+    var changed = false;
+    for (final i in big) {
+      final v = shares[i] * room / bigSum;
+      if (v < minShare) {
+        small.add(i);
+        changed = true;
+      }
+      out[i] = v;
+    }
+    if (!changed) break;
+  }
+  for (final i in small) {
+    out[i] = minShare;
+  }
+  return out;
+}
+
 /// One coloured part of the donut. [share] is 0–1 of the whole ring.
 class DonutSegment {
   const DonutSegment({required this.share, required this.color});
@@ -71,7 +123,7 @@ class _DonutChartState extends State<DonutChart>
 
   void _retarget({required bool first}) {
     final current = _current();
-    _to = [for (final s in widget.segments) s.share];
+    _to = donutDisplayShares([for (final s in widget.segments) s.share]);
     _colors = [for (final s in widget.segments) s.color];
     // First time: from nothing (draw clockwise). Later: from what is shown.
     _from = first
@@ -166,8 +218,7 @@ class _DonutPainter extends CustomPainter {
   final Color track;
   final Color disc;
 
-  /// Small gap between segments (in ring fractions), like the boards.
-  static const double _gap = .012;
+  static const double _gap = donutGap;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -184,8 +235,7 @@ class _DonutPainter extends CustomPainter {
       ..strokeWidth = DonutChart.stroke
       ..strokeCap = StrokeCap.round;
     // Round caps stick out by half the stroke; shorten each arc by that.
-    const capFraction =
-        (DonutChart.stroke / 2) / (2 * math.pi * DonutChart.ringRadius);
+    const capFraction = donutCapFraction;
     var start = 0.0;
     for (var i = 0; i < shares.length; i++) {
       final share = shares[i];
