@@ -53,6 +53,10 @@ abstract final class AppRoutes {
   static const String settingsAbout = '/settings/about';
   static const String settingsExport = '/settings/export';
 
+  /// Export my data with [month] chosen (from Reports).
+  static String exportMonth(DateTime month) =>
+      '$settingsExport?month=${month.year}-${month.month.toString().padLeft(2, '0')}';
+
   // Debug-only developer tools.
   static const String devGallery = '/dev/gallery';
   static const String devData = '/dev/data';

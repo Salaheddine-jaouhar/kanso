@@ -31,6 +31,7 @@ import '../../data/db/database_provider.dart';
 import '../../data/repositories/categories_repository.dart';
 import '../../domain/models/category.dart';
 import '../../core/icons/icon_library.dart';
+import '../../core/widgets/icon_search_sheet.dart';
 
 /// S48 Edit category and S49 New category [DESIGN: EditCategory,
 /// NewCategory]. A subcategory takes its parent's colour (DESIGN_SYSTEM
@@ -57,6 +58,17 @@ class _CategoryFormState extends ConsumerState<CategoryFormScreen> {
     'tv', 'dumbbell', 'graduation', 'receipt', 'cart', 'tag',
     'briefcase', 'laptop', 'hammer', 'camera', 'cashWallet', 'moreDots',
   ];
+
+  /// The grid: every icon but the last, whose cell is the library search
+  /// button; a chosen icon that is not among them takes the cell before
+  /// it, so the choice is always visible (four rows of six).
+  List<String> _shownIcons() {
+    final shown = icons.take(icons.length - 1).toList();
+    final icon = _icon;
+    if (icon != null && !shown.contains(icon)) shown[shown.length - 1] = icon;
+    return shown;
+  }
+
   static const int _nameMax = 30;
   static const double _preview = 72;
   static const double _iconCell = 46;
@@ -317,7 +329,7 @@ class _CategoryFormState extends ConsumerState<CategoryFormScreen> {
                 alignment: WrapAlignment.spaceBetween,
                 runSpacing: KansoSpacing.ml,
                 children: [
-                  for (final key in icons)
+                  for (final key in _shownIcons())
                     _Choice(
                       size: _iconCell,
                       selected: key == _icon,
@@ -333,6 +345,26 @@ class _CategoryFormState extends ConsumerState<CategoryFormScreen> {
                         size: KansoSizes.iconSmall,
                       ),
                     ),
+                  // The whole icon library (26 Nov 2026).
+                  _Choice(
+                    size: _iconCell,
+                    selected: false,
+                    fill: c.iconNeutralBg,
+                    ring: c.primary,
+                    label: l10n.iconMore,
+                    onTap: () async {
+                      final key = await showIconSearchSheet(
+                        context: context,
+                        selected: _icon,
+                      );
+                      if (key != null && mounted) setState(() => _icon = key);
+                    },
+                    child: KansoIcon(
+                      KansoIcons.search,
+                      color: c.iconNeutralFg,
+                      size: KansoSizes.iconSmall,
+                    ),
+                  ),
                 ],
               ),
             ),

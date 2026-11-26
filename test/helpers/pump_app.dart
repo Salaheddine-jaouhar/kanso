@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
@@ -10,7 +8,6 @@ import 'package:kanso/core/clock.dart';
 import 'package:kanso/data/db/app_database.dart';
 import 'package:kanso/data/db/database_provider.dart';
 import 'package:kanso/domain/receipts/ocr_line.dart';
-import 'package:kanso/features/reports/export/file_saver.dart';
 import 'package:kanso/features/scan/scan_services.dart';
 
 import 'pump_kanso.dart';
@@ -57,9 +54,6 @@ class TestApp {
   /// Temporary photos the scan flow threw away.
   final List<String> discardedTemp = [];
 
-  /// Files the fake file saver wrote: name → text (CSV export).
-  final Map<String, String> savedFiles = {};
-
   /// Files handed to the fake share sheet (Export my data), in order.
   final List<({String name, List<int> bytes, String mime})> sharedFiles = [];
   final Map<AppMode, AppDatabase> databases = {};
@@ -102,7 +96,6 @@ class TestApp {
           textReaderProvider.overrideWithValue(_FakeReader(this)),
           galleryPickerProvider.overrideWithValue(_FakeGallery(this)),
           receiptPhotosProvider.overrideWithValue(_FakePhotos(this)),
-          fileSaverProvider.overrideWithValue(_FakeSaver(this)),
           fileSharerProvider.overrideWithValue(_FakeSharer(this)),
         ],
         child: const KansoApp(),
@@ -181,22 +174,6 @@ class _FakePhotos implements ReceiptPhotos {
   @override
   Future<void> discardTemp(String? path) async {
     if (path != null) app.discardedTemp.add(path);
-  }
-}
-
-class _FakeSaver implements FileSaver {
-  _FakeSaver(this.app);
-
-  final TestApp app;
-
-  @override
-  Future<String> saveToDownloads(
-    String name,
-    List<int> bytes,
-    String mime,
-  ) async {
-    app.savedFiles[name] = utf8.decode(bytes);
-    return 'Download/Kanso/$name';
   }
 }
 

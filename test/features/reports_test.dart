@@ -1,5 +1,7 @@
 // S67–S69 Reports, Category report and Export on the demo
 // (FINANCIAL_LOGIC §11.2, DATA_MODEL §4.4).
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kanso/core/charts/bar_chart.dart';
 import 'package:kanso/features/activity/activity_screen.dart';
@@ -91,37 +93,34 @@ void main() {
     expect(find.text('November 2026'), findsOneWidget);
   });
 
-  testWidgets('Export: PDF shows the later-version toast; CSV writes the '
-      'month into Downloads/Kanso', (tester) async {
+  testWidgets('Export this report opens Export my data on that month; '
+      'CSV and PDF go to the share sheet (26 Nov 2026)', (tester) async {
     final app = await openReports(tester);
     await TestApp.tap(tester, inReports('Export this report'));
-    expect(find.text('PDF report'), findsOneWidget);
-    expect(find.text('Export PDF'), findsOneWidget);
-    await tester.tap(find.text('Export PDF'));
-    await TestApp.settle(tester, rounds: 5); // the toast lasts 2.5 s
-    expect(find.text('Available in a later version'), findsOneWidget);
-    expect(app.savedFiles, isEmpty);
-
-    await TestApp.tap(tester, find.text('CSV (Excel)'));
-    await tester.tap(find.text('Export CSV'));
+    expect(find.text('Export my data'), findsWidgets);
+    expect(find.text('November 2026'), findsOneWidget);
+    await TestApp.tap(tester, find.text('CSV'));
+    await TestApp.tap(tester, find.text('Share'));
     await TestApp.settle(tester, rounds: 8);
-    expect(app.savedFiles.keys, ['kanso_demo_2026-11.csv']);
-    final csv = app.savedFiles.values.single;
-    expect(
-      csv,
-      startsWith('Date,Type,Description,'),
-    ); // English: commas (BOM dropped by decode)
+    final f = app.sharedFiles.single;
+    expect(f.name, 'kanso_demo_2026-11.csv');
+    final csv = utf8.decode(f.bytes);
     expect(
       csv,
       contains('2026-11-03,Expense,BİM,Food / Groceries,Cash,,-457.20,'),
     );
     expect(csv, contains(',-642.80,')); // Migros, 13 Nov
     expect(csv, isNot(contains('2026-10-'))); // November only
-    expect(
-      find.text('Saved in Download/Kanso/kanso_demo_2026-11.csv'),
-      findsOneWidget,
-    );
-    expect(find.text('Export CSV'), findsNothing); // sheet closed
-    await TestApp.settle(tester); // let the toast finish
+
+    // An earlier report opens on its own month.
+    await tester.binding.handlePopRoute();
+    await TestApp.settle(tester);
+    await TestApp.tap(tester, find.bySemanticsLabel('Previous month').first);
+    await TestApp.tap(tester, inReports('Export this report'));
+    expect(find.text('October 2026'), findsOneWidget);
+    await TestApp.tap(tester, find.text('PDF'));
+    await TestApp.tap(tester, find.text('Share'));
+    await TestApp.settle(tester, rounds: 20);
+    expect(app.sharedFiles.last.name, 'kanso_demo_2026-10.pdf');
   });
 }

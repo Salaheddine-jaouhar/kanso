@@ -377,7 +377,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         (AppRoutes.settingsBackup, BackupScreen()),
         (AppRoutes.settingsPrivacy, PrivacyScreen()),
         (AppRoutes.settingsAbout, AboutScreen()),
-        (AppRoutes.settingsExport, ExportScreen()),
       ])
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
@@ -385,6 +384,19 @@ final routerProvider = Provider<GoRouter>((ref) {
           pageBuilder: (context, state) =>
               KansoPage(context: context, child: screen),
         ),
+      // Export my data; `?month=2026-11` when opened from a report.
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: AppRoutes.settingsExport,
+        pageBuilder: (context, state) => KansoPage(
+          context: context,
+          child: ExportScreen(
+            month: DateTime.tryParse(
+              '${state.uri.queryParameters['month'] ?? ''}-01',
+            ),
+          ),
+        ),
+      ),
       if (kDebugMode) ...[
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,

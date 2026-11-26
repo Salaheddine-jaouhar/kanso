@@ -23,7 +23,6 @@ import '../../domain/budget/slices.dart';
 import '../activity/activity_filter.dart';
 import '../activity/activity_providers.dart';
 import '../shared/slice_style.dart';
-import 'export_sheet.dart';
 import 'reports_providers.dart';
 import 'widgets/chart_labels.dart';
 import 'widgets/report_parts.dart';
@@ -82,8 +81,11 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                   label: l10n.exportThisReport,
                   icon: KansoIcons.download,
                   size: KansoButtonSize.normal,
-                  onPressed: () =>
-                      showExportSheet(context, period: view.period),
+                  // The same Export page as Settings, on this report's
+                  // month (26 Nov 2026).
+                  onPressed: () => context.push(
+                    AppRoutes.exportMonth(view.period.range.start),
+                  ),
                 ),
               ],
             ),

@@ -25,7 +25,10 @@ import 'widgets/settings_parts.dart';
 /// (everything / a month / a date range / a week), the format (PDF or
 /// CSV), then Share opens the phone's share sheet.
 class ExportScreen extends ConsumerStatefulWidget {
-  const ExportScreen({super.key});
+  const ExportScreen({super.key, this.month});
+
+  /// Opened from a report (26 Nov 2026): that month is chosen at first.
+  final DateTime? month;
 
   @override
   ConsumerState<ExportScreen> createState() => _ExportScreenState();
@@ -36,7 +39,7 @@ enum _Kind { all, month, range, week }
 class _ExportScreenState extends ConsumerState<ExportScreen> {
   _Kind _kind = _Kind.month;
   ExportFormat _format = ExportFormat.pdf;
-  late DateTime _month = _today;
+  late DateTime _month = widget.month ?? _today;
   late DateTime _from = DateTime(_today.year, _today.month);
   late DateTime _to = _today;
   late DateTime _weekDay = _today;

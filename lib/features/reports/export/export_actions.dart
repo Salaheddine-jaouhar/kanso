@@ -13,7 +13,6 @@ import '../../../data/data_providers.dart';
 import '../../../domain/export/export_scope.dart';
 import 'file_sharer.dart';
 import 'transactions_pdf.dart';
-import 'file_saver.dart';
 import 'transactions_csv.dart';
 
 /// Writes the CSV export and tells the user where it went with a toast
@@ -23,54 +22,6 @@ class ExportActions {
   ExportActions(this._ref);
 
   final Ref _ref;
-
-  static const String _mime = 'text/csv';
-
-  /// Exports the transactions in [range] (null = all of them). Returns
-  /// true when a file was written.
-  Future<bool> exportCsv(
-    BuildContext context, {
-    PeriodRange? range,
-    bool includeWallets = true,
-  }) async {
-    final l10n = AppLocalizations.of(context);
-    final data = await _ref.read(budgetDataProvider.future);
-    final csv = TransactionsCsv(data, l10n);
-    final any = data.transactions.any(
-      (t) => range == null || range.contains(t.date),
-    );
-    if (!any) {
-      if (context.mounted) {
-        KansoToast.show(context, l10n.toastExportEmpty, aboveBar: false);
-      }
-      return false;
-    }
-    final demo = _ref.read(appModeProvider) == AppMode.demo;
-    final name = fileName(
-      range,
-      demo: demo,
-      today: _ref.read(clockProvider).now(),
-    );
-    try {
-      final path = await _ref
-          .read(fileSaverProvider)
-          .saveToDownloads(
-            name,
-            csv.bytes(range: range, includeWallets: includeWallets),
-            _mime,
-          );
-      if (context.mounted) {
-        KansoToast.show(context, l10n.toastExportSaved(path), aboveBar: false);
-      }
-      return true;
-    } on Object catch (e) {
-      log.warning('CSV export failed: $e');
-      if (context.mounted) {
-        KansoToast.show(context, l10n.toastExportFailed, aboveBar: false);
-      }
-      return false;
-    }
-  }
 
   /// "Export my data" (Part B item 7): builds the PDF or CSV of [scope]
   /// and opens the phone's share sheet. Returns true when the sheet opened.
